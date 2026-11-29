@@ -36,7 +36,7 @@
       "artifacts": [
         {
           "kind": "pdf",
-          "path": "research/library/usman2026/source.pdf",
+          "path": "research/literature/cerentolunay/s10207-026-01233-1.pdf",
           "sha256": "5e0f4a21d0b31b864dadb8410ba52e3d4759144acc8d984c0ea774aee17abf14",
           "origin_url": "https://link.springer.com/content/pdf/10.1007/s10207-026-01233-1.pdf",
           "pages": 18,
@@ -44,7 +44,7 @@
         },
         {
           "kind": "markdown",
-          "path": "research/library/usman2026/full-text.md",
+          "path": "research/literature/cerentolunay/s10207-026-01233-1.md",
           "sha256": "7ead5770ad1e0fed9cc01acd51d7141dd8bca636163fbea6111feee5c445fec0",
           "origin_url": "https://link.springer.com/content/pdf/10.1007/s10207-026-01233-1.pdf",
           "pages": 18,
@@ -54,7 +54,7 @@
         }
       ],
       "record_path": "research/library/usman2026/README.md",
-      "record_sha256": "0b4bc20198eccf408c8e0b19724f1ada38428b3b4228e6edfe2239517f844a58"
+      "record_sha256": "df11e7f8f9a27f214b10f500be56d2dbb5f4477d8dd5c3e240dddaae6b3b1a7e"
     },
     {
       "source_id": "yaacoub2023",
@@ -1128,7 +1128,7 @@
       "artifacts": [
         {
           "kind": "pdf",
-          "path": "research/library/spanghero2020/source.pdf",
+          "path": "research/literature/cerentolunay/2202.10838v1.pdf",
           "sha256": "b0c583b39eb1959fefbcd1681644f14fdbeb90b0d29439dc4336c89652e3bc92",
           "origin_url": "https://doi.org/10.33012/2020.17719",
           "pages": 9,
@@ -1136,7 +1136,7 @@
         },
         {
           "kind": "markdown",
-          "path": "research/library/spanghero2020/full-text.md",
+          "path": "research/literature/cerentolunay/2202.10838v1.md",
           "sha256": "170ad8d1d6a94231d86f6c177f730ee1bc4fbd8293e250adefbc5d4ce7da389a",
           "origin_url": "https://doi.org/10.33012/2020.17719",
           "pages": 9,
@@ -1146,7 +1146,7 @@
         }
       ],
       "record_path": "research/library/spanghero2020/README.md",
-      "record_sha256": "4c08bc4eb3425042b62434cf5b11c14b26b1d03c1968d6b2359830fca02e3cc2"
+      "record_sha256": "099318d622521f053511112fcac8859d0456b9701ea7a9c362173fe91adddc57"
     },
     {
       "source_id": "spanghero2023",
@@ -1201,7 +1201,7 @@
       "artifacts": [
         {
           "kind": "pdf",
-          "path": "research/library/sahlmann2021/source.pdf",
+          "path": "research/literature/cerentolunay/sensors-21-00010-v3.pdf",
           "sha256": "320d12cac9ab77f19503cb7ace89045dd68fb1572cdfe930cfc4e92bf89dfc68",
           "origin_url": "https://doi.org/10.3390/s21010010",
           "pages": 21,
@@ -1209,7 +1209,7 @@
         },
         {
           "kind": "markdown",
-          "path": "research/library/sahlmann2021/full-text.md",
+          "path": "research/literature/cerentolunay/sensors-21-00010-v3.md",
           "sha256": "c0220998c88608162df2c6b77ed98754e8593ddda4ef390ed9e0c0ce1497c39b",
           "origin_url": "https://doi.org/10.3390/s21010010",
           "pages": 21,
@@ -1219,7 +1219,7 @@
         }
       ],
       "record_path": "research/library/sahlmann2021/README.md",
-      "record_sha256": "6ce393d5403f936e833af43c8a3b5460fb4fa513e28285035180d2df5aae8101"
+      "record_sha256": "d301e11f76addb23a2cc5e3a7cb7a0f5efed1b2af17628b6eef4d24c9c33b354"
     },
     {
       "source_id": "langiu2019",
@@ -1292,7 +1292,7 @@
       "artifacts": [
         {
           "kind": "pdf",
-          "path": "research/library/hagen2026/source.pdf",
+          "path": "research/literature/cerentolunay/hagen2026-unisuf.pdf",
           "sha256": "a62331e8e44fd848fe4303c862a340def1cad8783e16e34926bb22216f4e061d",
           "origin_url": "https://doi.org/10.1016/j.cose.2025.104751",
           "pages": 39,
@@ -1300,7 +1300,7 @@
         },
         {
           "kind": "markdown",
-          "path": "research/library/hagen2026/full-text.md",
+          "path": "research/literature/cerentolunay/hagen2026-unisuf.md",
           "sha256": "dfd6c0b98f88cce950139242acaa183524ee5fd8758904fdc6bdec90ff02f518",
           "origin_url": "https://doi.org/10.1016/j.cose.2025.104751",
           "pages": 39,
@@ -1310,7 +1310,7 @@
         }
       ],
       "record_path": "research/library/hagen2026/README.md",
-      "record_sha256": "2435d9291dcef56c37ab51ef55489a091a2da397ac6b6598fb5aa946579c18f5"
+      "record_sha256": "c6dce47ed482834d89cc106a6f69b78e055a1685630e94e0b52123567ff1a2c3"
     },
     {
       "source_id": "radovici2020",
@@ -1329,7 +1329,7 @@
       "artifacts": [
         {
           "kind": "pdf",
-          "path": "research/library/radovici2020/source.pdf",
+          "path": "research/literature/cerentolunay/radovici2020-safe-recovery.pdf",
           "sha256": "30ad00038adbfed594ddaf40997eba85b8a2856564b60e55da295a807d3d0f0b",
           "origin_url": "https://doi.org/10.3390/s20164393",
           "pages": 34,
@@ -1337,7 +1337,7 @@
         },
         {
           "kind": "markdown",
-          "path": "research/library/radovici2020/full-text.md",
+          "path": "research/literature/cerentolunay/radovici2020-safe-recovery.md",
           "sha256": "da952ce162e3672f7f78a9e4e710728fa0a44a1679b369eaffa9f5824cf20cad",
           "origin_url": "https://doi.org/10.3390/s20164393",
           "pages": 34,
@@ -1347,7 +1347,7 @@
         }
       ],
       "record_path": "research/library/radovici2020/README.md",
-      "record_sha256": "0139ceadc5690f81d9d7e2b0340ee1e849c1dc0722f877211e8a664bb5c7aa32"
+      "record_sha256": "a411703c6455cf27a82a354481814415039a0aabbff81b3698f31ad497bc1397"
     },
     {
       "source_id": "catuogno2023",
@@ -1366,7 +1366,7 @@
       "artifacts": [
         {
           "kind": "pdf",
-          "path": "research/library/catuogno2023/source.pdf",
+          "path": "research/literature/cerentolunay/cryptography-07-00030.pdf",
           "sha256": "fc6e74321c8ae28d21e27a4984c4166e6b0bc6e13f415b841ccbaaa6e9898e9d",
           "origin_url": "https://doi.org/10.3390/cryptography7020030",
           "pages": 17,
@@ -1374,7 +1374,7 @@
         },
         {
           "kind": "markdown",
-          "path": "research/library/catuogno2023/full-text.md",
+          "path": "research/literature/cerentolunay/cryptography-07-00030.md",
           "sha256": "356583fcbfab93d15552db39324257b68c872478b3c364b5b056c8a3ea0b41b5",
           "origin_url": "https://doi.org/10.3390/cryptography7020030",
           "pages": 17,
@@ -1384,7 +1384,7 @@
         }
       ],
       "record_path": "research/library/catuogno2023/README.md",
-      "record_sha256": "164752f703e84e1f325c63783c88c56e132c4d5b1ebaec2ca773f50a41a53d0e"
+      "record_sha256": "3277e974d51c3611b325a9f3d3478b520d5c9ab7ff03ac5515a6ba0809a1add0"
     },
     {
       "source_id": "margaria2021",
@@ -1403,7 +1403,7 @@
       "artifacts": [
         {
           "kind": "pdf",
-          "path": "research/library/margaria2021/source.pdf",
+          "path": "research/literature/cerentolunay/applsci-11-08288-v2.pdf",
           "sha256": "8e085a64f50db64790a1d5f185d3105485590b24a181299715edff83300bc015",
           "origin_url": "https://doi.org/10.3390/app11188288",
           "pages": 18,
@@ -1411,7 +1411,7 @@
         },
         {
           "kind": "markdown",
-          "path": "research/library/margaria2021/full-text.md",
+          "path": "research/literature/cerentolunay/applsci-11-08288-v2.md",
           "sha256": "f85c008d3d1bdb8558408ec7370c42a2e034584933e24b172ef8f2e835619a95",
           "origin_url": "https://doi.org/10.3390/app11188288",
           "pages": 18,
@@ -1421,7 +1421,7 @@
         }
       ],
       "record_path": "research/library/margaria2021/README.md",
-      "record_sha256": "67e7facae2c1228539be4fd4b68dacad527442370d8e63de776835ad36c154c9"
+      "record_sha256": "71802c7ba36b76589c492df854d80b3a8dd4601687c8e6beb95c447dd7b3107e"
     },
     {
       "source_id": "mercury2017",

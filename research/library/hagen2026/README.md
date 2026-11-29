@@ -16,5 +16,7 @@ Examined local PDF SHA-256: `a62331e8e44fd848fe4303c862a340def1cad8783e16e34926b
 
 ## Stored artifacts
 
-- [pdf](source.pdf): `a62331e8e44fd848fe4303c862a340def1cad8783e16e34926bb22216f4e061d`. Unchanged original PDF supplied by contributor.
-- [markdown](full-text.md): `dfd6c0b98f88cce950139242acaa183524ee5fd8758904fdc6bdec90ff02f518`. All-page automatic transcription; no scientific review.
+- [pdf](../../literature/cerentolunay/hagen2026-unisuf.pdf): `a62331e8e44fd848fe4303c862a340def1cad8783e16e34926bb22216f4e061d`. Unchanged original PDF supplied by contributor.
+- [markdown](../../literature/cerentolunay/hagen2026-unisuf.md): `dfd6c0b98f88cce950139242acaa183524ee5fd8758904fdc6bdec90ff02f518`. All-page automatic transcription; no scientific review.
+
+Storage location updated at the contributor's request: original PDF and Markdown are retained in `research/literature/cerentolunay/`; this record and library manifest index the same unchanged bytes.

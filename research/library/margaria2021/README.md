@@ -16,5 +16,7 @@ Examined local PDF SHA-256: `8e085a64f50db64790a1d5f185d3105485590b24a181299715e
 
 ## Stored artifacts
 
-- [pdf](source.pdf): `8e085a64f50db64790a1d5f185d3105485590b24a181299715edff83300bc015`. Unchanged original PDF supplied by contributor.
-- [markdown](full-text.md): `f85c008d3d1bdb8558408ec7370c42a2e034584933e24b172ef8f2e835619a95`. All-page automatic transcription; no scientific review.
+- [pdf](../../literature/cerentolunay/applsci-11-08288-v2.pdf): `8e085a64f50db64790a1d5f185d3105485590b24a181299715edff83300bc015`. Unchanged original PDF supplied by contributor.
+- [markdown](../../literature/cerentolunay/applsci-11-08288-v2.md): `f85c008d3d1bdb8558408ec7370c42a2e034584933e24b172ef8f2e835619a95`. All-page automatic transcription; no scientific review.
+
+Storage location updated at the contributor's request: original PDF and Markdown are retained in `research/literature/cerentolunay/`; this record and library manifest index the same unchanged bytes.

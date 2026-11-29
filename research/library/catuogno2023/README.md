@@ -16,5 +16,7 @@ Examined local PDF SHA-256: `fc6e74321c8ae28d21e27a4984c4166e6b0bc6e13f415b841cc
 
 ## Stored artifacts
 
-- [pdf](source.pdf): `fc6e74321c8ae28d21e27a4984c4166e6b0bc6e13f415b841ccbaaa6e9898e9d`. Unchanged original PDF supplied by contributor.
-- [markdown](full-text.md): `356583fcbfab93d15552db39324257b68c872478b3c364b5b056c8a3ea0b41b5`. All-page automatic transcription; no scientific review.
+- [pdf](../../literature/cerentolunay/cryptography-07-00030.pdf): `fc6e74321c8ae28d21e27a4984c4166e6b0bc6e13f415b841ccbaaa6e9898e9d`. Unchanged original PDF supplied by contributor.
+- [markdown](../../literature/cerentolunay/cryptography-07-00030.md): `356583fcbfab93d15552db39324257b68c872478b3c364b5b056c8a3ea0b41b5`. All-page automatic transcription; no scientific review.
+
+Storage location updated at the contributor's request: original PDF and Markdown are retained in `research/literature/cerentolunay/`; this record and library manifest index the same unchanged bytes.

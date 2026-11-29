@@ -16,5 +16,7 @@ Examined local PDF SHA-256: `30ad00038adbfed594ddaf40997eba85b8a2856564b60e55da2
 
 ## Stored artifacts
 
-- [pdf](source.pdf): `30ad00038adbfed594ddaf40997eba85b8a2856564b60e55da295a807d3d0f0b`. Unchanged original PDF supplied by contributor.
-- [markdown](full-text.md): `da952ce162e3672f7f78a9e4e710728fa0a44a1679b369eaffa9f5824cf20cad`. All-page automatic transcription; no scientific review.
+- [pdf](../../literature/cerentolunay/radovici2020-safe-recovery.pdf): `30ad00038adbfed594ddaf40997eba85b8a2856564b60e55da295a807d3d0f0b`. Unchanged original PDF supplied by contributor.
+- [markdown](../../literature/cerentolunay/radovici2020-safe-recovery.md): `da952ce162e3672f7f78a9e4e710728fa0a44a1679b369eaffa9f5824cf20cad`. All-page automatic transcription; no scientific review.
+
+Storage location updated at the contributor's request: original PDF and Markdown are retained in `research/literature/cerentolunay/`; this record and library manifest index the same unchanged bytes.

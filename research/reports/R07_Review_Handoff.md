@@ -14,7 +14,7 @@ Date: **2026-11-29**. Author-stage assisted deliverable for Ceren Tolunay with S
 
 The recorded checks below validate repository/storage consistency, not science, clock bounds, peer acceptance or measured mission benefit. Exact final results are filled after running the checks:
 
-- `python tools/check_repo.py`: passed with 50 source/library records, 15 planned scenarios and 516 local links (offline consistency only).
+- `python tools/check_repo.py`: passed with 50 source/library records, 15 planned scenarios and 531 local links (offline consistency only).
 - `python -m unittest discover -s tests -p test_source_library.py`: all 11 existing archive-integrity tests passed.
 - `git diff --check` and staged whitespace checks: passed.
 - New PDF checksums and per-page Markdown heading counts: passed for seven original PDFs (171 pages); RFC 5905 complete plain-text checksum verified. Contributor PDF is byte-identical and existing RASUES matches the supplied file. Three pre-existing Ceren Markdown checkouts were restored from CRLF to their already-declared LF hashes, without content/index changes.
@@ -41,3 +41,7 @@ Prepared text only; replace the PR placeholder after submission and post only fo
 ## Completion boundary
 
 All four authored Issue #5 research deliverables have report/appendix evidence; no simulation result is required for that desk-work acceptance. The PR is to remain open and Issue #5 unchanged, as requested in the task text. Independent review and an explicit completion decision are next. Implementation/calibration should have their own later acceptance criteria rather than being reported as completed now.
+
+## Contributor folder follow-up
+
+The seven supplied papers with archived PDF/Markdown pairs are now stored under `research/literature/cerentolunay/` at the contributor's request, including the previously existing RASUES pair. Central library records and the manifest index the unchanged relocated bytes; no duplicate originals were introduced. Repository checks passed with 531 local links and all 11 archive tests.

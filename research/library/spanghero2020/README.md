@@ -16,5 +16,7 @@ Examined local PDF SHA-256: `b0c583b39eb1959fefbcd1681644f14fdbeb90b0d29439dc433
 
 ## Stored artifacts
 
-- [pdf](source.pdf): `b0c583b39eb1959fefbcd1681644f14fdbeb90b0d29439dc4336c89652e3bc92`. Unchanged original PDF supplied by contributor.
-- [markdown](full-text.md): `170ad8d1d6a94231d86f6c177f730ee1bc4fbd8293e250adefbc5d4ce7da389a`. All-page automatic transcription; no scientific review.
+- [pdf](../../literature/cerentolunay/2202.10838v1.pdf): `b0c583b39eb1959fefbcd1681644f14fdbeb90b0d29439dc4336c89652e3bc92`. Unchanged original PDF supplied by contributor.
+- [markdown](../../literature/cerentolunay/2202.10838v1.md): `170ad8d1d6a94231d86f6c177f730ee1bc4fbd8293e250adefbc5d4ce7da389a`. All-page automatic transcription; no scientific review.
+
+Storage location updated at the contributor's request: original PDF and Markdown are retained in `research/literature/cerentolunay/`; this record and library manifest index the same unchanged bytes.

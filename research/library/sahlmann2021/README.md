@@ -16,5 +16,7 @@ Examined local PDF SHA-256: `320d12cac9ab77f19503cb7ace89045dd68fb1572cdfe930cfc
 
 ## Stored artifacts
 
-- [pdf](source.pdf): `320d12cac9ab77f19503cb7ace89045dd68fb1572cdfe930cfc4e92bf89dfc68`. Unchanged original PDF supplied by contributor.
-- [markdown](full-text.md): `c0220998c88608162df2c6b77ed98754e8593ddda4ef390ed9e0c0ce1497c39b`. All-page automatic transcription; no scientific review.
+- [pdf](../../literature/cerentolunay/sensors-21-00010-v3.pdf): `320d12cac9ab77f19503cb7ace89045dd68fb1572cdfe930cfc4e92bf89dfc68`. Unchanged original PDF supplied by contributor.
+- [markdown](../../literature/cerentolunay/sensors-21-00010-v3.md): `c0220998c88608162df2c6b77ed98754e8593ddda4ef390ed9e0c0ce1497c39b`. All-page automatic transcription; no scientific review.
+
+Storage location updated at the contributor's request: original PDF and Markdown are retained in `research/literature/cerentolunay/`; this record and library manifest index the same unchanged bytes.
