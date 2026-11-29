@@ -1,6 +1,6 @@
 # Research source library
 
-35 source records; 23 full-text Markdown captures; 13 original PDFs. Counts describe stored material, not completed reviews.
+50 source records; 31 full-text Markdown captures; 20 original PDFs. Counts describe stored material, not completed reviews.
 
 Every retained source has a local record. Full text is stored only when retrieval and redistribution are supported. A record-only item is explicitly incomplete; it is not a substitute for the full paper.
 
@@ -43,6 +43,21 @@ Existing material in Ceren's literature folder is indexed in place to avoid dupl
 | [swarmada-rollouts](swarmada-rollouts/README.md) | [Full text](../../research/library/swarmada-rollouts/full-text.md) | not located | Complete pinned API and two controller files wrapped as Markdown, plus unchanged Apache license. This is a three-file source snapshot, not the whole project or executed validation. No separate official PDF located. |
 | [px4-ubuntu-setup](px4-ubuntu-setup/README.md) | [Full text](../../research/library/px4-ubuntu-setup/full-text.md) | not located | Complete pinned Markdown captured; existing same-commit PX4 license indexed in place. Captured setup version may differ from current rendered guidance; no setup executed. No official PDF located. |
 | [px4-wsl-setup](px4-wsl-setup/README.md) | [Full text](../../research/library/px4-wsl-setup/full-text.md) | not located | Complete pinned Markdown captured; existing same-commit PX4 license indexed in place. Captured setup version may differ from current rendered guidance; no setup executed. No official PDF located. |
+| [rfc5905](rfc5905/README.md) | [Full text](../../research/library/rfc5905/full-text.md) | not located | Official PDF request returned HTTP 404; complete RFC Editor plain text archived as Markdown. No original PDF is claimed. |
+| [rfc8915](rfc8915/README.md) | [Full text](../../research/library/rfc8915/full-text.md) | [PDF](../../research/library/rfc8915/source.pdf) | Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth. |
+| [malhotra2016](malhotra2016/README.md) | Record only | redistribution unconfirmed | Supplied 2015 preprint read locally and matched to NDSS 2016 metadata. Repository redistribution permission unconfirmed. |
+| [spanghero2020](spanghero2020/README.md) | [Full text](../../research/library/spanghero2020/full-text.md) | [PDF](../../research/library/spanghero2020/source.pdf) | Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth. |
+| [spanghero2023](spanghero2023/README.md) | Record only | redistribution unconfirmed | Supplied manuscript read locally. Related arXiv edition has CC BY-NC-ND terms; permission for this repository paired full-text archive is not established. The 2025 journal CC BY record does not automatically relicense the supplied author copy. |
+| [spanghero2025](spanghero2025/README.md) | Record only | redistribution unconfirmed | Supplied manuscript read locally. Related arXiv edition has CC BY-NC-ND terms; permission for this repository paired full-text archive is not established. The 2025 journal CC BY record does not automatically relicense the supplied author copy. |
+| [sahlmann2021](sahlmann2021/README.md) | [Full text](../../research/library/sahlmann2021/full-text.md) | [PDF](../../research/library/sahlmann2021/source.pdf) | Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth. |
+| [langiu2019](langiu2019/README.md) | Record only | redistribution unconfirmed | Original author/publisher PDF retrieved for selected reading. No repository redistribution permission established; keep citation and reading evidence, not full text. |
+| [ponsard2021](ponsard2021/README.md) | Record only | redistribution unconfirmed | Original author/publisher PDF retrieved for selected reading. No repository redistribution permission established; keep citation and reading evidence, not full text. |
+| [samuel2010](samuel2010/README.md) | Record only | redistribution unconfirmed | Supplied paper read locally. Its first-page notice requires permission for server republication; no third-party full text committed. |
+| [hagen2026](hagen2026/README.md) | [Full text](../../research/library/hagen2026/full-text.md) | [PDF](../../research/library/hagen2026/source.pdf) | Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth. |
+| [radovici2020](radovici2020/README.md) | [Full text](../../research/library/radovici2020/full-text.md) | [PDF](../../research/library/radovici2020/source.pdf) | Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth. |
+| [catuogno2023](catuogno2023/README.md) | [Full text](../../research/library/catuogno2023/full-text.md) | [PDF](../../research/library/catuogno2023/source.pdf) | Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth. |
+| [margaria2021](margaria2021/README.md) | [Full text](../../research/library/margaria2021/full-text.md) | [PDF](../../research/library/margaria2021/source.pdf) | Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth. |
+| [mercury2017](mercury2017/README.md) | Record only | redistribution unconfirmed | Official abstract and publication metadata screened; no full-method reading or repository full-text permission established. |
 
 ## Add or update a source
 

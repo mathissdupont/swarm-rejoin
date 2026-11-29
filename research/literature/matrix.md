@@ -1,6 +1,6 @@
 # Literature matrix
 
-Updated on 2026-11-27. The registry contains **35 references**: the initial 16, four sources from the R03 follow-up, two R02 library references, five retained candidate-assessment sources, four originality-follow-up sources, two recovery-planning comparators and two PX4 setup guides. Reading depth differs by source; this count is not a completed-review count or a systematic-review inclusion count. `Unknown` means unexamined, not absent.
+Updated on 2026-11-29. The registry contains **50 references**: fifteen R07 time/freshness records added to the earlier 35: the initial 16, four sources from the R03 follow-up, two R02 library references, five retained candidate-assessment sources, four originality-follow-up sources, two recovery-planning comparators and two PX4 setup guides. Reading depth differs by source; this count is not a completed-review count or a systematic-review inclusion count. `Unknown` means unexamined, not absent.
 
 Metadata, access details, and proposed leads are in [sources.json](sources.json); citation records are in [references.bib](references.bib).
 
@@ -58,3 +58,25 @@ The evidence base is currently uneven: navigation/swarm-specific secure-update s
 ## Feature comparison to complete
 
 For the nearest studies, add section-level evidence for: navigation integrity/age, GNSS time, update authenticity, running-state assurance, release compatibility, interrupted activation, permitted recovery, mission role restrictions, team capacity, and reproducibility. Do not fill this table with binary "no" entries based only on abstracts.
+
+## R07 additions - 2026-11-29
+
+Selected passages and acquisition status are audited in the [R07 evidence appendix](../reports/R07_Claim_Evidence_and_Literature_Matrix.md). These are retained references, not completed independent reviews.
+
+| ID | Examined material | R07 relevance | Remaining limitation |
+| --- | --- | --- | --- |
+| `rfc5905` | Sections 8, 10-11 and 15; time-transfer equations and uncertainty definitions | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+| `rfc8915` | Sections 4-6, 8.5-8.7; authentication, replay, bootstrap and delay limits | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+| `malhotra2016` | Supplied 18-page preprint; sections II-III and attack-class discussion IV-VIII; historical NTP assumptions | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+| `spanghero2020` | Supplied 9-page preprint; sections II-IV, hash-chain/Wi-Fi/NTS design and evaluation limitations | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+| `spanghero2023` | Supplied 11-page preprint; sections III-VI, figures 4-9 and clock-reference limits | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+| `spanghero2025` | Supplied author copy, methods and evaluation passages; arXiv:2502.03868 identifies related journal DOI; exact supplied edition not independently matched | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+| `sahlmann2021` | Supplied 21-page PDF; sections 1-4, Table 2 and implementation/evaluation scope in sections 5-7 | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+| `langiu2019` | Author-hosted full text retrieved; selected sections III-IV, double signature, token, verification and storage design; not executed | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+| `ponsard2021` | Publisher 9-page PDF; sections 2-4 and Listings 2-3 checked; partial Tamarin verification, not a rerun | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+| `samuel2010` | Sections 3.1-3.2 and TUF security architecture; timeliness and repository-state distinctions | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+| `hagen2026` | Supplied 39-page PDF; sections 3.1, 3.5, 4.2-4.3 and conclusions; synchronous universal-time model; proof artifacts not executed | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+| `radovici2020` | Supplied 34-page PDF; abstract, model/implementation, section 5 evaluation and 5.7 limitations; distinguish 100-machine abstract from 110-device table | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+| `catuogno2023` | Supplied PDF; abstract and scope screening only; survey, not independent R07 empirical validation | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+| `margaria2021` | Supplied 18-page PDF; abstract and scope screening only; trusted software/time-distribution boundary | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+| `mercury2017` | Official USENIX abstract/metadata only; no full-method review or R07 performance transfer | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
