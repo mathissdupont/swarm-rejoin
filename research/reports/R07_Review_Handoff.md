@@ -30,7 +30,7 @@ The recorded checks below validate repository/storage consistency, not science, 
 
 Prepared text only; replace the PR placeholder after submission and post only following the team's explicit completion decision:
 
-> R07's authored research-stage candidate assessment is available in **[PR link]**, with a detailed English report, claim/source audit, three-part comparison matrix and preserved contributor working PDF.
+> R07's authored research-stage candidate assessment is available in [PR #25](https://github.com/mathissdupont/swarm-rejoin/pull/25), with a detailed English report, claim/source audit, three-part comparison matrix and preserved contributor working PDF.
 >
 > The assessment specifies independent position/time/connectivity faults, offline duration and time-source availability; compares authenticated external time, justified local holdover, persistent state and request-bound authority evidence; defines SMAR, LURR and TTSS with denominators, defer and censoring rules; and supplies strong equal-information baselines and explicit refutation/equivalence conditions. It retains T2 conditionally as a bounded characterization candidate and rejects a generic hybrid-novelty claim.
 >
