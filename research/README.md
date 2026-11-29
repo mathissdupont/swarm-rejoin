@@ -33,3 +33,7 @@ The [nearest-work comparison](reports/R01_Closest_Work_Comparison.md) links the 
 ## Supplied survey texts
 
 [Ceren Tolunay's literature folder](literature/cerentolunay/README.md) contains three original PDFs and their full-document Markdown transcriptions. These imports are reading material, not completed scientific reviews.
+
+## R07 update freshness under GNSS time faults
+
+The [R07 research report](reports/R07_Secure_Update_Freshness_Research_Report.md), [claim/evidence and literature matrix](reports/R07_Claim_Evidence_and_Literature_Matrix.md), and [review handoff](reports/R07_Review_Handoff.md) provide an authored candidate assessment dated 2026-11-29. The [contributor working PDF](reports/supporting/r07/README.md) is preserved with notebook images. Strong baselines, explicit defer/censor semantics and refutation conditions are specified; no experiment, independent acceptance, merge or Issue #5 closure is implied.

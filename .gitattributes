@@ -9,3 +9,4 @@
 # Preserve upstream whitespace in captured documents and license copies.
 research/library/*/full-text.md -whitespace
 research/library/*/LICENSE.txt -whitespace
+research/literature/cerentolunay/*.md -whitespace

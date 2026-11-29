@@ -232,3 +232,40 @@ The currently rendered Ubuntu guide and captured source differ in their listed U
 Read-only local checks found Python 3.14.2 on Windows and registered Ubuntu/docker-desktop WSL2 distributions, both stopped. Their presence does not validate the Ubuntu release, packages, graphics, networking or SITL execution. No distribution, simulator or project runtime was installed or launched for this handoff.
 
 Storage totals: 35 records, 23 complete named-source Markdown captures, 13 original PDFs. No new completed paper review, experiment, prototype or performance result is claimed. Reusable infrastructure may start now; integrated-model work targets 3 December after the shared 2 December contract/model decision. The existing novelty and independent-review gaps remain explicit.
+
+## R07 time/freshness evidence pass - 2026-11-29
+
+Owner context: Ceren Tolunay's supplied 2026-11-27 working document, prepared with source-based assistance; proposed joint lead Samet Ünsal. This is a bounded retrieval/screening pass, not a systematic-review completion or an independent cross-review. No database result count, citation-saturation claim or empirical result is recorded.
+
+### Exact discovery queries
+
+Platform: web search, default ranking, no year/domain restriction unless stated in the query; checked 2026-11-29. The search engine does not expose stable completeness or screened-result counts here.
+
+- `"Time-based GNSS attack detection" Spanghero DOI`
+- `"Towards Formal Security Verification" "UpKit" Ponsard full text`
+- `"UpKit" Langiu 2019 pdf`
+- `secure update disconnected clock uncertainty freeze attack Mercury TUF`
+- `site.usenix.org Mercury Bandwidth-Effective Prevention Rollback Attacks 2017`
+- `site.rfc-editor.org "offline" "firmware" "9124"`
+- `"disconnected" "secure update" "time"`
+- `"secure update" "clock" "uncertainty"`
+- `"Trusted GNSS-Based Time Synchronization for Industry 4.0 Applications" DOI`
+- `"Detecting GNSS Misbehavior" "10.1109"`
+
+### Retrieval and screening
+
+| Candidate / action | Decision and reason |
+| --- | --- |
+| RFC Editor 5905, 8915, 9124; TUF 1.0.37; Uptane deployment 2.1.0 | Retain normative/official time, freshness and offline-threat references. Existing captures reused; new RFC records created. RFC 5905 PDF endpoint returned 404; complete official plain text captured instead |
+| Supplied NTP, TUF 2010, MUP, GNSS-family and UniSUF PDFs | Retain selected original passages; claims and publication identities checked. No complete formal proof/experiment rerun |
+| UpKit author-hosted manuscript | Retain; original retrieved successfully. Request/device-bound double signature and current responding-server assumption make it a strong adjacent comparator, not a bare-nonce straw baseline |
+| Ponsard/Darquennes publisher PDF | Retain; original retrieved successfully, section 4/Listings 2-3 checked. Partial verification scope recorded; Crossref DOI lookup unresolved, printed publisher DOI retained |
+| Spanghero2025 and Spanghero2023 | Retain as related same-author study family, not independent replication. arXiv/ION/Crossref identify proceedings/journal links; supplied edition checksums retained |
+| Mercury USENIX official abstract and BibTeX | Retain as nearest bandwidth/persistent-state lead; exact full method and performance not reviewed, no numeric result imported |
+| Catuogno/Galdi survey, Margaria/Vesco industrial timing, existing RASUES | Retain at explicitly recorded scope/selected reading. Reuse existing RASUES PDF, whose hash matches supplied bytes; no duplicate archive |
+| Generic how-to, commercial firmware blogs, patents and off-topic search hits | Do not promote to technical evidence; primary standards/papers used instead. No feature-absence or novelty inference from these hits |
+| Trust-boundary smart-irrigation search hit | Not retained for R07 comparison in this pass: different application and not independently screened beyond discovery. Do not use its apparent clock-uncertainty wording to claim a literature gap is closed or absent |
+
+Metadata matching: original PDF covers plus official RFC/arXiv/publisher/author/ION/USENIX records; Crossref queries for the retained DOI list. Crossref failed to resolve formal-UpKit and Margaria records in this pass; their direct publisher/PDF evidence is identified. No negative bibliographic existence claim follows from failed lookup.
+
+Reference chasing was bounded to the supplied research bibliography and directly retrieved nearest update/time papers. A complete forward/backward citation closure has not been established. The [R07 assessment](../reports/R07_Secure_Update_Freshness_Research_Report.md) therefore retains a conditional characterization question and explicitly rejects any first-work or inherent hybrid-novelty claim.
