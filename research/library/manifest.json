@@ -828,7 +828,7 @@
     {
       "source_id": "varadharajan2018",
       "canonical_url": "https://doi.org/10.1109/MS.2018.111095718",
-      "retrieved_on": "2026-11-27",
+      "retrieved_on": "2026-12-01",
       "version": "Institutional accepted manuscript; IEEE Software 35(2), 44-50",
       "status": "record_only",
       "pdf_status": "redistribution_unconfirmed",
@@ -838,10 +838,10 @@
         "evidence_url": "https://espace2.etsmtl.ca/id/eprint/18907/1/St-Onge%20D%202018%2018907.pdf",
         "redistribution": "unconfirmed"
       },
-      "reason": "Institutional manuscript rights notice requires IEEE permission for redistribution to servers/lists; public retrieval is not a redistribution grant. Local PDF retrieval timed out. Selected indexed passages were checked; no full text is archived.",
+      "reason": "Institutional accepted manuscript rights require permission for redistribution to servers or lists. The institutional copy was available for reading on 2026-12-01. Selected methods and field-experiment passages were checked. No PDF or full-text copy is archived.",
       "artifacts": [],
       "record_path": "research/library/varadharajan2018/README.md",
-      "record_sha256": "54bb5beab26abebc43a9a23e9d0f9f3ce574f8b186868598a863bf1b4e33adfa"
+      "record_sha256": "9365aaf90653f854cb1e072aee29ba53a743fb4024ab0e2f86106880b8b506e1"
     },
     {
       "source_id": "robotap2024",
@@ -1550,6 +1550,80 @@
       ],
       "record_path": "research/library/yang2026/README.md",
       "record_sha256": "ebc4133b15a2ee876aa253536ccb498e4d4708830989eb74c55b76f63baeb392"
+    },
+    {
+      "source_id": "stonge2020",
+      "canonical_url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2020.00051/full",
+      "retrieved_on": "2026-12-01",
+      "version": "Publisher version of record, 7 May 2020",
+      "status": "full_text",
+      "pdf_status": "archived",
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2020.00051/pdf",
+        "redistribution": "permitted"
+      },
+      "reason": "Publisher PDF grants Creative Commons Attribution. Selected passages checked for R04. The unchanged PDF is authoritative for figures, layout and any transcription ambiguities.",
+      "artifacts": [
+        {
+          "kind": "pdf",
+          "path": "research/library/stonge2020/source.pdf",
+          "sha256": "06d3c570719d1e0c9d458033f91072b5ef278bd9ffea01c9b9a6296a8655d0f9",
+          "origin_url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2020.00051/pdf",
+          "pages": 16,
+          "transformation": "Unchanged publisher PDF"
+        },
+        {
+          "kind": "markdown",
+          "path": "research/library/stonge2020/full-text.md",
+          "sha256": "081d99b6f7b8e3882fc59482d88355db8e09ae1da8117b1d9b93bf74bfd03066",
+          "origin_url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2020.00051/pdf",
+          "pages": 16,
+          "converter": "pypdf",
+          "converter_version": "6.21.4",
+          "transformation": "Automatic text transcription with all original pages represented"
+        }
+      ],
+      "record_path": "research/library/stonge2020/README.md",
+      "record_sha256": "31e6cb74a49efcbc2362cb492bb1d491695e433d9ca9267b70b24b0e45628acf"
+    },
+    {
+      "source_id": "ros-kubernetes2026",
+      "canonical_url": "https://www.mdpi.com/2076-3417/16/17/8761",
+      "retrieved_on": "2026-12-01",
+      "version": "Publisher version of record, 3 September 2026",
+      "status": "full_text",
+      "pdf_status": "archived",
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_url": "https://www.mdpi.com/2076-3417/16/17/8761/pdf",
+        "redistribution": "permitted"
+      },
+      "reason": "Publisher PDF grants Creative Commons Attribution. Selected passages checked for R04. The unchanged PDF is authoritative for figures, layout and any transcription ambiguities.",
+      "artifacts": [
+        {
+          "kind": "pdf",
+          "path": "research/library/ros-kubernetes2026/source.pdf",
+          "sha256": "2cea87ea3f9c15033c97214461f7f21d5c9e092d8683c6acbc0d932d9615d3b3",
+          "origin_url": "https://www.mdpi.com/2076-3417/16/17/8761/pdf",
+          "pages": 25,
+          "transformation": "Unchanged publisher PDF"
+        },
+        {
+          "kind": "markdown",
+          "path": "research/library/ros-kubernetes2026/full-text.md",
+          "sha256": "e6872d3d9b75e322be5aaad79a466c68ce454e50bff117b7cc2510e86319b329",
+          "origin_url": "https://www.mdpi.com/2076-3417/16/17/8761/pdf",
+          "pages": 25,
+          "converter": "pypdf",
+          "converter_version": "6.21.4",
+          "transformation": "Automatic text transcription with all original pages represented"
+        }
+      ],
+      "record_path": "research/library/ros-kubernetes2026/README.md",
+      "record_sha256": "02e1e4cf74c8f2dfeee4d0e6d58bb975cffc77355c0e2989522c55d97327533e"
     }
   ]
 }

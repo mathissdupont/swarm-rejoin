@@ -4,7 +4,7 @@
 
 ## 1. Scope and provenance
 
-This is a targeted discovery and screening log, not a completed systematic review. Five core papers were supplied as full-text attachments before the discovery pass. The opening NeRTA session checked the attached sources and records no external query. The original acquisition history is unknown. Sections 2–4 preserve discovery recorded in the supplied R04 study-session log. The follow-up review independently checked selected primary sources and records its own queries in section 5. No IEEE Xplore/ACM DL/Google Scholar native search was performed. Public web search returned a merged result set per batch, so exact per-query hit counts, ranks and attribution are unknown. No count is invented. Search-engine default relevance order; no explicit date/domain filter. Intended manual publication window 2020–2026; close 2017/2018 exceptions allowed. No language filter applied; English search terms used. Duplicate titles/DOIs are consolidated below. The study-session search was performed outside the repository. This copy is the author-stage submission.
+This is a targeted discovery and screening log, not a completed systematic review. Five core papers were supplied as full-text attachments before the discovery pass. The opening NeRTA session checked the attached sources and records no external query. The original acquisition history is unknown. Sections 2–4 preserve discovery recorded in the supplied R04 study-session log. The submission check independently verified selected sources in section 5. Section 6 retains a separate query list recovered from the earlier study conversation and records checks of two related publications. No IEEE Xplore/ACM DL/Google Scholar native search was performed. Public web search returned a merged result set per batch, so exact per-query hit counts, ranks and attribution are unknown. No count is invented. Search-engine default relevance order; no explicit date/domain filter. Intended manual publication window 2020–2026; close 2017/2018 exceptions allowed. No language filter applied; English search terms used. Duplicate titles/DOIs are consolidated below. The study-session search was performed outside the repository. This copy is the author-stage submission.
 
 ## 2. Executed query log
 
@@ -48,7 +48,7 @@ This register is a selected set of relevant surfaced records, not a census of al
 | Tarapore dataset — https://zenodo.org/records/831471 | Batch 1 | Supplementary data record, not an independent paper | Potentially useful independent fault-evaluation data provenance | Repository metadata surfaced; data not downloaded or analyzed |
 | Choudhury journal version — https://iliad.stanford.edu/pdfs/publications/choudhury2022dynamic.pdf | Batch 1 | Related version, not counted as independent evidence | Same research line; avoid double counting | Search metadata only; version differences not analyzed |
 
-Public mirrors and secondary bibliographic aggregators of included studies are not counted as separate papers. Candidate records mentioned in earlier conversation but not verified by this pass (including ROS/Kubernetes and the 2025 hindsight-optimization paper) remain pending, not confirmed exclusions or included evidence.
+Public mirrors and secondary bibliographic aggregators of included studies are not counted as separate papers. The ROS/Kubernetes lead was verified in the follow-up below. The 2025 hindsight-optimization lead remains pending.
 
 ## 4. Access checks and negative/contrary findings
 
@@ -87,6 +87,33 @@ Platform: public web search through Codex. Provider default ordering and no date
 | [Faruq et al. author PDF references](https://www.cs.ox.ac.uk/david.parker/papers/taas-stapu.pdf) | Backward check followed the prior multi-robot temporal-logic task allocation line cited in its related work. Kept as a lead because activity/task assumptions must be verified before transferring comparisons. The forward title/citation searches surfaced project publication lists and related methods, with no verified direct end-to-end match. This limited check cannot establish absence. |
 | [State-correlation measurement scheduling candidate](https://www.sciencedirect.com/science/article/pii/S2214209623001122) | Uncertain. Direct publication access returned HTTP 403; exact method remains unknown. |
 
-## 6. Outstanding work and validity statement
+## 6. Query trail recovered from study session 6 — 2026-12-01
+
+The study conversation reports an initial ChatGPT public-web pass with the following exact query strings. It reports default relevance order, no platform date filter, an intended manual 2020–2026 window, with justified older exceptions, and English search terms. Independent tool-level results, exact counts and per-query provenance for this earlier pass are unknown. These rows document the reported search and do not add result counts or double-count duplicate queries from section 2.
+
+| Earlier query | Exact string |
+|---|---|
+| S6-Q01 | `("UAV swarm" OR "multi-robot") ("verified reconnection" OR "re-admission" OR "reconnection") ("task reassignment" OR "role eligibility" OR "state synchronization" OR "identity management")` |
+| S6-Q02 | `("robotic swarm" OR "robot fleet") ("rolling update" OR "over-the-air programming" OR "dynamic software update") ("mission continuity" OR "mixed versions" OR "rollback")` |
+| S6-Q03 | `"cooperative localization" ("relative measurement scheduling" OR "landmark selection") ("intermittent measurements" OR "resource-constrained" OR observability)` |
+| S6-Q04 | `"multi-robot task allocation" ("capability loss" OR "component failures") ("contingency planning" OR "task reassignment") heterogeneous` |
+| S6-Q05 | `("robot swarm" OR "multi-robot") ("fault injection" OR "fault diagnosis") ("ground truth" OR "false positives" OR "hardware experiments")` |
+| S6-Q06 | `"Over-the-Air Updates for Robotic Swarms" Varadharajan Buzz rollback` |
+| S6-Q07 | `"Generic, scalable and decentralized fault detection for robot swarms" Tarapore` |
+| S6-Q08 | `"Scheduling Dynamic Software Updates in Mobile Robots" NeRTA citing related robotic software update scheduling` |
+| S6-Q09 | `"RobOTAP" "Over-the-Air Updates for Robotic Swarms" citation` |
+| S6-Q10 | `"Measurement Scheduling for Cooperative Localization in Resource-Constrained Conditions" citing measurement selection` |
+
+The following title checks were independently run on 2026-12-01 using Codex public web search with default ordering and no filters. Counts and per-query result ranks are unknown.
+
+| Exact verification query | Decision and evidence |
+|---|---|
+| `"From Design to Deployment: Decentralized Coordination of Heterogeneous Robotic Teams" ROSBuzz St-Onge rolling updates version consensus runtime verification` | Include as supplementary. [St-Onge et al.](../library/stonge2020/README.md) §2.4.2 explicitly refers back to Varadharajan et al. for the update mechanism. §3 covers field task-allocation and coverage demonstrations. |
+| `"Container Orchestration with Kubernetes for ROS-Based Robot Software" 2026 Applied Sciences readiness rolling update` | Include as supplementary. [Hopf et al.](../library/ros-kubernetes2026/README.md) §§3.2.1 and 4.4 cover workload-aware readiness and measured interruptions. Treat ROS/Kubernetes as a subsystem comparison. |
+| `St-Onge Varadharajan "Over-the-Air Updates for Robotic Swarms" field experiments 30 robots ROSBuzz institutional accepted manuscript` | Confirm [Varadharajan et al.](../library/varadharajan2018/README.md). The field study uses four UAVs and thirty repetitions per configuration. Keep repetitions, vehicle count and simulated scale separate. |
+
+The [Yang et al. publisher copy](../library/yang2026/README.md) lists Notomista et al. in reference 11. This verifies a citation connection and does not establish equivalence of the two methods.
+
+## 7. Outstanding work and validity statement
 
 Native IEEE Xplore, ACM DL and Scholar searches, exact result counts and ranked lists, full-text screening of pending candidates, exhaustive forward/backward citation tracking, deduplication across full result exports, and date-filtered reproducible screening are not complete. No PRISMA flow/count is claimed. Original supplied-paper discovery dates and historical search counts are unknown. No method was executed or validated here. The five core sources support the reading notes and comparator analysis. The remaining screening, source comparisons and proposed project choices await independent team review. The scope is a targeted search.

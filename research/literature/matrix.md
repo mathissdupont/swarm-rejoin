@@ -1,6 +1,6 @@
 # Literature matrix
 
-Updated on 2026-12-01. The registry contains **54 references**. Four R04 additions cover fault evaluation and task allocation under uncertainty. Fifteen R07 time/freshness records were added to the earlier 35: the initial 16, four sources from the R03 follow-up, two R02 library references, five retained candidate-assessment sources, four originality-follow-up sources, two recovery-planning comparators and two PX4 setup guides. Reading depth differs by source; this count is not a completed-review count or a systematic-review inclusion count. `Unknown` means unexamined, not absent.
+Updated on 2026-12-01. The registry contains **56 references**. Six R04 additions cover fault evaluation, deployment and task allocation under uncertainty. Fifteen R07 time/freshness records were added to the earlier 35: the initial 16, four sources from the R03 follow-up, two R02 library references, five retained candidate-assessment sources, four originality-follow-up sources, two recovery-planning comparators and two PX4 setup guides. Reading depth differs by source; this count is not a completed-review count or a systematic-review inclusion count. `Unknown` means unexamined, not absent.
 
 Metadata, access details, and proposed leads are in [sources.json](sources.json); citation records are in [references.bib](references.bib).
 
@@ -37,7 +37,7 @@ Full-text/PDF storage and acquisition gaps are indexed separately in the [source
 | `aljaafreh2026` | Selected publisher mode-management/discussion passages; original PDF blocked | Navigation source quarantine and reintegration already have related work | Full method/claims not reviewed; software-update/swarm-role coverage unknown |
 | `rodriguez2025` | Abstract and selected CoFI/ConOps passages; original PDF blocked | Formation-state/fault modeling involving navigation, link and energy faults | Exact reproducibility and update-security coverage not confirmed |
 
-| `varadharajan2018` | Selected indexed manuscript, page 3 / Figure 1 | Swarm OTA, rollback and membership handling | Local PDF timeout, redistribution unconfirmed; complete navigation-role comparison pending |
+| `varadharajan2018` | Selected accepted-manuscript sections, pp. 3, 5–6 and Figs. 1, 3 | Swarm script OTA, rollback, separate simulation and four-quadrotor field configuration | Redistribution unconfirmed; complete navigation-role comparison pending |
 | `robotap2024` | HAL v1; selected §§III–VI, original evaluation pages 6–7 | Signed and hash-checked MCU transfer, with separate reboot and timing to hash verification | Fig. 7/Table I discrepancy and matching Linux stage costs remain open; fallback is future work in this paper |
 | `openswarm-d24` | Official cover/executive summary only | Attested firmware state before network admission | Distribution restricted, methods unreviewed; public label is not a reuse license |
 | `shagor2026` | Article in Press abstract and limitations | Software admission and rollback/persistence boundary | No full-paper review or hardware assurance; NC/ND conversion not published |
@@ -84,3 +84,5 @@ Selected passages and acquisition status are audited in the [R07 evidence append
 | `choudhury2020` | Conference; author abstract | Individual policy tree search plus multi-robot conflict resolution | Detailed assumptions and matched implementation unchecked |
 | `faruq2024` | Journal; selected sections | Preemptive failure-state task reallocation under probabilistic outcomes | Tasks require single robots; mapping to updates and qualified team roles remains open |
 | `yang2026` | Journal; selected sections | Event-triggered target reassignment after partial capability degradation | External capability state and planar motion model; security and ground-update fit unverified |
+| `stonge2020` | Journal; selected sections, publisher PDF | ROSBuzz OTA script updates and version agreement in the Varadharajan system lineage | Security or navigation-role equivalence to companion activation and recovery remains unverified |
+| `ros-kubernetes2026` | Journal; selected sections, publisher PDF | Readiness-gated rolling replacements for ROS workloads with workload-dependent interruptions | Evidence applies to ROS orchestration and test workloads. Secure re-admission and qualified flight roles remain unexamined |

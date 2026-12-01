@@ -10,13 +10,13 @@ Companion documents: [Reading Notes](R04_Reading_Notes.md) and [Search Log](../l
 
 Which existing swarm or multi-robot methods constitute fair comparators for joint navigation trust and software-state decisions, including secure re-admission, update scheduling, recovery, and operational role assignment?
 
-The proposed comparison prioritizes mission continuity during update and recovery within mandatory security constraints. Update and recovery duration are secondary costs. This objective and the five design candidates below are submitted for team review.
+Halil Abacı prioritizes mission continuity during update and recovery within the mandatory security constraints. Update and recovery duration remain secondary costs. He supports investigating the five design candidates below. The objective and candidates are submitted for independent team review.
 
 Project boundaries come from [ADR 0002](../../docs/decisions/0002-update-mvp-requirements.md), [ADR 0003](../../docs/decisions/0003-companion-deployment-and-ground-activation.md), the [evaluation plan](../../docs/06-evaluation-plan.md) and the [D01 recovery and role contract](../../docs/14-recovery-and-role-contract.md). The update target is the Linux companion mission/coordination application. Activation and fallback require verified landed/disarmed conditions and the prescribed physical/operational lock. In-flight software changes are out of scope. In-air re-admission without a software change is a separate case. Connectivity, a version report, and a fresh trustworthy navigation observation are distinct events. An estimator may remain running in another process during companion restart; wrapping an old observation in a fresh response does not renew its production timestamp.
 
 ## 2. Review method and evidence boundary
 
-This review uses five core papers [1–5]. The submission check inspected the relevant original passages on 2026-12-01 and checked the Dong pre-proof and RobOTAP evaluation in the rendered PDFs. The [search log](../literature/R04_Search_Log.md) distinguishes discovery recorded during the study session from the follow-up checks for this submission. The intended publication window is 2020–2026, with justified older exceptions [6,7]. Three supplementary planning or allocation sources [8–10] test the breadth of the proposed comparison. Database-native screening, full counts and complete citation chasing remain open.
+This review uses five core papers [1–5]. The submission check inspected the relevant original passages on 2026-12-01 and checked the Dong pre-proof and RobOTAP evaluation in the rendered PDFs. The [search log](../literature/R04_Search_Log.md) distinguishes discovery recorded during the study session from the follow-up checks for this submission. The intended publication window is 2020–2026, with justified older exceptions [6,7]. Supplementary sources [6–12] cover swarm script updates, workload readiness, fault evaluation and task planning. Database-native screening, full counts and complete citation chasing remain open.
 
 ## 3. Method and assumption matrix
 
@@ -45,6 +45,8 @@ Adaptation burden is a qualitative engineering judgment. Unknown marks an unexam
 
 The supplementary evidence sets two important limits. Faruq et al. [9, §§5.3, 6] already plan ahead for probable reallocation states in a probabilistic model with independent single-robot tasks. Yang et al. [10, §§2–4] reassess target assignments when an externally reported partial capability loss leaves a UAV operational, with evaluation in planar simulation. Their roles, fault observations and objectives differ from a ground activation and secure recovery comparison. They constrain claims about generic lookahead and event-triggered reallocation and can inform a matched subsystem study.
 
+Varadharajan et al. [6, pp. 3, 5–6] and St-Onge et al. [11, §2.4.2, Fig. 4 and §3] establish swarm behavior-script updates with a standby and agreement step. St-Onge et al. describe the same update lineage, so the descriptions do not provide independent replications. Hopf et al. [12, §§3.2.1 and 4.4] show workload-aware rolling replacements in ROS/Kubernetes with reported disruption in some communication patterns. These are useful comparators for version coordination and application readiness. Matching them to current release authorization, permission to activate on the ground and navigation-role eligibility requires further work.
+
 ## 4. Literature-supported design candidates
 
 ### Dynamic role eligibility
@@ -53,7 +55,7 @@ Membership and eligibility for a particular role may be evaluated separately. Ya
 
 ### Role unavailability time
 
-RobOTAP measures OTA duration only through image hash verification [3, §V]; NeRTA studies update timing rather than end-to-end re-entry [1, §8]; Yan et al. describe estimator membership conditions [2, Remark 2]. These distinctions motivate measuring technical update completion separately from operational role readiness. Record three timestamps for a robot and role: eligibility under current evidence, operational readiness, and actual assignment. Start an unavailability interval when a previously ready robot can no longer serve that role. End it when both current eligibility and operational readiness return, including any required ground wait, activation, verification, launch and transit. A ready robot held in reserve contributes to the pool of feasible options. Its contribution to delivered service begins on assignment and effective service. Right-censor unresolved intervals at the evaluation horizon. This is a proposed project metric, not a published metric attributed to these papers.
+RobOTAP measures OTA duration only through image hash verification [3, §V]; NeRTA studies update timing rather than end-to-end re-entry [1, §8]; Yan et al. describe estimator membership conditions [2, Remark 2]. These distinctions motivate measuring technical update completion separately from operational role readiness. Timestamp transfer, verification, activation, restart, health checks and any authorized fallback as distinct events. For each role, also record when current evidence restores eligibility, when the vehicle is operationally ready, and when it is assigned. Start an unavailability interval when a previously ready robot can no longer serve that role. End it when both current eligibility and operational readiness return, including any required ground wait, activation, verification, launch and transit. A ready robot held in reserve contributes to the pool of feasible options. Its contribution to delivered service begins on assignment and effective service. Right-censor unresolved intervals at the evaluation horizon. This is a proposed project metric, not a published metric attributed to these papers.
 
 ### Evidence-based dynamic re-admission
 
@@ -106,7 +108,7 @@ In this designed example, two grounded vehicles are eligible to start an update.
 | Generic contingency-aware B3, worst-branch shortfall | Other vehicle | The qualified vehicle remains available |
 | P with the same actions, risk criterion and tie-break | Other vehicle | Same first decision and modeled result as generic B3 |
 
-This is a hand trace with stipulated forecasts. The generic-policy equivalence is part of the comparison. Use the [additional D01 trace](../../docs/14-recovery-and-role-contract.md#branch-aware-planning-rule) to check how the assumed role, freshness and readiness inputs are supplied.
+This is a hand trace with stipulated forecasts. The generic-policy equivalence is part of the comparison. The six-vehicle interactive study illustration uses equal-weight role positions and trial durations chosen for explanation. Its displayed percentages and delays are illustrative calculations. Use the [additional D01 trace](../../docs/14-recovery-and-role-contract.md#branch-aware-planning-rule) to check how the assumed role, freshness and readiness inputs are supplied.
 
 ### P-Lookahead (proposed)
 
@@ -140,7 +142,7 @@ Use paired runs with the same initial state and exogenous scenario definitions, 
 - This submission is desk research. Future scenario identifiers E01–E10 are examples for mapping to the existing scenario catalog. No scenario run or hardware result is reported.
 - Core source versions and reported experiments differ. Dong is a journal pre-proof with missing figure graphics in the supplied copy; RobOTAP and Notomista contain source inconsistencies described in Reading Notes.
 - No whole-literature novelty claim or direct numeric cross-platform speed comparison is supported.
-- Halil explicitly supported investigating bounded lookahead in the study discussion. The report submits the remaining candidates and objectives for team consideration. Fixed ID tie-breaking, two-step horizon, risk criterion, example scenarios and hardware budget require team decisions. Independent cross-review is pending.
+- The study discussion records Halil's support for prioritizing mission continuity and investigating all five candidates: dynamic role eligibility, separating update completion from role readiness, evidence-based re-admission, capability-aware capacity and bounded contingency lookahead. Fixed ID tie-breaking, two-step horizon, risk criterion, example scenarios and hardware budget require team decisions. Independent cross-review is pending.
 - Targeted supplementary search remains open. The search log records access limits and provisional exclusions. Teammates should review screening decisions, the nearest source claims and the fair comparator assumptions.
 
 ## References
@@ -156,3 +158,6 @@ Use paired runs with the same initial state and exogenous scenario definitions, 
 9. Faruq, F., Lacerda, B., Hawes, N., & Parker, D. (2024). A Framework for Simultaneous Task Allocation and Planning under Uncertainty. DOI https://doi.org/10.1145/3665499. See the [library record](../library/faruq2024/README.md) for versions and access.
 
 10. Yang, Q., Zhang, Y., Yang, K., Xu, Z., & Shao, S. (2026). Resilient Multi-UAV Mission Execution Under Partial Capability Degradation via Event-Triggered Task Reallocation. Machines 14(11), 1326. [DOI](https://doi.org/10.3390/machines14111326) and [library record](../library/yang2026/README.md).
+
+11. St-Onge, D., Varadharajan, V. S., Švogor, I., & Beltrame, G. (2020). From Design to Deployment: Decentralized Coordination of Heterogeneous Robotic Teams. Frontiers in Robotics and AI 7, 51. [DOI](https://doi.org/10.3389/frobt.2020.00051) and [library record](../library/stonge2020/README.md).
+12. Hopf, N., Arrais, R., Melo, P., Sousa, A., Castro, D. J., & Estela, P. (2026). Container Orchestration with Kubernetes for ROS-Based Robot Software. Applied Sciences 16(17), 8761. [DOI](https://doi.org/10.3390/app16178761) and [library record](../library/ros-kubernetes2026/README.md).

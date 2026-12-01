@@ -1,6 +1,6 @@
 # Research source library
 
-54 source records; 33 full-text Markdown captures; 22 original PDFs. Counts describe stored material, not completed reviews.
+56 source records; 35 full-text Markdown captures; 24 original PDFs. Counts describe stored material, not completed reviews.
 
 Every retained source has a local record. Full text is stored only when retrieval and redistribution are supported. A record-only item is explicitly incomplete; it is not a substitute for the full paper.
 
@@ -35,7 +35,7 @@ Existing material in Ceren's literature folder is indexed in place to avoid dupl
 | [pant2024](pant2024/README.md) | [Full text](../../research/library/pant2024/full-text.md) | [PDF](../../research/library/pant2024/source.pdf) | Complete PDF and automatic text capture; reading status is unchanged. |
 | [flagger-canary](flagger-canary/README.md) | [Full text](../../research/library/flagger-canary/full-text.md) | not located | Original Markdown captured. No separate official PDF was located on the inspected source. |
 | [px4-local-position](px4-local-position/README.md) | [Full text](../../research/library/px4-local-position/full-text.md) | not located | Complete native message-definition source wrapped as Markdown, not the complete generated documentation. No official standalone PDF located. |
-| [varadharajan2018](varadharajan2018/README.md) | Record only | redistribution unconfirmed | Institutional manuscript rights notice requires IEEE permission for redistribution to servers/lists; public retrieval is not a redistribution grant. Local PDF retrieval timed out. Selected indexed passages were checked; no full text is archived. |
+| [varadharajan2018](varadharajan2018/README.md) | Record only | redistribution unconfirmed | Institutional accepted manuscript rights require permission for redistribution to servers or lists. The institutional copy was available for reading on 2026-12-01. Selected methods and field-experiment passages were checked. No PDF or full-text copy is archived. |
 | [robotap2024](robotap2024/README.md) | [Full text](../../research/library/robotap2024/full-text.md) | [PDF](../../research/library/robotap2024/source.pdf) | HAL cover explicitly grants CC BY 4.0. Unchanged seven-page PDF and all-page transcription archived; selected method reading only, no benchmark reproduced. |
 | [openswarm-d24](openswarm-d24/README.md) | Record only | redistribution unconfirmed | Cover marks public release but expressly limits reproduction/distribution to OpenSwarm Consortium members and the European Commission. No repository redistribution permission established; no full text archived. |
 | [shagor2026](shagor2026/README.md) | Record only | redistribution unconfirmed | Publisher PDF retrieved for selected reading. NC/ND terms do not establish permission for this repository full-text conversion/publication workflow; retain a source record and official link, not an archived full-text claim. |
@@ -62,6 +62,8 @@ Existing material in Ceren's literature folder is indexed in place to avoid dupl
 | [choudhury2020](choudhury2020/README.md) | Record only | redistribution unconfirmed | Proceedings abstract and DOI checked. Author preprint identified at https://arxiv.org/abs/2005.13109. Permission to redistribute the complete copy was not established. |
 | [faruq2024](faruq2024/README.md) | Record only | access blocked | Oxford indexes a CC BY 4.0 version of record. Direct institutional access returned 403 and the ACM PDF could not be retrieved. The checked author-hosted PDF at https://www.cs.ox.ac.uk/david.parker/papers/taas-stapu.pdf bears a different copying notice. The publication license is not used to relicense that copy. |
 | [yang2026](yang2026/README.md) | [Full text](../../research/library/yang2026/full-text.md) | [PDF](../../research/library/yang2026/source.pdf) | Publisher PDF and automatic text capture. The title page grants Creative Commons Attribution. Sections 2–4 checked at selected-section depth for R04. |
+| [stonge2020](stonge2020/README.md) | [Full text](../../research/library/stonge2020/full-text.md) | [PDF](../../research/library/stonge2020/source.pdf) | Publisher PDF grants Creative Commons Attribution. Selected passages checked for R04. The unchanged PDF is authoritative for figures, layout and any transcription ambiguities. |
+| [ros-kubernetes2026](ros-kubernetes2026/README.md) | [Full text](../../research/library/ros-kubernetes2026/full-text.md) | [PDF](../../research/library/ros-kubernetes2026/source.pdf) | Publisher PDF grants Creative Commons Attribution. Selected passages checked for R04. The unchanged PDF is authoritative for figures, layout and any transcription ambiguities. |
 
 ## Add or update a source
 
