@@ -63,7 +63,7 @@ Together these works justify a narrow difference to test: with secure activation
 
 ## 4. Comparator design and hand-checked sequence
 
-At each safe opportunity apply identical hard gates to all policies for release, ground state, compatibility, mandatory localization and service floor. Disallow actions with failed or unknown required evidence. When nothing qualifies, defer and record why. Keep attempt and retry accounting the same. Use only the state, measurements, dependencies and timing estimates available at that decision, with identical external inputs and fault streams.
+At each safe opportunity apply identical hard gates to all policies for release, ground state, compatibility, mandatory localization and service floor. Disallow actions with failed or unknown required evidence. Log the gate outcomes, rejected candidates, eligible scores where applicable, and the selected action or reason to defer. Keep attempt and retry accounting the same. Use only the state, measurements, dependencies and timing estimates available at that decision, with identical external inputs and fault streams.
 
 | Policy | Rule among eligible candidates |
 | --- | --- |
@@ -125,3 +125,20 @@ The successful greedy trace covers both roles in all four slots and completes fo
 Record the configuration, software revision, platform/environment, seeded measurement and fault inputs, initial estimates, eligibility windows and independent truth. Repeat matched trials for an app-dependent outage, intact services, a lost anchor, mixed-release denial and a failed update with and without authorized fallback. Predeclare noise, time and role bounds, cost weights, and the stopping horizon. A measured violation of a release or mandatory service gate remains a failure regardless of score.
 
 **Keep** if measured service dependencies affect localization and the uncertainty-aware policy improves true outcomes under common gates at acceptable cost. **Narrow** to readiness and role availability if service separation removes the meaningful localization effect but preserves a testable rollout trade-off. **Park** if useful measurement geometry, independent truth or a matched comparison cannot be established. The numerical trace supports the case split for research. Hardware selection, timing budgets, end-to-end implementation, peer acceptance and empirical performance remain open.
+
+## 6. The ten R09 research proposals
+
+The working sessions developed the following proposals in order. The table records how each informed this assessment and preserves earlier options where the later work revised them.
+
+| No. | Proposal | Disposition in this assessment |
+| ---: | --- | --- |
+| 1 | Separate localization services from the update target and optimize ordering when service loss remains | Compare a separated localization process with a producer that still pauses during an update. The equal-outcome control tests when localization-aware ordering yields no gain (§§2, 4). |
+| 2 | Start with a two-dimensional IMDCL estimator | Retain the planar cooperative-localization model. IMDCL was the initial choice and remains a conditional estimator comparison. Proposal 9 selects DMV for the first rollout study (§1). |
+| 3 | Evaluate observability and estimator consistency | Check the usable measurement geometry separately from radio connectivity. Compare covariance with independent-ground-truth error and consistency metrics (§§1, 4, 5). |
+| 4 | Stage updates and guard each transition | Separate staging and verification, ground-only activation, health checks and role restoration. Define authorized fallback or isolation and timestamp each service outage (§§2, 4). |
+| 5 | Permit controlled mixed-version operation | Require explicitly validated interfaces and role eligibility in each v1/v2 direction. Unknown compatibility blocks the affected use (§2). |
+| 6 | Choose the estimator according to actual service dependencies | Compare IMDCL broadcast and shared-state requirements with DMV pairwise requirements. Keep the server-assisted option conditional on an admissible server (§§1, 3). |
+| 7 | Use constraint-based, explainable update scheduling and replan when conditions change | Record why candidates qualify, fail or defer. Use greedy selection for the first study, exhaustive comparison for the toy case and conditional follow-up on lookahead and dynamic programming (§4). |
+| 8 | Use service-specific readiness and controlled handoff in a hybrid architecture | Keep independent services available where feasible. For a dependent service, authorize one producer and validate any state transfer before granting duties to the replacement (§2). |
+| 9 | Adopt observer-only DMV and a versioned measurement interface | Use pairwise range/bearing observations with compatible neighbor beliefs. Specify units, frames, timestamps, covariance and validity checks (§1). |
+| 10 | Combine hard eligibility gates with a weighted ordering objective | Apply the same mandatory gates to every policy. Rank the remaining candidates by predicted localization, discretionary mission-service and duration costs. Check the greedy rule against fixed and topology-only orders and record its toy optimum gap (§4). |
