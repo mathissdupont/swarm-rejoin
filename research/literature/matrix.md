@@ -1,6 +1,6 @@
 # Literature matrix
 
-Updated on 2026-11-29. The registry contains **50 references**: fifteen R07 time/freshness records added to the earlier 35: the initial 16, four sources from the R03 follow-up, two R02 library references, five retained candidate-assessment sources, four originality-follow-up sources, two recovery-planning comparators and two PX4 setup guides. Reading depth differs by source; this count is not a completed-review count or a systematic-review inclusion count. `Unknown` means unexamined, not absent.
+Updated on 2026-12-01. The registry contains **58 references**, including eight entries added for R09. Reading depth differs by source. This is a registry count. `Unknown` indicates an unexamined feature.
 
 Metadata, access details, and proposed leads are in [sources.json](sources.json); citation records are in [references.bib](references.bib).
 
@@ -22,7 +22,7 @@ Full-text/PDF storage and acquisition gaps are indexed separately in the [source
 | `px4-multi` | Official guide; selected passages | Multi-vehicle simulation starting point | Tested environment, pinned revision, resource use, and chosen integration interfaces |
 | `mavlink-signing` | Official guide; selected passages | Message authentication mechanism to inspect during integration | Actual support/configuration in the chosen stack; it does not replace artifact or runtime checks |
 | `uptane-deployment` | Official versioned guide; section 3.1 | Discusses secure-time requirements, ahead/behind clocks, and risks of civilian GPS time | Applicability to bounded swarm disconnections and exact policy comparison |
-| `yan2020` | Journal; institutional indexed abstract | Cooperative-localization measurement scheduling under resource constraints | Full algorithm, estimator assumptions, and relevance to software-update scheduling; direct open was rate-limited |
+| `yan2020` | Journal, author full text §§II–III, Algorithm 1 and Remark 2, selected §IV | Measurement scheduling under resource constraints with a cooperative EKF | Transfer to DMV software rollout, which this paper does not evaluate |
 | `galileo-faq` | Official FAQ; selected passages | Distinguishes OSNMA navigation-data authentication from full PVT authentication | Receiver requirements and feasibility; no receiver implementation is implied |
 | `maharmeh2025` | Survey; selected supplied-PDF passages and metadata | Supports R03's error taxonomy and separation of monitoring from error bounds | Full review and original-method follow-up remain pending |
 | `boguspayev2023` | Survey; selected supplied-PDF integration passages | Supports loose/tight measurement-interface background; detailed deep-coupling treatment is excluded | No demonstrated optimality of the proposed UAV estimator |
@@ -80,3 +80,18 @@ Selected passages and acquisition status are audited in the [R07 evidence append
 | `catuogno2023` | Supplied PDF; abstract and scope screening only; survey, not independent R07 empirical validation | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
 | `margaria2021` | Supplied 18-page PDF; abstract and scope screening only; trusted software/time-distribution boundary | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
 | `mercury2017` | Official USENIX abstract/metadata only; no full-method review or R07 performance transfer | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+
+## R09 cooperative localization and rolling updates
+
+See the [R09 candidate assessment](../reports/R09_T4_Cooperative_Localization_Rollout_Assessment.md#3-nearest-work-and-transfer-limits) for claims and transfer limits. Its search log also records screened leads.
+
+| ID | Type / reviewed material | Directly supported relevance | Still to check |
+| --- | --- | --- | --- |
+| `zhu2019-dmv` | Selected author full text, §§II–III and eqs. (9), (12)–(17), checked for the observer-only DMV update and its covariance bound. | Pairwise estimation with uncertain cross-covariances and a covariance bound. | Validity, compute costs and outage continuity on the proposed platform. |
+| `kia2016-imdcl` | Selected author PDF, Algorithm 2 and p. 22 on broadcast and missed updates. | Centralized-equivalent decentralized EKF under the stated assumptions. | State continuity and reliable updates under companion downtime. |
+| `kia2018-unreliable` | Selected author PDF, §IV on server-assisted relative updates and limited delivery. | A server-assisted alternative that permits opportunistic corrections. | Admissibility and availability of the server under the project boundary. |
+| `huang2011-oc-ekf` | Selected author PDF, §§3–4 and 6–7 on relative-pose observability, filter consistency and evaluation. | Observability and linearization limits under a relative-pose model. | Windowed rank, conditioning and error in the R09 sensor model. |
+| `wang2025-cls` | Selected supplied publisher full text, §§II-C and IV–V, Algorithms 1–2, Fig. 9 and Table VI. | Performance-constrained link scheduling and a simulated interruption/replanning case. | An estimator-aware software rollout and mixed-release evaluation under separate availability graphs. |
+| `stonge2020` | Selected publisher full text, §2.4.2 and Fig. 4 on ROSBuzz standby, agreement and behavior update. | Swarm-specific companion coordination and staged common-version transition. | Directional mixed-release eligibility and estimator continuity. |
+| `ros-kubernetes2026` | Selected publisher full text, §§3.2.1–3.2.2, 4.4, 4.5.1 and 5 on ROS-aware readiness, persistent state and limits. | Readiness-gated ROS workload replacement and validation scope. | Estimator state continuity and representative companion resource overhead. |
+| `wang-zhan2025-ion` | Publisher abstract and metadata only. Full text unavailable to the reading sessions and not obtained during the handoff. | Screened as a measurement-scheduling lead. Excluded from R09 claim evidence. | Full methods, assumptions and results are unknown in this review. |

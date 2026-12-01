@@ -3,14 +3,14 @@
 - Source ID: `yan2020`
 - Original authors/contributors: Yan, Qi and Jiang, Li and Kia, Solmaz S.
 - Canonical source: https://escholarship.org/uc/item/0b158460
-- Retrieved/checked: 2026-11-10
-- Version: See source publication / snapshot
+- Retrieved/checked: 2026-12-01
+- Version: arXiv:1912.04709 author manuscript, matched to IEEE Robotics and Automation Letters 5(2)
 - Capture status: `record_only`; PDF: `redistribution_unconfirmed`
 - Rights/license: unconfirmed
-- Rights evidence: Not established
+- Rights evidence: https://arxiv.org/abs/1912.04709
 - License link: Not established
 
-Institutional page/PDF requests returned HTTP 202 without article content. Crossref lists IEEE terms rather than an established public-republication license.
+Selected passages of the public author manuscript were checked for R09. Institutional page/PDF restrictions were recorded earlier. Public access to the author manuscript does not establish repository redistribution permission.
 
 ## Stored files
 

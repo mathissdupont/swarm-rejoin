@@ -269,3 +269,30 @@ Platform: web search, default ranking, no year/domain restriction unless stated 
 Metadata matching: original PDF covers plus official RFC/arXiv/publisher/author/ION/USENIX records; Crossref queries for the retained DOI list. Crossref failed to resolve formal-UpKit and Margaria records in this pass; their direct publisher/PDF evidence is identified. No negative bibliographic existence claim follows from failed lookup.
 
 Reference chasing was bounded to the supplied research bibliography and directly retrieved nearest update/time papers. A complete forward/backward citation closure has not been established. The [R07 assessment](../reports/R07_Secure_Update_Freshness_Research_Report.md) therefore retains a conditional characterization question and explicitly rejects any first-work or inherent hybrid-novelty claim.
+
+## R09 — Cooperative localization and rolling updates — 2026-12-01
+
+The candidate review started from five PDFs supplied for the R09 reading sessions. The dialogue then followed citations on intermittent cooperative localization, measurement scheduling and robot rollouts. The dialogue preserved example query strings but did not record exact per-query dates, filters, rankings or counts. On 2026-12-01 the handoff rechecked selected primary passages in the author manuscripts, publisher material and supplied IEEE journal PDF. It matched the PDF versions to the article records before extracting claims. This was a targeted web and citation follow-up with default web ordering and no date or language filters. Counts were not collected.
+
+Exact queries from the 2026-12-01 follow-up include:
+
+```text
+robot fleet rolling software update cooperative localization measurement graph estimator uncertainty observability outage software maintenance multi robot swarm scheduling
+"rolling updates" "cooperative localization" robots localization service version compatibility
+"observer" "range-bearing" cooperative localization multirobot estimator software updates time sync robotics observability
+"Container Orchestration with Kubernetes for ROS-Based Robot Software" Hopf MDPI DOI
+"Energy-Efficient Distributed Cooperative Localization by Sensor and Communication Link Scheduling" 3562271 PDF full Hanyu Wang
+"Energy-Efficient Multi-UAV Cooperative Localization by Measurement Scheduling" Wang Zhan ION DOI
+```
+
+| Candidate or study family | Disposition and access |
+| --- | --- |
+| Zhu and Kia DMV; Kia, Rounds and Martínez IMDCL; Kia et al. server-assisted method | Include selected author full-text sections. The original method and the imperfect-link alternatives answer different dependency questions. Keep one record per published study; each author manuscript is a version of its corresponding published article. |
+| Huang et al.; Yan et al. | Include selected author full text for observability/consistency and measurement-selection assumptions. Keep Huang's relative-pose gauge analysis separate from the known-heading case evaluated here. |
+| IEEE IoT Journal Wang et al. | Include selected passages from the supplied 15-page publisher PDF. The author's institutional access and the copy supplied for this work support reading. The publisher's rights notice restricts republication. Keep a [record only](../library/wang2025-cls/README.md). |
+| ION GNSS+ Wang and Zhan | Exclude from evidence at this stage. The [publisher's abstract](https://www.ion.org/publications/abstract.cfm?articleID=20356) is accessible, and full text was not obtained. This is a different study from the IEEE IoT Journal paper. Method and results remain unverified for R09. |
+| Varadharajan et al.; St-Onge et al. | Include the accepted manuscript and publisher text as related swarm update evidence. The shared ROSBuzz update lineage is not independent replication. The accepted IEEE paper has restricted redistribution. |
+| Hopf et al.; El Yaacoub et al. | Include selected sections on ROS application readiness and controller scheduling, respectively. Preserve the distinction between the layer being updated and the validation environment. |
+| Zhang and Shen, [Task-Oriented Network Ranging via Joint Graph and Schedule Design](https://arxiv.org/abs/2611.24702), and [Nonlinear observability analysis of multi-robot cooperative localization](https://www.sciencedirect.com/science/article/pii/S0167691122001323) | Uncertain adjacent leads from the follow-up. The preprint abstract and publisher landing page identify ranging and observability questions. They were not used as evidence for the update interface or ordering. Inspect their full models if the measurement/rank assumptions change. |
+
+The [candidate assessment](../reports/R09_T4_Cooperative_Localization_Rollout_Assessment.md#3-nearest-work-and-transfer-limits) records exact passages, transfer limits and the smallest matched comparison. An independent screening review and broader forward citation search are pending. A targeted search cannot establish feature absence or a priority claim.

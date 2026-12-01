@@ -1,6 +1,6 @@
 # Research source library
 
-50 source records; 31 full-text Markdown captures; 20 original PDFs. Counts describe stored material, not completed reviews.
+58 source records; 33 full-text Markdown captures; 22 original PDFs. Counts describe stored material, not completed reviews.
 
 Every retained source has a local record. Full text is stored only when retrieval and redistribution are supported. A record-only item is explicitly incomplete; it is not a substitute for the full paper.
 
@@ -22,7 +22,7 @@ Existing material in Ceren's literature folder is indexed in place to avoid dupl
 | [px4-multi](px4-multi/README.md) | [Full text](../../research/library/px4-multi/full-text.md) | not located | Original Markdown captured. No separate official PDF was located on the inspected source. |
 | [mavlink-signing](mavlink-signing/README.md) | [Full text](../../research/library/mavlink-signing/full-text.md) | not located | Original Markdown captured. No separate official PDF was located on the inspected source. |
 | [uptane-deployment](uptane-deployment/README.md) | [Full text](../../research/library/uptane-deployment/full-text.md) | [PDF](../../research/library/uptane-deployment/source.pdf) | Complete PDF and automatic text capture; reading status is unchanged. |
-| [yan2020](yan2020/README.md) | Record only | redistribution unconfirmed | Institutional page/PDF requests returned HTTP 202 without article content. Crossref lists IEEE terms rather than an established public-republication license. |
+| [yan2020](yan2020/README.md) | Record only | redistribution unconfirmed | Selected passages of the public author manuscript were checked for R09. Institutional page/PDF restrictions were recorded earlier. Public access to the author manuscript does not establish repository redistribution permission. |
 | [galileo-faq](galileo-faq/README.md) | Record only | access blocked | Official page retrieval returned HTTP 403. No complete local capture or source-specific redistribution evidence was obtained. |
 | [maharmeh2025](maharmeh2025/README.md) | [Full text](../../research/literature/cerentolunay/sensors-25-00358-v2.md) | [PDF](../../research/literature/cerentolunay/sensors-25-00358-v2.pdf) | Existing full PDF/Markdown indexed in place; original author, license, and conversion notices retained. |
 | [boguspayev2023](boguspayev2023/README.md) | [Full text](../../research/literature/cerentolunay/applsci-13-04819.md) | [PDF](../../research/literature/cerentolunay/applsci-13-04819.pdf) | Existing full PDF/Markdown indexed in place; original author, license, and conversion notices retained. |
@@ -35,7 +35,7 @@ Existing material in Ceren's literature folder is indexed in place to avoid dupl
 | [pant2024](pant2024/README.md) | [Full text](../../research/library/pant2024/full-text.md) | [PDF](../../research/library/pant2024/source.pdf) | Complete PDF and automatic text capture; reading status is unchanged. |
 | [flagger-canary](flagger-canary/README.md) | [Full text](../../research/library/flagger-canary/full-text.md) | not located | Original Markdown captured. No separate official PDF was located on the inspected source. |
 | [px4-local-position](px4-local-position/README.md) | [Full text](../../research/library/px4-local-position/full-text.md) | not located | Complete native message-definition source wrapped as Markdown, not the complete generated documentation. No official standalone PDF located. |
-| [varadharajan2018](varadharajan2018/README.md) | Record only | redistribution unconfirmed | Institutional manuscript rights notice requires IEEE permission for redistribution to servers/lists; public retrieval is not a redistribution grant. Local PDF retrieval timed out. Selected indexed passages were checked; no full text is archived. |
+| [varadharajan2018](varadharajan2018/README.md) | Record only | redistribution unconfirmed | The institutional accepted PDF was accessible for reading and selected passages were checked for R09. The manuscript rights notice requires IEEE permission for redistribution to servers/lists. No full text is archived. |
 | [robotap2024](robotap2024/README.md) | [Full text](../../research/library/robotap2024/full-text.md) | [PDF](../../research/library/robotap2024/source.pdf) | HAL cover explicitly grants CC BY 4.0. Unchanged seven-page PDF and all-page transcription archived; selected method reading only, no benchmark reproduced. |
 | [openswarm-d24](openswarm-d24/README.md) | Record only | redistribution unconfirmed | Cover marks public release but expressly limits reproduction/distribution to OpenSwarm Consortium members and the European Commission. No repository redistribution permission established; no full text archived. |
 | [shagor2026](shagor2026/README.md) | Record only | redistribution unconfirmed | Publisher PDF retrieved for selected reading. NC/ND terms do not establish permission for this repository full-text conversion/publication workflow; retain a source record and official link, not an archived full-text claim. |
@@ -58,6 +58,14 @@ Existing material in Ceren's literature folder is indexed in place to avoid dupl
 | [catuogno2023](catuogno2023/README.md) | [Full text](../../research/literature/cerentolunay/cryptography-07-00030.md) | [PDF](../../research/literature/cerentolunay/cryptography-07-00030.pdf) | Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth. |
 | [margaria2021](margaria2021/README.md) | [Full text](../../research/literature/cerentolunay/applsci-11-08288-v2.md) | [PDF](../../research/literature/cerentolunay/applsci-11-08288-v2.pdf) | Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth. |
 | [mercury2017](mercury2017/README.md) | Record only | redistribution unconfirmed | Official abstract and publication metadata screened; no full-method reading or repository full-text permission established. |
+| [zhu2019-dmv](zhu2019-dmv/README.md) | Record only | redistribution unconfirmed | Public author manuscript available for reading. Repository redistribution permission has not been established. |
+| [kia2016-imdcl](kia2016-imdcl/README.md) | Record only | redistribution unconfirmed | Public author manuscript available for reading. Repository redistribution permission has not been established. |
+| [kia2018-unreliable](kia2018-unreliable/README.md) | Record only | redistribution unconfirmed | Public author manuscript available for reading. Repository redistribution permission has not been established. |
+| [huang2011-oc-ekf](huang2011-oc-ekf/README.md) | Record only | redistribution unconfirmed | Public author-hosted PDF was available for reading. Repository redistribution permission has not been established. |
+| [wang2025-cls](wang2025-cls/README.md) | Record only | redistribution unconfirmed | Publisher PDF was supplied and checked locally. The 2025 IEEE notice on p. 27307 restricts republication and redistribution. No full text is archived. |
+| [stonge2020](stonge2020/README.md) | [Full text](../../research/library/stonge2020/full-text.md) | [PDF](../../research/library/stonge2020/source.pdf) | Publisher PDF grants Creative Commons Attribution. The unchanged PDF is authoritative for figures, layout and transcription ambiguities. |
+| [ros-kubernetes2026](ros-kubernetes2026/README.md) | [Full text](../../research/library/ros-kubernetes2026/full-text.md) | [PDF](../../research/library/ros-kubernetes2026/source.pdf) | Publisher PDF grants Creative Commons Attribution. The unchanged PDF is authoritative for figures, layout and transcription ambiguities. |
+| [wang-zhan2025-ion](wang-zhan2025-ion/README.md) | Record only | access blocked | Publisher abstract available. Full text was not obtained and redistribution was not established. Different study from wang2025-cls. |
 
 ## Add or update a source
 
