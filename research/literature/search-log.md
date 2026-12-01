@@ -269,3 +269,7 @@ Platform: web search, default ranking, no year/domain restriction unless stated 
 Metadata matching: original PDF covers plus official RFC/arXiv/publisher/author/ION/USENIX records; Crossref queries for the retained DOI list. Crossref failed to resolve formal-UpKit and Margaria records in this pass; their direct publisher/PDF evidence is identified. No negative bibliographic existence claim follows from failed lookup.
 
 Reference chasing was bounded to the supplied research bibliography and directly retrieved nearest update/time papers. A complete forward/backward citation closure has not been established. The [R07 assessment](../reports/R07_Secure_Update_Freshness_Research_Report.md) therefore retains a conditional characterization question and explicitly rejects any first-work or inherent hybrid-novelty claim.
+
+## R04 swarm rejoining and mission-aware updates - 2026-12-01
+
+The [R04 search log](R04_Search_Log.md) records actual study-session queries, a separate submission follow-up, candidate decisions and access limits. See the [comparative report](../reports/R04_Main_Report.md) and [full-text reading notes](../reports/R04_Reading_Notes.md) for assumptions and claim-level evidence. Native-database hit counts and comprehensive citation tracing remain unknown or incomplete.

@@ -1,6 +1,6 @@
 # Research source library
 
-50 source records; 31 full-text Markdown captures; 20 original PDFs. Counts describe stored material, not completed reviews.
+54 source records; 33 full-text Markdown captures; 22 original PDFs. Counts describe stored material, not completed reviews.
 
 Every retained source has a local record. Full text is stored only when retrieval and redistribution are supported. A record-only item is explicitly incomplete; it is not a substitute for the full paper.
 
@@ -8,7 +8,7 @@ Existing material in Ceren's literature folder is indexed in place to avoid dupl
 
 | Source | Capture | Original PDF | Status / limitation |
 | --- | --- | --- | --- |
-| [dong2026](dong2026/README.md) | Record only | access blocked | Crossref records CC BY 4.0 for the version of record. Publisher article requests returned HTTP 403; the official API supplied metadata rather than complete article text, and its PDF request returned 406. No full text is claimed. |
+| [dong2026](dong2026/README.md) | Record only | access blocked | Crossref lists CC BY 4.0 for the version of record. The publisher PDF request returned HTTP 403. The locally checked publisher pre-proof bears a distinct CC BY-NC-ND 4.0 notice and has captions with missing chart graphics. No CC BY full text or PDF archive is claimed for the pre-proof. |
 | [usman2026](usman2026/README.md) | [Full text](../../research/literature/cerentolunay/s10207-026-01233-1.md) | [PDF](../../research/literature/cerentolunay/s10207-026-01233-1.pdf) | Complete PDF and automatic text capture; reading status is unchanged. |
 | [yaacoub2023](yaacoub2023/README.md) | [Full text](../../research/library/yaacoub2023/full-text.md) | [PDF](../../research/library/yaacoub2023/source.pdf) | Complete PDF and automatic text capture; reading status is unchanged. |
 | [kuppusamy2018](kuppusamy2018/README.md) | Record only | redistribution unconfirmed | Publisher metadata carries IEEE terms; a license permitting republication of the complete article has not been established. A public-access link alone is not a redistribution grant. |
@@ -22,7 +22,7 @@ Existing material in Ceren's literature folder is indexed in place to avoid dupl
 | [px4-multi](px4-multi/README.md) | [Full text](../../research/library/px4-multi/full-text.md) | not located | Original Markdown captured. No separate official PDF was located on the inspected source. |
 | [mavlink-signing](mavlink-signing/README.md) | [Full text](../../research/library/mavlink-signing/full-text.md) | not located | Original Markdown captured. No separate official PDF was located on the inspected source. |
 | [uptane-deployment](uptane-deployment/README.md) | [Full text](../../research/library/uptane-deployment/full-text.md) | [PDF](../../research/library/uptane-deployment/source.pdf) | Complete PDF and automatic text capture; reading status is unchanged. |
-| [yan2020](yan2020/README.md) | Record only | redistribution unconfirmed | Institutional page/PDF requests returned HTTP 202 without article content. Crossref lists IEEE terms rather than an established public-republication license. |
+| [yan2020](yan2020/README.md) | Record only | redistribution unconfirmed | Author-linked arXiv PDF at https://arxiv.org/pdf/1912.04709 was accessible for reading. Institutional access was previously incomplete. The public copy does not establish republication rights. No PDF or full text is stored in the repository. |
 | [galileo-faq](galileo-faq/README.md) | Record only | access blocked | Official page retrieval returned HTTP 403. No complete local capture or source-specific redistribution evidence was obtained. |
 | [maharmeh2025](maharmeh2025/README.md) | [Full text](../../research/literature/cerentolunay/sensors-25-00358-v2.md) | [PDF](../../research/literature/cerentolunay/sensors-25-00358-v2.pdf) | Existing full PDF/Markdown indexed in place; original author, license, and conversion notices retained. |
 | [boguspayev2023](boguspayev2023/README.md) | [Full text](../../research/literature/cerentolunay/applsci-13-04819.md) | [PDF](../../research/literature/cerentolunay/applsci-13-04819.pdf) | Existing full PDF/Markdown indexed in place; original author, license, and conversion notices retained. |
@@ -39,7 +39,7 @@ Existing material in Ceren's literature folder is indexed in place to avoid dupl
 | [robotap2024](robotap2024/README.md) | [Full text](../../research/library/robotap2024/full-text.md) | [PDF](../../research/library/robotap2024/source.pdf) | HAL cover explicitly grants CC BY 4.0. Unchanged seven-page PDF and all-page transcription archived; selected method reading only, no benchmark reproduced. |
 | [openswarm-d24](openswarm-d24/README.md) | Record only | redistribution unconfirmed | Cover marks public release but expressly limits reproduction/distribution to OpenSwarm Consortium members and the European Commission. No repository redistribution permission established; no full text archived. |
 | [shagor2026](shagor2026/README.md) | Record only | redistribution unconfirmed | Publisher PDF retrieved for selected reading. NC/ND terms do not establish permission for this repository full-text conversion/publication workflow; retain a source record and official link, not an archived full-text claim. |
-| [notomista2021](notomista2021/README.md) | Record only | redistribution unconfirmed | Public preprint uses an arXiv-specific nonexclusive distribution license; repository redistribution permission is unconfirmed. Retain abstract-level note and metadata; no full text or PDF archived. |
+| [notomista2021](notomista2021/README.md) | Record only | redistribution unconfirmed | Public author preprint at https://arxiv.org/pdf/2105.05586v1 was examined for R04. The arXiv distribution grant and the PDF personal-use notice do not establish permission for repository republication. No PDF or full text is stored. |
 | [swarmada-rollouts](swarmada-rollouts/README.md) | [Full text](../../research/library/swarmada-rollouts/full-text.md) | not located | Complete pinned API and two controller files wrapped as Markdown, plus unchanged Apache license. This is a three-file source snapshot, not the whole project or executed validation. No separate official PDF located. |
 | [px4-ubuntu-setup](px4-ubuntu-setup/README.md) | [Full text](../../research/library/px4-ubuntu-setup/full-text.md) | not located | Complete pinned Markdown captured; existing same-commit PX4 license indexed in place. Captured setup version may differ from current rendered guidance; no setup executed. No official PDF located. |
 | [px4-wsl-setup](px4-wsl-setup/README.md) | [Full text](../../research/library/px4-wsl-setup/full-text.md) | not located | Complete pinned Markdown captured; existing same-commit PX4 license indexed in place. Captured setup version may differ from current rendered guidance; no setup executed. No official PDF located. |
@@ -58,6 +58,10 @@ Existing material in Ceren's literature folder is indexed in place to avoid dupl
 | [catuogno2023](catuogno2023/README.md) | [Full text](../../research/literature/cerentolunay/cryptography-07-00030.md) | [PDF](../../research/literature/cerentolunay/cryptography-07-00030.pdf) | Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth. |
 | [margaria2021](margaria2021/README.md) | [Full text](../../research/literature/cerentolunay/applsci-11-08288-v2.md) | [PDF](../../research/literature/cerentolunay/applsci-11-08288-v2.pdf) | Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth. |
 | [mercury2017](mercury2017/README.md) | Record only | redistribution unconfirmed | Official abstract and publication metadata screened; no full-method reading or repository full-text permission established. |
+| [tarapore2017](tarapore2017/README.md) | [Full text](../../research/library/tarapore2017/full-text.md) | [PDF](../../research/library/tarapore2017/source.pdf) | Publisher PDF and automatic text capture. The title page grants Creative Commons Attribution. Methods, Results and Discussion checked at selected-section depth for R04. |
+| [choudhury2020](choudhury2020/README.md) | Record only | redistribution unconfirmed | Proceedings abstract and DOI checked. Author preprint identified at https://arxiv.org/abs/2005.13109. Permission to redistribute the complete copy was not established. |
+| [faruq2024](faruq2024/README.md) | Record only | access blocked | Oxford indexes a CC BY 4.0 version of record. Direct institutional access returned 403 and the ACM PDF could not be retrieved. The checked author-hosted PDF at https://www.cs.ox.ac.uk/david.parker/papers/taas-stapu.pdf bears a different copying notice. The publication license is not used to relicense that copy. |
+| [yang2026](yang2026/README.md) | [Full text](../../research/library/yang2026/full-text.md) | [PDF](../../research/library/yang2026/source.pdf) | Publisher PDF and automatic text capture. The title page grants Creative Commons Attribution. Sections 2–4 checked at selected-section depth for R04. |
 
 ## Add or update a source
 
