@@ -10,7 +10,7 @@ Companion documents: [Reading Notes](R04_Reading_Notes.md) and [Search Log](../l
 
 Which existing swarm or multi-robot methods constitute fair comparators for joint navigation trust and software-state decisions, including secure re-admission, update scheduling, recovery, and operational role assignment?
 
-Halil Abacı proposes prioritizing mission continuity during update and recovery within the mandatory security constraints. Update and recovery duration are secondary costs. The five design candidates below are submitted for team review.
+The proposed comparison prioritizes mission continuity during update and recovery within mandatory security constraints. Update and recovery duration are secondary costs. This objective and the five design candidates below are submitted for team review.
 
 Project boundaries come from [ADR 0002](../../docs/decisions/0002-update-mvp-requirements.md), [ADR 0003](../../docs/decisions/0003-companion-deployment-and-ground-activation.md), the [evaluation plan](../../docs/06-evaluation-plan.md) and the [D01 recovery and role contract](../../docs/14-recovery-and-role-contract.md). The update target is the Linux companion mission/coordination application. Activation and fallback require verified landed/disarmed conditions and the prescribed physical/operational lock. In-flight software changes are out of scope. In-air re-admission without a software change is a separate case. Connectivity, a version report, and a fresh trustworthy navigation observation are distinct events. An estimator may remain running in another process during companion restart; wrapping an old observation in a fresh response does not renew its production timestamp.
 
@@ -34,7 +34,7 @@ Adaptation burden is a qualitative engineering judgment. Unknown marks an unexam
 
 | Source | Device identity | Update authorization | Package integrity | Running-state evidence | Mission-role eligibility |
 |---|---|---|---|---|---|
-| NeRTA [1, §§3, 8] | Unknown | Unknown | Unknown | Unknown. Stage validity is a planning assumption | Scope is scheduler tasks |
+| NeRTA [1, §§3.2, 8] | Unknown | Release authority policy is unknown. Section 3.2 discusses diff authenticity checking | Section 3.2 discusses integrity checking before controller loading. Evaluation uses a modeled update task | Unknown. Stage validity is a planning assumption | Scope is scheduler tasks |
 | Yan et al. [2, §§II–IV] | Unknown | Outside localization scope | Outside localization scope | Outside localization scope | Estimator participation and measurement availability |
 | RobOTAP [3, §§III–VI] | Source assumes secure developer/controller and controller/gateway links | Preprovisioned signing authority for update metadata | Signed metadata and verified whole-image hash | Separate reboot after verification. Runtime appraisal is unknown | Unknown |
 | Dong et al. [4, §§4, 6] | Identity checked during reconnection | Key-management changes described. Application release authorization is unknown | Program hash checked at reconnection. Update package integrity is unknown | Program-integrity and behavioral checks under the stated trust model | Reconnected members face leadership restrictions. Navigation-based role fitness is unknown |
