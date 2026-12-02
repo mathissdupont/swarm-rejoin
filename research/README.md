@@ -20,6 +20,10 @@ The [2026-11-16 verification-library desk assessment](reports/R02_Verification_L
 
 **Author-stage handoff checked 2026-11-27:** all four R02 authored research deliverables are linked in section 11 of the foundations report. Another-author acceptance remains separate. Numerical budgets, a final executable schema and behavioral experiments belong to subsequent design/implementation work, not an indefinite extension of Samet's initial literature task.
 
+## R04 swarm rejoining and mission-aware updates
+
+Halil Abacı's [R04 report](reports/R04_Main_Report.md), [five reading notes](reports/R04_Reading_Notes.md), and [targeted search and screening log](literature/R04_Search_Log.md) provide author-stage evidence for [issue #4](https://github.com/mathissdupont/swarm-rejoin/issues/4). The report proposes a deterministic static comparator, nominal planning and a stronger generic contingency-aware comparison under the same project constraints. Independent team cross-review is pending.
+
 ## Research closeout
 
 The [2026-11-16 closeout assessment](reports/Research_Closeout_Assessment_2026-11-16.md) records checked issue/artifact status, a main-question/fallback recommendation, nearest-work evidence and exact remaining research acceptance gaps. It is not a completed team meeting, advisor decision or implementation report.
