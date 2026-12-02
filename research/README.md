@@ -16,7 +16,7 @@ The [2026-11-01 independent review](reviews/2026-11-01-r03-review.md) checks sel
 
 The [source-based R02 starting note](reports/R02_Secure_Update_Foundations.md), prepared 2026-11-10, answers the initial update-authority, manifest, verification, recovery, and GNSS-time questions and includes two designed failure traces. It is an assisted draft with explicit remaining work; no handwritten material, implementation results, or independent cross-review are claimed.
 
-The [2026-11-16 verification-library desk assessment](reports/R02_Verification_Library_Assessment.md) compares responsibility levels and recommends Python-TUF 7.0.1 as a first reference for later evaluation. R02 now also includes a mechanism/threat table and explicit fallback/downgrade examples. [Halil Abacı's cross-review](reviews/2026-11-30-r02-halil-review.md) covers the source interpretations, mechanism/threat table and both failure traces. Maintainer acceptance remains pending.
+The [2026-11-16 verification-library desk assessment](reports/R02_Verification_Library_Assessment.md) compares responsibility levels and recommends Python-TUF 7.0.1 as a first reference for later evaluation. R02 now also includes a mechanism/threat table and explicit fallback/downgrade examples. [Halil Abacı's cross-review](reviews/2026-11-30-r02-halil-review.md) covers the source interpretations, mechanism/threat table and both failure traces. The [2 December integration review](reviews/2026-12-02-integration-review.md) accepts this desk deliverable; topic/model/experiment acceptance remains separate.
 
 **Author-stage handoff checked 2026-11-27:** all four R02 authored research deliverables are linked in section 11 of the foundations report. Another-author acceptance remains separate. Numerical budgets, a final executable schema and behavioral experiments belong to subsequent design/implementation work, not an indefinite extension of Samet's initial literature task.
 
@@ -27,6 +27,10 @@ Halil Abacı's [R04 report](reports/R04_Main_Report.md), [five reading notes](re
 ## Research closeout
 
 The [2026-11-16 closeout assessment](reports/Research_Closeout_Assessment_2026-11-16.md) records checked issue/artifact status, a main-question/fallback recommendation, nearest-work evidence and exact remaining research acceptance gaps. It is not a completed team meeting, advisor decision or implementation report.
+
+For current status, use the [2 December integration review](reviews/2026-12-02-integration-review.md) and [research-closeout technical review](reviews/2026-12-02-research-closeout-review.md). The latter checks selected R07 and nearest-work source claims, re-derives the holdover bound, and separates remaining literature acceptance from topic/advisor and model/evaluation decisions. The research stage and final synthesis are still pending; missing experiments do not indefinitely reopen completed candidate assessments.
+
+The [single-question decision proposal](../docs/decisions/0005-research-closeout-proposal.md) and [concrete model/evaluation protocol](reports/Research_Protocol_2026-12-02.md) consolidate the next review into one inspectable package. R07, the six-topic comparison and the benchmark candidate have maintainer-authorized assisted desk acceptance; no human cross-review, advisor answer or completed research gate is invented. The advisor question is tracked in #11; #1/#12/#13 retain their unsatisfied source/team-review requirements.
 
 ## Additional assigned research - 2026-11-27
 

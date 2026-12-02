@@ -15,6 +15,7 @@ The working title is **GNSS-Aware Secure Updates and Rejoining in UAV Swarms**. 
 ## Start here
 
 For the accepted submissions, validation and remaining research gates, read the [2 December integration review](research/reviews/2026-12-02-integration-review.md).
+For the research closeout, use the [source/acceptance review](research/reviews/2026-12-02-research-closeout-review.md), [single-question proposal](docs/decisions/0005-research-closeout-proposal.md) and [concrete model/evaluation protocol](research/reports/Research_Protocol_2026-12-02.md). Remaining source/team/advisor decisions are explicit; these documents do not claim experiments or final approval.
 For the team discussion, begin with the [plain-language idea and originality test](docs/13-team-brief.md).
 For the next work assignments, coding entry criteria and Windows/Linux simulation setup, use the [implementation handoff](docs/15-implementation-handoff.md).
 To run the first executable fixture, follow the [prototype quickstart](docs/16-prototype-quickstart.md).

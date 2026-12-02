@@ -62,3 +62,9 @@ Use the [30 November-2 December contribution gate](12-contribution-and-decision-
 ## Integration acceptance - 2 December 2026
 
 The [maintainer-assisted integration review](../research/reviews/2026-12-02-integration-review.md) accepts the authored R02, R04 and R09/T4 desk deliverables and defines the corresponding #2/#4/#7 completion boundary. The older table above is a historical task index, not a synchronized status feed. R01/R07 acceptance, the R11 advisor question, final topic/contribution decision, and validated D01/D03 contracts remain open. All integrated reports preserve their source-reading and empirical limits; no final research report or advisor approval is inferred.
+
+## Research deliverable closeout - 2 December 2026
+
+Under Samet's subsequent explicit instruction to close deliverable research work, the [technical closeout review](../research/reviews/2026-12-02-research-closeout-review.md) accepts R07/#5, R05/#10 and R11/#9 as assisted desk deliverables. The still-unasked R11 advisor question is transferred to existing R06/#11, not marked answered. The [ADR 0005 proposal](decisions/0005-research-closeout-proposal.md) and [research protocol](../research/reports/Research_Protocol_2026-12-02.md) supply a single question, a bounded navigation-model proposal, strong comparators, three designed hand cases and metric accounting.
+
+Keep #1 open for its required source/another-author review; #11 for the actual advisor/scope decision; #12/#13 for actual model/contract cross-review and final topic-specific acceptance. Do not recreate the delivered research notes or require experimental success before accepting authored candidate assessments. This does not declare the entire research stage complete or invent teammate acceptance.
