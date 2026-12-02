@@ -10,7 +10,7 @@
 - Rights evidence: https://www.mdpi.com/2076-3417/16/17/8761/pdf
 - License link: https://creativecommons.org/licenses/by/4.0/
 
-Publisher PDF grants Creative Commons Attribution. The unchanged PDF is authoritative for figures, layout and transcription ambiguities.
+Publisher PDF grants Creative Commons Attribution. Selected passages checked for R04. The unchanged PDF is authoritative for figures, layout and any transcription ambiguities.
 
 ## Stored files
 
@@ -21,4 +21,4 @@ Publisher PDF grants Creative Commons Attribution. The unchanged PDF is authorit
   - Source URL: https://www.mdpi.com/2076-3417/16/17/8761/pdf
   - SHA-256: `e6872d3d9b75e322be5aaad79a466c68ce454e50bff117b7cc2510e86319b329`
 
-See the [R09 assessment](../../reports/R09_T4_Cooperative_Localization_Rollout_Assessment.md#3-nearest-work-and-transfer-limits) for assessed claims and transfer limits.
+See the [R04 reading notes](../../reports/R04_Reading_Notes.md) for assessed claims and transfer limits.

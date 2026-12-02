@@ -1,6 +1,6 @@
 # Literature matrix
 
-Updated on 2026-12-01. The registry contains **58 references**, including eight entries added for R09. Reading depth differs by source. This is a registry count. `Unknown` indicates an unexamined feature.
+Updated on 2026-12-02. The registry contains **62 references**. Reading depth and access differ by source; this storage/registry count is not a completed-review count. Unknown means unexamined, not absent.
 
 Metadata, access details, and proposed leads are in [sources.json](sources.json); citation records are in [references.bib](references.bib).
 
@@ -8,9 +8,9 @@ Full-text/PDF storage and acquisition gaps are indexed separately in the [source
 
 | ID | Type / reviewed material | Directly supported relevance | Still to check |
 | --- | --- | --- | --- |
-| `dong2026` | Journal; abstract and retrieved reconnection sections | Reconnection includes identity, program integrity, and task-behavior checks | GNSS confidence, update lifecycle/recovery, version dependencies, role decisions, exact trust assumptions |
+| `dong2026` | Journal pre-proof; selected §§4–8 and Fig. 9 rendering | Identity, program integrity and task-behavior checks at reconnection under honest heads | Chart graphics missing in checked pre-proof. Final version and match to navigation-role evidence remain open |
 | `usman2026` | Journal; comparative author-stage desk review of main text/appendix, selected original figures inspected | Update/attestation phases, A/B recovery, measured protocol-operation context and explicit security limits | No result/proof reproduction or independent cross-review; matched trust/navigation/mission assumptions still needed |
-| `yaacoub2023` | Journal; selected full-text target/update-model/limitation passages | Scheduler-dependent idle-time scheduling; evaluation models update duration rather than applying an actual update | Full algorithm/proof/experiment review and matched comparison to ground-only companion updates |
+| `yaacoub2023` | Journal; selected §§3, 5, 7–9 | Scheduler-dependent idle-time scheduling with modeled candidate update and measured controller timing | Match to ground-only companion updates, proof transfer and actual update costs unverified |
 | `kuppusamy2018` | Journal; publisher abstract/metadata | Compromise-resilient vehicle update framework | Mechanisms and experiments in the full article; distinguish article from normative specification |
 | `tuf-spec` | Official specification; version and overview | Secure update reference, observed version 1.0.37 | Exact expiration, metadata consistency, rollback, and key-rotation requirements for any reused implementation |
 | `uptane-standard` | Official versioned specification; selected passages | Vehicle update procedures and secure time requirements | Target/role compatibility mapping, offline behavior, recovery details, and full conformance obligations |
@@ -22,7 +22,7 @@ Full-text/PDF storage and acquisition gaps are indexed separately in the [source
 | `px4-multi` | Official guide; selected passages | Multi-vehicle simulation starting point | Tested environment, pinned revision, resource use, and chosen integration interfaces |
 | `mavlink-signing` | Official guide; selected passages | Message authentication mechanism to inspect during integration | Actual support/configuration in the chosen stack; it does not replace artifact or runtime checks |
 | `uptane-deployment` | Official versioned guide; section 3.1 | Discusses secure-time requirements, ahead/behind clocks, and risks of civilian GPS time | Applicability to bounded swarm disconnections and exact policy comparison |
-| `yan2020` | Journal, author full text §§II–III, Algorithm 1 and Remark 2, selected §IV | Measurement scheduling under resource constraints with a cooperative EKF | Transfer to DMV software rollout, which this paper does not evaluate |
+| `yan2020` | Journal author PDF; selected §§II–IV, Algorithm 1 and Remark 2 | Relative-measurement selection, cross-covariance on membership changes and estimator evaluation | Requires compatible sensors and estimator. Redistribution unconfirmed |
 | `galileo-faq` | Official FAQ; selected passages | Distinguishes OSNMA navigation-data authentication from full PVT authentication | Receiver requirements and feasibility; no receiver implementation is implied |
 | `maharmeh2025` | Survey; selected supplied-PDF passages and metadata | Supports R03's error taxonomy and separation of monitoring from error bounds | Full review and original-method follow-up remain pending |
 | `boguspayev2023` | Survey; selected supplied-PDF integration passages | Supports loose/tight measurement-interface background; detailed deep-coupling treatment is excluded | No demonstrated optimality of the proposed UAV estimator |
@@ -37,12 +37,12 @@ Full-text/PDF storage and acquisition gaps are indexed separately in the [source
 | `aljaafreh2026` | Selected publisher mode-management/discussion passages; original PDF blocked | Navigation source quarantine and reintegration already have related work | Full method/claims not reviewed; software-update/swarm-role coverage unknown |
 | `rodriguez2025` | Abstract and selected CoFI/ConOps passages; original PDF blocked | Formation-state/fault modeling involving navigation, link and energy faults | Exact reproducibility and update-security coverage not confirmed |
 
-| `varadharajan2018` | Selected indexed manuscript, page 3 / Figure 1 | Swarm OTA, rollback and membership handling | Local PDF timeout, redistribution unconfirmed; complete navigation-role comparison pending |
-| `robotap2024` | HAL v1 PDF archived; selected III-IV/VI | Signed/hash-checked robot-swarm image transfer | MCU timings not transferable; planned recovery extensions differ from implemented behavior; later implementations unchecked |
+| `varadharajan2018` | Selected accepted-manuscript sections, pp. 3, 5–6 and Figs. 1, 3 | Swarm script OTA, rollback, separate simulation and four-quadrotor field configuration | Redistribution unconfirmed; complete navigation-role comparison pending |
+| `robotap2024` | HAL v1; selected §§III–VI, original evaluation pages 6–7 | Signed and hash-checked MCU transfer, with separate reboot and timing to hash verification | Fig. 7/Table I discrepancy and matching Linux stage costs remain open; fallback is future work in this paper |
 | `openswarm-d24` | Official cover/executive summary only | Attested firmware state before network admission | Distribution restricted, methods unreviewed; public label is not a reuse license |
 | `shagor2026` | Article in Press abstract and limitations | Software admission and rollback/persistence boundary | No full-paper review or hardware assurance; NC/ND conversion not published |
 
-| `notomista2021` | Original arXiv abstract/license and Crossref metadata only | Feature/capability-aware resilient allocation under environmental/component changes | Full model may subsume our planner; method unreviewed; redistribution unconfirmed |
+| `notomista2021` | arXiv v1; selected §§III–VI | Feature/capability-aware reallocation with constrained assignments and mixed centralized/local control | Robotarium features partly simulated; repository redistribution and match to evidence contract remain open |
 | `swarmada-rollouts` | Three complete pinned source files archived; selected API/batch/recovery inspection | Robot rollout limits, failure pauses and model-recovery/capability context | No build/tests/full audit; firmware rollback field explicitly differs from implemented model recovery |
 
 The [R03 review](../reviews/2026-11-01-r03-review.md) records what was checked and what still blocks scientific acceptance. Survey availability and automatic transcription do not complete the primary-method reading requirement.
@@ -80,6 +80,12 @@ Selected passages and acquisition status are audited in the [R07 evidence append
 | `catuogno2023` | Supplied PDF; abstract and scope screening only; survey, not independent R07 empirical validation | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
 | `margaria2021` | Supplied 18-page PDF; abstract and scope screening only; trusted software/time-distribution boundary | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
 | `mercury2017` | Official USENIX abstract/metadata only; no full-method review or R07 performance transfer | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+| `tarapore2017` | Journal; selected sections | Simulated fault identification with controlled cases and detection-delay/false-alarm trade-off | No secure update or navigation re-admission comparison |
+| `choudhury2020` | Conference; author abstract | Individual policy tree search plus multi-robot conflict resolution | Detailed assumptions and matched implementation unchecked |
+| `faruq2024` | Journal; selected sections | Preemptive failure-state task reallocation under probabilistic outcomes | Tasks require single robots; mapping to updates and qualified team roles remains open |
+| `yang2026` | Journal; selected sections | Event-triggered target reassignment after partial capability degradation | External capability state and planar motion model; security and ground-update fit unverified |
+| `stonge2020` | Journal; selected sections, publisher PDF | ROSBuzz OTA script updates and version agreement in the Varadharajan system lineage | Security or navigation-role equivalence to companion activation and recovery remains unverified |
+| `ros-kubernetes2026` | Journal; selected sections, publisher PDF | Readiness-gated rolling replacements for ROS workloads with workload-dependent interruptions | Evidence applies to ROS orchestration and test workloads. Secure re-admission and qualified flight roles remain unexamined |
 
 ## R09 cooperative localization and rolling updates
 

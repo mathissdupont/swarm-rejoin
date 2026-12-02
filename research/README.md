@@ -16,9 +16,13 @@ The [2026-11-01 independent review](reviews/2026-11-01-r03-review.md) checks sel
 
 The [source-based R02 starting note](reports/R02_Secure_Update_Foundations.md), prepared 2026-11-10, answers the initial update-authority, manifest, verification, recovery, and GNSS-time questions and includes two designed failure traces. It is an assisted draft with explicit remaining work; no handwritten material, implementation results, or independent cross-review are claimed.
 
-The [2026-11-16 verification-library desk assessment](reports/R02_Verification_Library_Assessment.md) compares responsibility levels and recommends Python-TUF 7.0.1 as a first reference for later evaluation. R02 now also includes a mechanism/threat table and explicit fallback/downgrade examples. Another-author source review remains pending.
+The [2026-11-16 verification-library desk assessment](reports/R02_Verification_Library_Assessment.md) compares responsibility levels and recommends Python-TUF 7.0.1 as a first reference for later evaluation. R02 now also includes a mechanism/threat table and explicit fallback/downgrade examples. [Halil Abacı's cross-review](reviews/2026-11-30-r02-halil-review.md) covers the source interpretations, mechanism/threat table and both failure traces. Maintainer acceptance remains pending.
 
 **Author-stage handoff checked 2026-11-27:** all four R02 authored research deliverables are linked in section 11 of the foundations report. Another-author acceptance remains separate. Numerical budgets, a final executable schema and behavioral experiments belong to subsequent design/implementation work, not an indefinite extension of Samet's initial literature task.
+
+## R04 swarm rejoining and mission-aware updates
+
+Halil Abacı's [R04 report](reports/R04_Main_Report.md), [five reading notes](reports/R04_Reading_Notes.md), and [targeted search and screening log](literature/R04_Search_Log.md) provide author-stage evidence for [issue #4](https://github.com/mathissdupont/swarm-rejoin/issues/4). The report proposes a deterministic static comparator, nominal planning and a stronger generic contingency-aware comparison under the same project constraints. Independent team cross-review is pending.
 
 ## Research closeout
 

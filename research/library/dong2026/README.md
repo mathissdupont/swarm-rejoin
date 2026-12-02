@@ -3,17 +3,17 @@
 - Source ID: `dong2026`
 - Original authors/contributors: Dong, Zesong and Tong, Wei and Zhong, Ailiang and Guo, Xiaojie and Xue, Lingtao and Dong, Xuewen
 - Canonical source: https://doi.org/10.1016/j.bcra.2026.100439
-- Retrieved/checked: 2026-11-10
-- Version: See source publication / snapshot
-- Capture status: `record_only`; PDF: `access_blocked`
-- Rights/license: CC-BY-4.0
+- Retrieved/checked: 2026-12-01
+- Version: 15-page publisher journal pre-proof checked locally; version of record not acquired
+- Capture status: `record_only`. PDF: `access_blocked`
+- Rights/license: CC-BY-4.0 (version of record only); local pre-proof carries CC-BY-NC-ND-4.0
 - Rights evidence: https://api.crossref.org/works/10.1016/j.bcra.2026.100439
 - License link: https://creativecommons.org/licenses/by/4.0/
 
-Crossref records CC BY 4.0 for the version of record. Publisher article requests returned HTTP 403; the official API supplied metadata rather than complete article text, and its PDF request returned 406. No full text is claimed.
+Crossref lists CC BY 4.0 for the version of record. The publisher PDF request returned HTTP 403. The locally checked publisher pre-proof bears a distinct CC BY-NC-ND 4.0 notice and has captions with missing chart graphics. No CC BY full text or PDF archive is claimed for the pre-proof.
 
 ## Stored files
 
-No full-text file is claimed. Retain this acquisition record until a permitted copy is obtained.
+No full-text file is stored. Keep the acquisition record until the matching version and redistribution rights are available.
 
-Archiving/conversion does not establish a completed reading, validate a scientific claim, or change the source's original license. Preserve original author and third-party notices.
+See the [R04 reading notes](../../reports/R04_Reading_Notes.md) for claim-level evidence and review depth.

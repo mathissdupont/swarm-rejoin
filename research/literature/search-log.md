@@ -270,6 +270,10 @@ Metadata matching: original PDF covers plus official RFC/arXiv/publisher/author/
 
 Reference chasing was bounded to the supplied research bibliography and directly retrieved nearest update/time papers. A complete forward/backward citation closure has not been established. The [R07 assessment](../reports/R07_Secure_Update_Freshness_Research_Report.md) therefore retains a conditional characterization question and explicitly rejects any first-work or inherent hybrid-novelty claim.
 
+## R04 swarm rejoining and mission-aware updates - 2026-12-01
+
+The [R04 search log](R04_Search_Log.md) records actual study-session queries, a separate submission follow-up, candidate decisions and access limits. See the [comparative report](../reports/R04_Main_Report.md) and [full-text reading notes](../reports/R04_Reading_Notes.md) for assumptions and claim-level evidence. Native-database hit counts and comprehensive citation tracing remain unknown or incomplete.
+
 ## R09 — Cooperative localization and rolling updates — 2026-12-01
 
 The candidate review started from five PDFs supplied for the R09 reading sessions. The dialogue then followed citations on intermittent cooperative localization, measurement scheduling and robot rollouts. The dialogue preserved example query strings but did not record exact per-query dates, filters, rankings or counts. On 2026-12-01 the handoff rechecked selected primary passages in the author manuscripts, publisher material and supplied IEEE journal PDF. It matched the PDF versions to the article records before extracting claims. This was a targeted web and citation follow-up with default web ordering and no date or language filters. Counts were not collected.

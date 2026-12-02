@@ -10,7 +10,7 @@
 - Rights evidence: https://espace2.etsmtl.ca/id/eprint/18907/1/St-Onge%20D%202018%2018907.pdf
 - License link: Not established
 
-The institutional accepted PDF was accessible for reading and selected passages were checked for R09. The manuscript rights notice requires IEEE permission for redistribution to servers/lists. No full text is archived.
+Institutional accepted manuscript rights require permission for redistribution to servers or lists. The institutional copy was available for reading on 2026-12-01. Selected methods and field-experiment passages were checked. No PDF or full-text copy is archived.
 
 ## Stored files
 
