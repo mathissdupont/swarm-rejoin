@@ -36,7 +36,7 @@
       "artifacts": [
         {
           "kind": "pdf",
-          "path": "research/library/usman2026/source.pdf",
+          "path": "research/literature/cerentolunay/s10207-026-01233-1.pdf",
           "sha256": "5e0f4a21d0b31b864dadb8410ba52e3d4759144acc8d984c0ea774aee17abf14",
           "origin_url": "https://link.springer.com/content/pdf/10.1007/s10207-026-01233-1.pdf",
           "pages": 18,
@@ -44,7 +44,7 @@
         },
         {
           "kind": "markdown",
-          "path": "research/library/usman2026/full-text.md",
+          "path": "research/literature/cerentolunay/s10207-026-01233-1.md",
           "sha256": "7ead5770ad1e0fed9cc01acd51d7141dd8bca636163fbea6111feee5c445fec0",
           "origin_url": "https://link.springer.com/content/pdf/10.1007/s10207-026-01233-1.pdf",
           "pages": 18,
@@ -54,7 +54,7 @@
         }
       ],
       "record_path": "research/library/usman2026/README.md",
-      "record_sha256": "0b4bc20198eccf408c8e0b19724f1ada38428b3b4228e6edfe2239517f844a58"
+      "record_sha256": "df11e7f8f9a27f214b10f500be56d2dbb5f4477d8dd5c3e240dddaae6b3b1a7e"
     },
     {
       "source_id": "yaacoub2023",
@@ -467,20 +467,20 @@
     {
       "source_id": "yan2020",
       "canonical_url": "https://escholarship.org/uc/item/0b158460",
-      "retrieved_on": "2026-11-10",
-      "version": "",
+      "retrieved_on": "2026-12-01",
+      "version": "Nine-page author version, arXiv:1912.04709",
       "status": "record_only",
       "pdf_status": "redistribution_unconfirmed",
       "rights": {
         "license_id": "unconfirmed",
         "license_url": "",
-        "evidence_url": "",
+        "evidence_url": "https://arxiv.org/abs/1912.04709",
         "redistribution": "unconfirmed"
       },
-      "reason": "Institutional page/PDF requests returned HTTP 202 without article content. Crossref lists IEEE terms rather than an established public-republication license.",
+      "reason": "Author-linked arXiv PDF at https://arxiv.org/pdf/1912.04709 was accessible for reading. Institutional access was previously incomplete. The public copy does not establish republication rights. No PDF or full text is stored in the repository.",
       "artifacts": [],
       "record_path": "research/library/yan2020/README.md",
-      "record_sha256": "42782782493ad9becb2477ff7e69fd5a6a1ff76072d10ef9719b081636acfe88"
+      "record_sha256": "b9d7b719d8212a78e4254e1663ec6b28a1ed45f146e8f3dd240cc16b769a6200"
     },
     {
       "source_id": "galileo-faq",
@@ -707,20 +707,39 @@
     {
       "source_id": "rodriguez2025",
       "canonical_url": "https://doi.org/10.3390/drones9020133",
-      "retrieved_on": "2026-11-27",
-      "version": "",
-      "status": "record_only",
-      "pdf_status": "access_blocked",
+      "retrieved_on": "2026-12-01",
+      "version": "Publisher version, Drones 2025, 9(2), 133, 12 February 2025",
+      "status": "full_text",
+      "pdf_status": "archived",
       "rights": {
         "license_id": "CC-BY-4.0",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
-        "evidence_url": "https://api.crossref.org/works/10.3390/drones9020133",
+        "evidence_url": "https://www.mdpi.com/2504-446X/9/2/133",
         "redistribution": "permitted"
       },
-      "reason": "Publisher/Crossref confirm CC BY 4.0. Publisher HTML selected passages were accessible through browsing; direct publisher and official CDN PDF requests returned HTTP 403. No complete Markdown or PDF capture is claimed.",
-      "artifacts": [],
+      "reason": "The original PDF was retrieved from the publisher on 2026-12-01 and all 15 pages were transcribed. The copyright notice states CC BY 4.0. Selected sections were checked for R11 preparation. No result or external artifact was reproduced.",
+      "artifacts": [
+        {
+          "kind": "pdf",
+          "path": "research/library/rodriguez2025/source.pdf",
+          "sha256": "7069cd8b0c4e57a25eb13bb8c2a993c3e75b3f715ee5e40ce5df49900df44e56",
+          "origin_url": "https://www.mdpi.com/2504-446X/9/2/133/pdf",
+          "pages": 15,
+          "transformation": "Unchanged publisher PDF"
+        },
+        {
+          "kind": "markdown",
+          "path": "research/library/rodriguez2025/full-text.md",
+          "sha256": "294a7bf4a398149378923b5036c78e6dce94983f26ce2a4d9e724d7208047713",
+          "origin_url": "https://www.mdpi.com/2504-446X/9/2/133/pdf",
+          "pages": 15,
+          "converter": "pypdf",
+          "converter_version": "6.21.4",
+          "transformation": "All-page text extraction with page headings. Consult the original PDF for figures, tables and formatting."
+        }
+      ],
       "record_path": "research/library/rodriguez2025/README.md",
-      "record_sha256": "fdafd82a8b4c0a5512546b1650d5a716116430c07e60c757bf0d7c1c0229d37e"
+      "record_sha256": "37231e2355d571a3bbe510def2e1e0cf6acbd2fccbb806c3f6e1aa46bf8e190f"
     },
     {
       "source_id": "pant2024",
@@ -828,7 +847,7 @@
     {
       "source_id": "varadharajan2018",
       "canonical_url": "https://doi.org/10.1109/MS.2018.111095718",
-      "retrieved_on": "2026-11-27",
+      "retrieved_on": "2026-12-01",
       "version": "Institutional accepted manuscript; IEEE Software 35(2), 44-50",
       "status": "record_only",
       "pdf_status": "redistribution_unconfirmed",
@@ -838,10 +857,10 @@
         "evidence_url": "https://espace2.etsmtl.ca/id/eprint/18907/1/St-Onge%20D%202018%2018907.pdf",
         "redistribution": "unconfirmed"
       },
-      "reason": "Institutional manuscript rights notice requires IEEE permission for redistribution to servers/lists; public retrieval is not a redistribution grant. Local PDF retrieval timed out. Selected indexed passages were checked; no full text is archived.",
+      "reason": "Institutional accepted manuscript rights require permission for redistribution to servers or lists. The institutional copy was available for reading on 2026-12-01. Selected methods and field-experiment passages were checked. No PDF or full-text copy is archived.",
       "artifacts": [],
       "record_path": "research/library/varadharajan2018/README.md",
-      "record_sha256": "54bb5beab26abebc43a9a23e9d0f9f3ce574f8b186868598a863bf1b4e33adfa"
+      "record_sha256": "9365aaf90653f854cb1e072aee29ba53a743fb4024ab0e2f86106880b8b506e1"
     },
     {
       "source_id": "robotap2024",
@@ -916,20 +935,20 @@
     {
       "source_id": "notomista2021",
       "canonical_url": "https://arxiv.org/abs/2105.05586",
-      "retrieved_on": "2026-11-27",
-      "version": "arXiv:2105.05586v1, 12 May 2021; Crossref records journal publication February 2022 with Multirobot in journal title",
+      "retrieved_on": "2026-12-01",
+      "version": "Nineteen-page arXiv:2105.05586v1, 12 May 2021; journal version indexed as 2022",
       "status": "record_only",
       "pdf_status": "redistribution_unconfirmed",
       "rights": {
         "license_id": "arXiv-nonexclusive-distrib-1.0",
         "license_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
-        "evidence_url": "https://arxiv.org/abs/2105.05586",
+        "evidence_url": "https://arxiv.org/abs/2105.05586v1",
         "redistribution": "unconfirmed"
       },
-      "reason": "Public preprint uses an arXiv-specific nonexclusive distribution license; repository redistribution permission is unconfirmed. Retain abstract-level note and metadata; no full text or PDF archived.",
+      "reason": "Public author preprint at https://arxiv.org/pdf/2105.05586v1 was examined for R04. The arXiv distribution grant and the PDF personal-use notice do not establish permission for repository republication. No PDF or full text is stored.",
       "artifacts": [],
       "record_path": "research/library/notomista2021/README.md",
-      "record_sha256": "01a9260bb6c8201419047ff4fd5587c929356eb0b9f32ca40d4c84c4861f1ecd"
+      "record_sha256": "e05e00c010aae543f7e8676b61cb922e1a80883f1e33760c8ab411ffade759d7"
     },
     {
       "source_id": "swarmada-rollouts",
@@ -1029,6 +1048,771 @@
       ],
       "record_path": "research/library/px4-wsl-setup/README.md",
       "record_sha256": "e27a43a0c1ce221a6a6d46bf117b55ad9783897077b5fba84fd1bd0225aba347"
+    },
+    {
+      "source_id": "rfc5905",
+      "canonical_url": "https://www.rfc-editor.org/rfc/rfc5905.html",
+      "retrieved_on": "2026-11-29",
+      "version": "RFC 5905, June 2010",
+      "status": "full_text",
+      "pdf_status": "not_located",
+      "rights": {
+        "license_id": "IETF-Trust-BCP78",
+        "license_url": "https://trustee.ietf.org/license-info/",
+        "evidence_url": "https://www.rfc-editor.org/rfc/rfc5905.html",
+        "redistribution": "permitted"
+      },
+      "reason": "Official PDF request returned HTTP 404; complete RFC Editor plain text archived as Markdown. No original PDF is claimed.",
+      "artifacts": [
+        {
+          "kind": "markdown",
+          "path": "research/library/rfc5905/full-text.md",
+          "sha256": "309e864d2896e1a0ecae461c339d3644f6b27f3b1ccf49fa529eb8262935c77f",
+          "origin_url": "https://www.rfc-editor.org/rfc/rfc5905.html",
+          "transformation": "Complete RFC Editor plain text wrapped as preformatted Markdown"
+        }
+      ],
+      "record_path": "research/library/rfc5905/README.md",
+      "record_sha256": "0856bd7671e7636800c890c8ce2bedb1734cb8b2bfead986a303617f0a9005dc"
+    },
+    {
+      "source_id": "rfc8915",
+      "canonical_url": "https://www.rfc-editor.org/rfc/rfc8915.html",
+      "retrieved_on": "2026-11-29",
+      "version": "RFC 8915, September 2020",
+      "status": "full_text",
+      "pdf_status": "archived",
+      "rights": {
+        "license_id": "IETF-Trust-BCP78",
+        "license_url": "https://trustee.ietf.org/license-info/",
+        "evidence_url": "https://www.rfc-editor.org/rfc/rfc8915.html",
+        "redistribution": "permitted"
+      },
+      "reason": "Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth.",
+      "artifacts": [
+        {
+          "kind": "pdf",
+          "path": "research/library/rfc8915/source.pdf",
+          "sha256": "3ffe98b167ed6e91044c1a1f7cd24dfba5cae31ad862eefa39eb9c87637d5e44",
+          "origin_url": "https://www.rfc-editor.org/rfc/rfc8915.html",
+          "pages": 33,
+          "transformation": "Unchanged RFC Editor PDF"
+        },
+        {
+          "kind": "markdown",
+          "path": "research/library/rfc8915/full-text.md",
+          "sha256": "0d9d47a3e72217b2a3c0ed8d191d782810ff1352b15654610a8843c801e9e4a5",
+          "origin_url": "https://www.rfc-editor.org/rfc/rfc8915.html",
+          "pages": 33,
+          "converter": "pypdf",
+          "converter_version": "6.14.2",
+          "transformation": "All-page automatic transcription; no scientific review"
+        }
+      ],
+      "record_path": "research/library/rfc8915/README.md",
+      "record_sha256": "1c83656935878f89dfaa0dbeb53c8bd086fc6175d03e4a822a422128783525a6"
+    },
+    {
+      "source_id": "malhotra2016",
+      "canonical_url": "https://doi.org/10.14722/ndss.2016.23090",
+      "retrieved_on": "2026-11-29",
+      "version": "NDSS 2016; supplied preprint last updated 2015-10-21",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://doi.org/10.14722/ndss.2016.23090",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Supplied 2015 preprint read locally and matched to NDSS 2016 metadata. Repository redistribution permission unconfirmed.",
+      "artifacts": [],
+      "record_path": "research/library/malhotra2016/README.md",
+      "record_sha256": "1483ca58d2181cff967c3a479356d85c6235047acf7c0fc48ed4f9137480cd8f"
+    },
+    {
+      "source_id": "spanghero2020",
+      "canonical_url": "https://doi.org/10.33012/2020.17719",
+      "retrieved_on": "2026-11-29",
+      "version": "ION GNSS+ 2020, pp. 3826-3834; examined arXiv:2202.10838v1 (2022)",
+      "status": "full_text",
+      "pdf_status": "archived",
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_url": "https://arxiv.org/abs/2202.10838v1",
+        "redistribution": "permitted"
+      },
+      "reason": "Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth.",
+      "artifacts": [
+        {
+          "kind": "pdf",
+          "path": "research/literature/cerentolunay/2202.10838v1.pdf",
+          "sha256": "b0c583b39eb1959fefbcd1681644f14fdbeb90b0d29439dc4336c89652e3bc92",
+          "origin_url": "https://doi.org/10.33012/2020.17719",
+          "pages": 9,
+          "transformation": "Unchanged original PDF supplied by contributor"
+        },
+        {
+          "kind": "markdown",
+          "path": "research/literature/cerentolunay/2202.10838v1.md",
+          "sha256": "170ad8d1d6a94231d86f6c177f730ee1bc4fbd8293e250adefbc5d4ce7da389a",
+          "origin_url": "https://doi.org/10.33012/2020.17719",
+          "pages": 9,
+          "converter": "pypdf",
+          "converter_version": "6.14.2",
+          "transformation": "All-page automatic transcription; no scientific review"
+        }
+      ],
+      "record_path": "research/library/spanghero2020/README.md",
+      "record_sha256": "099318d622521f053511112fcac8859d0456b9701ea7a9c362173fe91adddc57"
+    },
+    {
+      "source_id": "spanghero2023",
+      "canonical_url": "https://doi.org/10.1109/PLANS53410.2023.10140008",
+      "retrieved_on": "2026-11-29",
+      "version": "IEEE/ION PLANS 2023, pp. 996-1006; examined arXiv:2305.03385v1",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://doi.org/10.1109/PLANS53410.2023.10140008",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Supplied manuscript read locally. Related arXiv edition has CC BY-NC-ND terms; permission for this repository paired full-text archive is not established. The 2025 journal CC BY record does not automatically relicense the supplied author copy.",
+      "artifacts": [],
+      "record_path": "research/library/spanghero2023/README.md",
+      "record_sha256": "61f72771c68e38989fbcca046324069c3f80b44cedb91df94626a06b52efe396"
+    },
+    {
+      "source_id": "spanghero2025",
+      "canonical_url": "https://doi.org/10.1109/TAES.2024.3516708",
+      "retrieved_on": "2026-11-29",
+      "version": "IEEE TAES 61(3), 5594-5610 (2025); supplied 17-page author copy",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://doi.org/10.1109/TAES.2024.3516708",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Supplied manuscript read locally. Related arXiv edition has CC BY-NC-ND terms; permission for this repository paired full-text archive is not established. The 2025 journal CC BY record does not automatically relicense the supplied author copy.",
+      "artifacts": [],
+      "record_path": "research/library/spanghero2025/README.md",
+      "record_sha256": "692fd3d865d0227583b4334a8d2978d57f9e1c5f38d467c9cc57c64a05d9cd89"
+    },
+    {
+      "source_id": "sahlmann2021",
+      "canonical_url": "https://doi.org/10.3390/s21010010",
+      "retrieved_on": "2026-11-29",
+      "version": "Sensors 21(1), 10; published online 2020-12-22, 2021 issue",
+      "status": "full_text",
+      "pdf_status": "archived",
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_url": "https://doi.org/10.3390/s21010010",
+        "redistribution": "permitted"
+      },
+      "reason": "Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth.",
+      "artifacts": [
+        {
+          "kind": "pdf",
+          "path": "research/literature/cerentolunay/sensors-21-00010-v3.pdf",
+          "sha256": "320d12cac9ab77f19503cb7ace89045dd68fb1572cdfe930cfc4e92bf89dfc68",
+          "origin_url": "https://doi.org/10.3390/s21010010",
+          "pages": 21,
+          "transformation": "Unchanged original PDF supplied by contributor"
+        },
+        {
+          "kind": "markdown",
+          "path": "research/literature/cerentolunay/sensors-21-00010-v3.md",
+          "sha256": "c0220998c88608162df2c6b77ed98754e8593ddda4ef390ed9e0c0ce1497c39b",
+          "origin_url": "https://doi.org/10.3390/s21010010",
+          "pages": 21,
+          "converter": "pypdf",
+          "converter_version": "6.14.2",
+          "transformation": "All-page automatic transcription; no scientific review"
+        }
+      ],
+      "record_path": "research/library/sahlmann2021/README.md",
+      "record_sha256": "d301e11f76addb23a2cc5e3a7cb7a0f5efed1b2af17628b6eef4d24c9c33b354"
+    },
+    {
+      "source_id": "langiu2019",
+      "canonical_url": "https://doi.org/10.1109/ICDCS.2019.00207",
+      "retrieved_on": "2026-11-29",
+      "version": "IEEE ICDCS 2019, pp. 2101-2112; author-hosted 12-page manuscript",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://doi.org/10.1109/ICDCS.2019.00207",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Original author/publisher PDF retrieved for selected reading. No repository redistribution permission established; keep citation and reading evidence, not full text.",
+      "artifacts": [],
+      "record_path": "research/library/langiu2019/README.md",
+      "record_sha256": "b3b53ce46dc04b6f70923807015d375cc703b295fc52284029dbb30f788487c8"
+    },
+    {
+      "source_id": "ponsard2021",
+      "canonical_url": "https://doi.org/10.5220/0010431408000808",
+      "retrieved_on": "2026-11-29",
+      "version": "ICISSP / ForSE 2021, pp. 800-808; DOI printed in publisher PDF (Crossref lookup did not resolve)",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://doi.org/10.5220/0010431408000808",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Original author/publisher PDF retrieved for selected reading. No repository redistribution permission established; keep citation and reading evidence, not full text.",
+      "artifacts": [],
+      "record_path": "research/library/ponsard2021/README.md",
+      "record_sha256": "9d884f8abef666745b2ce02af0728bda26297171e03e142865847eaf9be96201"
+    },
+    {
+      "source_id": "samuel2010",
+      "canonical_url": "https://doi.org/10.1145/1866307.1866315",
+      "retrieved_on": "2026-11-29",
+      "version": "ACM CCS 2010, pp. 61-72; supplied 12-page paper",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://doi.org/10.1145/1866307.1866315",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Supplied paper read locally. Its first-page notice requires permission for server republication; no third-party full text committed.",
+      "artifacts": [],
+      "record_path": "research/library/samuel2010/README.md",
+      "record_sha256": "f10b4e312202b4869ac7c0b5e3a0137b816465041afcd4363766045310a867b7"
+    },
+    {
+      "source_id": "hagen2026",
+      "canonical_url": "https://doi.org/10.1016/j.cose.2025.104751",
+      "retrieved_on": "2026-11-29",
+      "version": "Computers & Security 161, 104751 (2026); online 2025-11-11",
+      "status": "full_text",
+      "pdf_status": "archived",
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_url": "https://doi.org/10.1016/j.cose.2025.104751",
+        "redistribution": "permitted"
+      },
+      "reason": "Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth.",
+      "artifacts": [
+        {
+          "kind": "pdf",
+          "path": "research/literature/cerentolunay/hagen2026-unisuf.pdf",
+          "sha256": "a62331e8e44fd848fe4303c862a340def1cad8783e16e34926bb22216f4e061d",
+          "origin_url": "https://doi.org/10.1016/j.cose.2025.104751",
+          "pages": 39,
+          "transformation": "Unchanged original PDF supplied by contributor"
+        },
+        {
+          "kind": "markdown",
+          "path": "research/literature/cerentolunay/hagen2026-unisuf.md",
+          "sha256": "dfd6c0b98f88cce950139242acaa183524ee5fd8758904fdc6bdec90ff02f518",
+          "origin_url": "https://doi.org/10.1016/j.cose.2025.104751",
+          "pages": 39,
+          "converter": "pypdf",
+          "converter_version": "6.14.2",
+          "transformation": "All-page automatic transcription; no scientific review"
+        }
+      ],
+      "record_path": "research/library/hagen2026/README.md",
+      "record_sha256": "c6dce47ed482834d89cc106a6f69b78e055a1685630e94e0b52123567ff1a2c3"
+    },
+    {
+      "source_id": "radovici2020",
+      "canonical_url": "https://doi.org/10.3390/s20164393",
+      "retrieved_on": "2026-11-29",
+      "version": "Sensors 20(16), 4393 (2020)",
+      "status": "full_text",
+      "pdf_status": "archived",
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_url": "https://doi.org/10.3390/s20164393",
+        "redistribution": "permitted"
+      },
+      "reason": "Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth.",
+      "artifacts": [
+        {
+          "kind": "pdf",
+          "path": "research/literature/cerentolunay/radovici2020-safe-recovery.pdf",
+          "sha256": "30ad00038adbfed594ddaf40997eba85b8a2856564b60e55da295a807d3d0f0b",
+          "origin_url": "https://doi.org/10.3390/s20164393",
+          "pages": 34,
+          "transformation": "Unchanged original PDF supplied by contributor"
+        },
+        {
+          "kind": "markdown",
+          "path": "research/literature/cerentolunay/radovici2020-safe-recovery.md",
+          "sha256": "da952ce162e3672f7f78a9e4e710728fa0a44a1679b369eaffa9f5824cf20cad",
+          "origin_url": "https://doi.org/10.3390/s20164393",
+          "pages": 34,
+          "converter": "pypdf",
+          "converter_version": "6.14.2",
+          "transformation": "All-page automatic transcription; no scientific review"
+        }
+      ],
+      "record_path": "research/library/radovici2020/README.md",
+      "record_sha256": "a411703c6455cf27a82a354481814415039a0aabbff81b3698f31ad497bc1397"
+    },
+    {
+      "source_id": "catuogno2023",
+      "canonical_url": "https://doi.org/10.3390/cryptography7020030",
+      "retrieved_on": "2026-11-29",
+      "version": "Cryptography 7(2), 30 (2023)",
+      "status": "full_text",
+      "pdf_status": "archived",
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_url": "https://doi.org/10.3390/cryptography7020030",
+        "redistribution": "permitted"
+      },
+      "reason": "Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth.",
+      "artifacts": [
+        {
+          "kind": "pdf",
+          "path": "research/literature/cerentolunay/cryptography-07-00030.pdf",
+          "sha256": "fc6e74321c8ae28d21e27a4984c4166e6b0bc6e13f415b841ccbaaa6e9898e9d",
+          "origin_url": "https://doi.org/10.3390/cryptography7020030",
+          "pages": 17,
+          "transformation": "Unchanged original PDF supplied by contributor"
+        },
+        {
+          "kind": "markdown",
+          "path": "research/literature/cerentolunay/cryptography-07-00030.md",
+          "sha256": "356583fcbfab93d15552db39324257b68c872478b3c364b5b056c8a3ea0b41b5",
+          "origin_url": "https://doi.org/10.3390/cryptography7020030",
+          "pages": 17,
+          "converter": "pypdf",
+          "converter_version": "6.14.2",
+          "transformation": "All-page automatic transcription; no scientific review"
+        }
+      ],
+      "record_path": "research/library/catuogno2023/README.md",
+      "record_sha256": "3277e974d51c3611b325a9f3d3478b520d5c9ab7ff03ac5515a6ba0809a1add0"
+    },
+    {
+      "source_id": "margaria2021",
+      "canonical_url": "https://doi.org/10.3390/app11188288",
+      "retrieved_on": "2026-11-29",
+      "version": "Applied Sciences 11(18), 8288 (2021); publisher confirms DOI (Crossref lookup did not resolve)",
+      "status": "full_text",
+      "pdf_status": "archived",
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_url": "https://doi.org/10.3390/app11188288",
+        "redistribution": "permitted"
+      },
+      "reason": "Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth.",
+      "artifacts": [
+        {
+          "kind": "pdf",
+          "path": "research/literature/cerentolunay/applsci-11-08288-v2.pdf",
+          "sha256": "8e085a64f50db64790a1d5f185d3105485590b24a181299715edff83300bc015",
+          "origin_url": "https://doi.org/10.3390/app11188288",
+          "pages": 18,
+          "transformation": "Unchanged original PDF supplied by contributor"
+        },
+        {
+          "kind": "markdown",
+          "path": "research/literature/cerentolunay/applsci-11-08288-v2.md",
+          "sha256": "f85c008d3d1bdb8558408ec7370c42a2e034584933e24b172ef8f2e835619a95",
+          "origin_url": "https://doi.org/10.3390/app11188288",
+          "pages": 18,
+          "converter": "pypdf",
+          "converter_version": "6.14.2",
+          "transformation": "All-page automatic transcription; no scientific review"
+        }
+      ],
+      "record_path": "research/library/margaria2021/README.md",
+      "record_sha256": "71802c7ba36b76589c492df854d80b3a8dd4601687c8e6beb95c447dd7b3107e"
+    },
+    {
+      "source_id": "mercury2017",
+      "canonical_url": "https://www.usenix.org/conference/atc17/technical-sessions/presentation/kuppusamy",
+      "retrieved_on": "2026-11-29",
+      "version": "USENIX ATC 2017, pp. 673-688",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://www.usenix.org/conference/atc17/technical-sessions/presentation/kuppusamy",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Official abstract and publication metadata screened; no full-method reading or repository full-text permission established.",
+      "artifacts": [],
+      "record_path": "research/library/mercury2017/README.md",
+      "record_sha256": "3a4ed13747f77c22203e9131cec0a09603665a99c77cd7602639c1a2db10e656"
+    },
+    {
+      "source_id": "tarapore2017",
+      "canonical_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0182058",
+      "retrieved_on": "2026-12-01",
+      "version": "Publisher version of record, PLOS ONE 12(8), 14 August 2017",
+      "status": "full_text",
+      "pdf_status": "archived",
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0182058",
+        "redistribution": "permitted"
+      },
+      "reason": "Publisher PDF and automatic text capture. The title page grants Creative Commons Attribution. Methods, Results and Discussion checked at selected-section depth for R04.",
+      "artifacts": [
+        {
+          "kind": "pdf",
+          "path": "research/library/tarapore2017/source.pdf",
+          "sha256": "b7217a43ed8df936769cfe967eca607eefe112499f8489fc032012183b4f3a31",
+          "origin_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0182058&type=printable",
+          "pages": 29,
+          "transformation": "Unchanged original publisher PDF"
+        },
+        {
+          "kind": "markdown",
+          "path": "research/library/tarapore2017/full-text.md",
+          "sha256": "8bb3f2fa09d66152efe82a79a4ff949444b7c8edcc6dacff362911644d3eef6b",
+          "origin_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0182058&type=printable",
+          "pages": 29,
+          "converter": "pypdf",
+          "converter_version": "6.21.4",
+          "transformation": "Complete automatic page text transcription with PDF preserved for figures and formatting"
+        }
+      ],
+      "record_path": "research/library/tarapore2017/README.md",
+      "record_sha256": "f15f72cb1b4a004266b238c15536b48a0f36d5c0e25de0232582fd63e963be48"
+    },
+    {
+      "source_id": "choudhury2020",
+      "canonical_url": "https://www.roboticsproceedings.org/rss16/p068.html",
+      "retrieved_on": "2026-12-01",
+      "version": "RSS 2020 proceedings; arXiv:2005.13109 is the related author preprint",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://www.roboticsproceedings.org/rss16/p068.html",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Proceedings abstract and DOI checked. Author preprint identified at https://arxiv.org/abs/2005.13109. Permission to redistribute the complete copy was not established.",
+      "artifacts": [],
+      "record_path": "research/library/choudhury2020/README.md",
+      "record_sha256": "b223263f716091111bc549e7a8968a76d4cc7fe07022f27c8b9752829b68752b"
+    },
+    {
+      "source_id": "faruq2024",
+      "canonical_url": "https://ora.ox.ac.uk/objects/uuid:46550cd8-d7ff-4037-b26c-a5d3f4cdf030",
+      "retrieved_on": "2026-12-01",
+      "version": "2024 Oxford-indexed version of record and separate 29-page author-hosted copy",
+      "status": "record_only",
+      "pdf_status": "access_blocked",
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_url": "https://ora.ox.ac.uk/objects/uuid:46550cd8-d7ff-4037-b26c-a5d3f4cdf030",
+        "redistribution": "permitted"
+      },
+      "reason": "Oxford indexes a CC BY 4.0 version of record. Direct institutional access returned 403 and the ACM PDF could not be retrieved. The checked author-hosted PDF at https://www.cs.ox.ac.uk/david.parker/papers/taas-stapu.pdf bears a different copying notice. The publication license is not used to relicense that copy.",
+      "artifacts": [],
+      "record_path": "research/library/faruq2024/README.md",
+      "record_sha256": "6a798fbe1bf951effbb72ed87fd4b08113a56f0e3e64664c3701c788a21098d2"
+    },
+    {
+      "source_id": "yang2026",
+      "canonical_url": "https://www.mdpi.com/2075-1702/14/11/1326",
+      "retrieved_on": "2026-12-01",
+      "version": "Publisher version of record, Machines 14(11), 1326, 10 November 2026",
+      "status": "full_text",
+      "pdf_status": "archived",
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_url": "https://www.mdpi.com/2075-1702/14/11/1326",
+        "redistribution": "permitted"
+      },
+      "reason": "Publisher PDF and automatic text capture. The title page grants Creative Commons Attribution. Sections 2–4 checked at selected-section depth for R04.",
+      "artifacts": [
+        {
+          "kind": "pdf",
+          "path": "research/library/yang2026/source.pdf",
+          "sha256": "eb48dde0c26d048ea5747e0b4706deb9b60ac432950814d6d3665992bb2a4cc5",
+          "origin_url": "https://www.mdpi.com/2075-1702/14/11/1326/pdf",
+          "pages": 22,
+          "transformation": "Unchanged original publisher PDF"
+        },
+        {
+          "kind": "markdown",
+          "path": "research/library/yang2026/full-text.md",
+          "sha256": "100fb96830487e6fefa8a0ea04077c5917442fecb71da93975637c25c73409a5",
+          "origin_url": "https://www.mdpi.com/2075-1702/14/11/1326/pdf",
+          "pages": 22,
+          "converter": "pypdf",
+          "converter_version": "6.21.4",
+          "transformation": "Complete automatic page text transcription with PDF preserved for figures and formatting"
+        }
+      ],
+      "record_path": "research/library/yang2026/README.md",
+      "record_sha256": "ebc4133b15a2ee876aa253536ccb498e4d4708830989eb74c55b76f63baeb392"
+    },
+    {
+      "source_id": "stonge2020",
+      "canonical_url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2020.00051/full",
+      "retrieved_on": "2026-12-01",
+      "version": "Publisher version of record, 7 May 2020",
+      "status": "full_text",
+      "pdf_status": "archived",
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2020.00051/pdf",
+        "redistribution": "permitted"
+      },
+      "reason": "Publisher PDF grants Creative Commons Attribution. Selected passages checked for R04. The unchanged PDF is authoritative for figures, layout and any transcription ambiguities.",
+      "artifacts": [
+        {
+          "kind": "pdf",
+          "path": "research/library/stonge2020/source.pdf",
+          "sha256": "06d3c570719d1e0c9d458033f91072b5ef278bd9ffea01c9b9a6296a8655d0f9",
+          "origin_url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2020.00051/pdf",
+          "pages": 16,
+          "transformation": "Unchanged publisher PDF"
+        },
+        {
+          "kind": "markdown",
+          "path": "research/library/stonge2020/full-text.md",
+          "sha256": "081d99b6f7b8e3882fc59482d88355db8e09ae1da8117b1d9b93bf74bfd03066",
+          "origin_url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2020.00051/pdf",
+          "pages": 16,
+          "converter": "pypdf",
+          "converter_version": "6.21.4",
+          "transformation": "Automatic text transcription with all original pages represented"
+        }
+      ],
+      "record_path": "research/library/stonge2020/README.md",
+      "record_sha256": "31e6cb74a49efcbc2362cb492bb1d491695e433d9ca9267b70b24b0e45628acf"
+    },
+    {
+      "source_id": "ros-kubernetes2026",
+      "canonical_url": "https://www.mdpi.com/2076-3417/16/17/8761",
+      "retrieved_on": "2026-12-01",
+      "version": "Publisher version of record, 3 September 2026",
+      "status": "full_text",
+      "pdf_status": "archived",
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_url": "https://www.mdpi.com/2076-3417/16/17/8761/pdf",
+        "redistribution": "permitted"
+      },
+      "reason": "Publisher PDF grants Creative Commons Attribution. Selected passages checked for R04. The unchanged PDF is authoritative for figures, layout and any transcription ambiguities.",
+      "artifacts": [
+        {
+          "kind": "pdf",
+          "path": "research/library/ros-kubernetes2026/source.pdf",
+          "sha256": "2cea87ea3f9c15033c97214461f7f21d5c9e092d8683c6acbc0d932d9615d3b3",
+          "origin_url": "https://www.mdpi.com/2076-3417/16/17/8761/pdf",
+          "pages": 25,
+          "transformation": "Unchanged publisher PDF"
+        },
+        {
+          "kind": "markdown",
+          "path": "research/library/ros-kubernetes2026/full-text.md",
+          "sha256": "e6872d3d9b75e322be5aaad79a466c68ce454e50bff117b7cc2510e86319b329",
+          "origin_url": "https://www.mdpi.com/2076-3417/16/17/8761/pdf",
+          "pages": 25,
+          "converter": "pypdf",
+          "converter_version": "6.21.4",
+          "transformation": "Automatic text transcription with all original pages represented"
+        }
+      ],
+      "record_path": "research/library/ros-kubernetes2026/README.md",
+      "record_sha256": "02e1e4cf74c8f2dfeee4d0e6d58bb975cffc77355c0e2989522c55d97327533e"
+    },
+    {
+      "source_id": "zhu2019-dmv",
+      "canonical_url": "https://arxiv.org/abs/1904.13074",
+      "retrieved_on": "2026-12-01",
+      "version": "arXiv v2, 21 July 2019, author manuscript",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://arxiv.org/pdf/1904.13074",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Public author manuscript available for reading. Repository redistribution permission has not been established.",
+      "artifacts": [],
+      "record_path": "research/library/zhu2019-dmv/README.md",
+      "record_sha256": "8af0c82aebb39063ec69b2d709b57bec672f029b233e45421b984e963f1a8983"
+    },
+    {
+      "source_id": "kia2016-imdcl",
+      "canonical_url": "https://escholarship.org/uc/item/1bm5w61r",
+      "retrieved_on": "2026-12-01",
+      "version": "arXiv:1505.05908v3 author manuscript, matched to the 2016 publication",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://arxiv.org/pdf/1505.05908",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Public author manuscript available for reading. Repository redistribution permission has not been established.",
+      "artifacts": [],
+      "record_path": "research/library/kia2016-imdcl/README.md",
+      "record_sha256": "569ea9771b99ebeb14d21f30b7bf155b108b7f9c3c465938383fc2b68b8a334e"
+    },
+    {
+      "source_id": "kia2018-unreliable",
+      "canonical_url": "https://arxiv.org/abs/1608.00609",
+      "retrieved_on": "2026-12-01",
+      "version": "arXiv:1608.00609 author manuscript, matched to the 2018 publication",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://arxiv.org/pdf/1608.00609",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Public author manuscript available for reading. Repository redistribution permission has not been established.",
+      "artifacts": [],
+      "record_path": "research/library/kia2018-unreliable/README.md",
+      "record_sha256": "445944f88cfeeab1a505f62e8eade1758d6ea5cf550da2c972a99c6654fd5d66"
+    },
+    {
+      "source_id": "huang2011-oc-ekf",
+      "canonical_url": "https://doi.org/10.1007/s10514-010-9207-y",
+      "retrieved_on": "2026-12-01",
+      "version": "Author-hosted manuscript, 24 pages, matched to Autonomous Robots 30, 99–122",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://people.csail.mit.edu/ghuang/paper/Huang2011AURO.pdf",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Public author-hosted PDF was available for reading. Repository redistribution permission has not been established.",
+      "artifacts": [],
+      "record_path": "research/library/huang2011-oc-ekf/README.md",
+      "record_sha256": "113ed89a7467203119e8a4eaa902a5563a6f414fd6396c8dd6ffd8397454f375"
+    },
+    {
+      "source_id": "wang2025-cls",
+      "canonical_url": "https://ieeexplore.ieee.org/document/10970035/",
+      "retrieved_on": "2026-12-01",
+      "version": "Publisher PDF supplied by Halil Abacı, 15 pages, vol. 12(14), 27307–27321",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://ieeexplore.ieee.org/document/10970035/",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Publisher PDF was supplied and checked locally. The 2025 IEEE notice on p. 27307 restricts republication and redistribution. No full text is archived.",
+      "artifacts": [],
+      "record_path": "research/library/wang2025-cls/README.md",
+      "record_sha256": "b74755ab59661672c59c7926c9049097956579f1b2de76f7d1327a8dfdbfa264"
+    },
+    {
+      "source_id": "wang-zhan2025-ion",
+      "canonical_url": "https://www.ion.org/publications/abstract.cfm?articleID=20356",
+      "retrieved_on": "2026-12-01",
+      "version": "ION proceedings, pp. 427–436, publisher abstract and citation",
+      "status": "record_only",
+      "pdf_status": "access_blocked",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://www.ion.org/publications/abstract.cfm?articleID=20356",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Publisher abstract available. Full text was not obtained and redistribution was not established. Different study from wang2025-cls.",
+      "artifacts": [],
+      "record_path": "research/library/wang-zhan2025-ion/README.md",
+      "record_sha256": "596acbf70f894add46d9c775fda2ec82d92105b14d1818ddc68a51e43c9c641e"
+    },
+    {
+      "source_id": "keipour2021-alfa",
+      "canonical_url": "https://journals.sagepub.com/doi/10.1177/0278364920966642",
+      "retrieved_on": "2026-12-02",
+      "version": "arXiv:1907.06268v2 matched to journal issue 40(2–3), 515–520",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "arXiv nonexclusive distribution license",
+        "license_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "evidence_url": "https://arxiv.org/html/1907.06268v2",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Full author manuscript is available to read. Its arXiv-specific distribution license does not establish repository redistribution rights. The paper and raw data are not archived.",
+      "artifacts": [],
+      "record_path": "research/library/keipour2021-alfa/README.md",
+      "record_sha256": "af0d4a6efdbcc5fe21ab2022a0b875b78235bf20b259cf100a4c3bae4a2fe12d"
+    },
+    {
+      "source_id": "chipman-bingham2022-doe",
+      "canonical_url": "https://onlinelibrary.wiley.com/doi/full/10.1002/cjs.11719",
+      "retrieved_on": "2026-12-02",
+      "version": "Version of record, Canadian Journal of Statistics 50(4), 1228–1249, with arXiv:2111.13737v1 consulted",
+      "status": "record_only",
+      "pdf_status": "access_blocked",
+      "rights": {
+        "license_id": "CC-BY-4.0 (publisher version)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_url": "https://api.crossref.org/works/10.1002/cjs.11719",
+        "redistribution": "permitted"
+      },
+      "reason": "Crossref lists CC BY 4.0 for the published article. The publisher PDF request returned HTTP 403. The accessible arXiv author manuscript has separate CC BY-NC-ND 4.0 terms. Retain links and reading notes without a converted text or PDF capture.",
+      "artifacts": [],
+      "record_path": "research/library/chipman-bingham2022-doe/README.md",
+      "record_sha256": "e4029dcbad30cb43fe07eda61e6bbdd134b83f095e3257196c44807eb313f5ad"
+    },
+    {
+      "source_id": "nist-factorial-design",
+      "canonical_url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3331.htm",
+      "retrieved_on": "2026-12-02",
+      "version": "Handbook 151 online sections 5.3.3 and 5.3.3.3.1, retrieved 2026-12-02",
+      "status": "full_text",
+      "pdf_status": "not_located",
+      "rights": {
+        "license_id": "NIST public information with attribution",
+        "license_url": "https://www.nist.gov/copyrights-disclaimers",
+        "evidence_url": "https://www.nist.gov/copyrights-disclaimers",
+        "redistribution": "permitted"
+      },
+      "reason": "Captured the two cited official HTML sections in a Markdown wrapper. NIST permits copying unmarked public information with appropriate attribution. Linked illustrations remain at the source. No standalone original PDF was located for this two-section capture.",
+      "artifacts": [
+        {
+          "kind": "markdown",
+          "path": "research/library/nist-factorial-design/full-text.md",
+          "sha256": "ea15c42055c4be2591a80dd75a05260c775768ef2ef016dfdf42500b52cb5d05",
+          "origin_url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3331.htm",
+          "transformation": "Complete visible HTML bodies of two cited sections in a Markdown wrapper. Original section URLs included."
+        }
+      ],
+      "record_path": "research/library/nist-factorial-design/README.md",
+      "record_sha256": "89643ee79321b609068711cbb45b12b20da0243f4b8f0dfda1b917f728cd2b89"
     }
   ]
 }

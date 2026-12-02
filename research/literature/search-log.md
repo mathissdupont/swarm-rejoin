@@ -232,3 +232,89 @@ The currently rendered Ubuntu guide and captured source differ in their listed U
 Read-only local checks found Python 3.14.2 on Windows and registered Ubuntu/docker-desktop WSL2 distributions, both stopped. Their presence does not validate the Ubuntu release, packages, graphics, networking or SITL execution. No distribution, simulator or project runtime was installed or launched for this handoff.
 
 Storage totals: 35 records, 23 complete named-source Markdown captures, 13 original PDFs. No new completed paper review, experiment, prototype or performance result is claimed. Reusable infrastructure may start now; integrated-model work targets 3 December after the shared 2 December contract/model decision. The existing novelty and independent-review gaps remain explicit.
+
+## R07 time/freshness evidence pass - 2026-11-29
+
+Owner context: Ceren Tolunay's supplied 2026-11-27 working document, prepared with source-based assistance; proposed joint lead Samet Ünsal. This is a bounded retrieval/screening pass, not a systematic-review completion or an independent cross-review. No database result count, citation-saturation claim or empirical result is recorded.
+
+### Exact discovery queries
+
+Platform: web search, default ranking, no year/domain restriction unless stated in the query; checked 2026-11-29. The search engine does not expose stable completeness or screened-result counts here.
+
+- `"Time-based GNSS attack detection" Spanghero DOI`
+- `"Towards Formal Security Verification" "UpKit" Ponsard full text`
+- `"UpKit" Langiu 2019 pdf`
+- `secure update disconnected clock uncertainty freeze attack Mercury TUF`
+- `site.usenix.org Mercury Bandwidth-Effective Prevention Rollback Attacks 2017`
+- `site.rfc-editor.org "offline" "firmware" "9124"`
+- `"disconnected" "secure update" "time"`
+- `"secure update" "clock" "uncertainty"`
+- `"Trusted GNSS-Based Time Synchronization for Industry 4.0 Applications" DOI`
+- `"Detecting GNSS Misbehavior" "10.1109"`
+
+### Retrieval and screening
+
+| Candidate / action | Decision and reason |
+| --- | --- |
+| RFC Editor 5905, 8915, 9124; TUF 1.0.37; Uptane deployment 2.1.0 | Retain normative/official time, freshness and offline-threat references. Existing captures reused; new RFC records created. RFC 5905 PDF endpoint returned 404; complete official plain text captured instead |
+| Supplied NTP, TUF 2010, MUP, GNSS-family and UniSUF PDFs | Retain selected original passages; claims and publication identities checked. No complete formal proof/experiment rerun |
+| UpKit author-hosted manuscript | Retain; original retrieved successfully. Request/device-bound double signature and current responding-server assumption make it a strong adjacent comparator, not a bare-nonce straw baseline |
+| Ponsard/Darquennes publisher PDF | Retain; original retrieved successfully, section 4/Listings 2-3 checked. Partial verification scope recorded; Crossref DOI lookup unresolved, printed publisher DOI retained |
+| Spanghero2025 and Spanghero2023 | Retain as related same-author study family, not independent replication. arXiv/ION/Crossref identify proceedings/journal links; supplied edition checksums retained |
+| Mercury USENIX official abstract and BibTeX | Retain as nearest bandwidth/persistent-state lead; exact full method and performance not reviewed, no numeric result imported |
+| Catuogno/Galdi survey, Margaria/Vesco industrial timing, existing RASUES | Retain at explicitly recorded scope/selected reading. Reuse existing RASUES PDF, whose hash matches supplied bytes; no duplicate archive |
+| Generic how-to, commercial firmware blogs, patents and off-topic search hits | Do not promote to technical evidence; primary standards/papers used instead. No feature-absence or novelty inference from these hits |
+| Trust-boundary smart-irrigation search hit | Not retained for R07 comparison in this pass: different application and not independently screened beyond discovery. Do not use its apparent clock-uncertainty wording to claim a literature gap is closed or absent |
+
+Metadata matching: original PDF covers plus official RFC/arXiv/publisher/author/ION/USENIX records; Crossref queries for the retained DOI list. Crossref failed to resolve formal-UpKit and Margaria records in this pass; their direct publisher/PDF evidence is identified. No negative bibliographic existence claim follows from failed lookup.
+
+Reference chasing was bounded to the supplied research bibliography and directly retrieved nearest update/time papers. A complete forward/backward citation closure has not been established. The [R07 assessment](../reports/R07_Secure_Update_Freshness_Research_Report.md) therefore retains a conditional characterization question and explicitly rejects any first-work or inherent hybrid-novelty claim.
+
+## R04 swarm rejoining and mission-aware updates - 2026-12-01
+
+The [R04 search log](R04_Search_Log.md) records actual study-session queries, a separate submission follow-up, candidate decisions and access limits. See the [comparative report](../reports/R04_Main_Report.md) and [full-text reading notes](../reports/R04_Reading_Notes.md) for assumptions and claim-level evidence. Native-database hit counts and comprehensive citation tracing remain unknown or incomplete.
+
+## R09 — Cooperative localization and rolling updates — 2026-12-01
+
+The candidate review started from five PDFs supplied for the R09 reading sessions. The dialogue then followed citations on intermittent cooperative localization, measurement scheduling and robot rollouts. The dialogue preserved example query strings but did not record exact per-query dates, filters, rankings or counts. On 2026-12-01 the handoff rechecked selected primary passages in the author manuscripts, publisher material and supplied IEEE journal PDF. It matched the PDF versions to the article records before extracting claims. This was a targeted web and citation follow-up with default web ordering and no date or language filters. Counts were not collected.
+
+Exact queries from the 2026-12-01 follow-up include:
+
+```text
+robot fleet rolling software update cooperative localization measurement graph estimator uncertainty observability outage software maintenance multi robot swarm scheduling
+"rolling updates" "cooperative localization" robots localization service version compatibility
+"observer" "range-bearing" cooperative localization multirobot estimator software updates time sync robotics observability
+"Container Orchestration with Kubernetes for ROS-Based Robot Software" Hopf MDPI DOI
+"Energy-Efficient Distributed Cooperative Localization by Sensor and Communication Link Scheduling" 3562271 PDF full Hanyu Wang
+"Energy-Efficient Multi-UAV Cooperative Localization by Measurement Scheduling" Wang Zhan ION DOI
+```
+
+| Candidate or study family | Disposition and access |
+| --- | --- |
+| Zhu and Kia DMV; Kia, Rounds and Martínez IMDCL; Kia et al. server-assisted method | Include selected author full-text sections. The original method and the imperfect-link alternatives answer different dependency questions. Keep one record per published study; each author manuscript is a version of its corresponding published article. |
+| Huang et al.; Yan et al. | Include selected author full text for observability/consistency and measurement-selection assumptions. Keep Huang's relative-pose gauge analysis separate from the known-heading case evaluated here. |
+| IEEE IoT Journal Wang et al. | Include selected passages from the supplied 15-page publisher PDF. The author's institutional access and the copy supplied for this work support reading. The publisher's rights notice restricts republication. Keep a [record only](../library/wang2025-cls/README.md). |
+| ION GNSS+ Wang and Zhan | Exclude from evidence at this stage. The [publisher's abstract](https://www.ion.org/publications/abstract.cfm?articleID=20356) is accessible, and full text was not obtained. This is a different study from the IEEE IoT Journal paper. Method and results remain unverified for R09. |
+| Varadharajan et al.; St-Onge et al. | Include the accepted manuscript and publisher text as related swarm update evidence. The shared ROSBuzz update lineage is not independent replication. The accepted IEEE paper has restricted redistribution. |
+| Hopf et al.; El Yaacoub et al. | Include selected sections on ROS application readiness and controller scheduling, respectively. Preserve the distinction between the layer being updated and the validation environment. |
+| Zhang and Shen, [Task-Oriented Network Ranging via Joint Graph and Schedule Design](https://arxiv.org/abs/2611.24702), and [Nonlinear observability analysis of multi-robot cooperative localization](https://www.sciencedirect.com/science/article/pii/S0167691122001323) | Uncertain adjacent leads from the follow-up. The preprint abstract and publisher landing page identify ranging and observability questions. They were not used as evidence for the update interface or ordering. Inspect their full models if the measurement/rank assumptions change. |
+
+The [candidate assessment](../reports/R09_T4_Cooperative_Localization_Rollout_Assessment.md#3-nearest-work-and-transfer-limits) records exact passages, transfer limits and the smallest matched comparison. An independent screening review and broader forward citation search are pending. A targeted search cannot establish feature absence or a priority claim.
+
+## R11 / T6 source preparation — 2026-12-01
+
+Purpose was to obtain reading material and identify artifact leads for [Issue #9](https://github.com/mathissdupont/swarm-rejoin/issues/9). The preparation used general web discovery followed by publisher, author and repository landing pages. Default ordering, no date or language filters, no measured hit counts. Example queries actually issued:
+
+```text
+CoFI Rodriguez 2025 collective fault identification UAV swarm GNSS communication energy formation fault injection pdf DOI
+RASUES Usman bridging remote attestation secure software updates embedded systems 2026 open access pdf
+ALFA A Dataset for UAV Fault and Anomaly Detection Keipour primary arxiv exact ground truth logs NASA Carnegie Mellon dataset
+robotics reproducible benchmark gazebo multi robot swarm fault injection communication localization code benchmark fault scenarios UAV swarm CoFI experimental artifact
+UAV swarm GNSS communication loss simulated benchmark dataset open reproducible software update recovery SITL signed OTA RobotAP comparative simulation
+```
+
+- [CoFI publisher text](https://www.mdpi.com/2504-446X/9/2/133) and [publisher PDF](https://www.mdpi.com/2504-446X/9/2/133/pdf). Retain for selected reading. The PDF endpoint served a valid 15-page publisher PDF during this pass. Its notice verifies CC BY 4.0. See the [library record](../library/rodriguez2025/README.md) for version and checksums. The data-availability statement describes access on request. No underlying dataset or repeatable code package was verified.
+- [ALFA author manuscript v2](https://arxiv.org/html/1907.06268v2) and [author dataset record](https://doi.org/10.1184/R1/12707963). Keep as a lead for trace formats and fault labels. The author manuscript and tool repository landing page were available. No dataset files were downloaded or run. Its fixed-wing actuator fault labels do not establish coverage of the R11 navigation, update and team-service combination.
+- Reuse the existing MIXED-SENSE, RASUES, RobOTAP and NeRTA PDF captures for the reading sequence. The prepared readings provide hypotheses and comparison points. No output from a third-party benchmark was reproduced in this source preparation.
+
+The [R11 search and artifact access log](R11_Search_Log.md) records the subsequent 2 December reading-session queries and repository handoff verification.

@@ -3,14 +3,14 @@
 - Source ID: `varadharajan2018`
 - Original authors/contributors: Varadharajan, Vivek Shankar and St-Onge, David and Guß, Christian and Beltrame, Giovanni
 - Canonical source: https://doi.org/10.1109/MS.2018.111095718
-- Retrieved/checked: 2026-11-27
+- Retrieved/checked: 2026-12-01
 - Version: Institutional accepted manuscript; IEEE Software 35(2), 44-50
 - Capture status: `record_only`; PDF: `redistribution_unconfirmed`
 - Rights/license: unconfirmed
 - Rights evidence: https://espace2.etsmtl.ca/id/eprint/18907/1/St-Onge%20D%202018%2018907.pdf
 - License link: Not established
 
-Institutional manuscript rights notice requires IEEE permission for redistribution to servers/lists; public retrieval is not a redistribution grant. Local PDF retrieval timed out. Selected indexed passages were checked; no full text is archived.
+Institutional accepted manuscript rights require permission for redistribution to servers or lists. The institutional copy was available for reading on 2026-12-01. Selected methods and field-experiment passages were checked. No PDF or full-text copy is archived.
 
 ## Stored files
 
