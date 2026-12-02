@@ -32,3 +32,22 @@ The proposed baseline minimum is B3/P under shared security and role constraints
 Ask the advisor to decide whether an adapted-system evaluation with possible negative policy results and reusable traces is sufficient; confirm the final main question, physical-hardware expectation, first-semester output and official deadline. May 2027 remains provisional. Record this as an accepted decision only after the actual discussion.
 
 R05's comparison/proposal is now available for review, but missing full reconnection access, T4 method review, other-author checks and advisor acceptance are not fabricated as complete. The [2026-11-16 closeout audit](Research_Closeout_Assessment_2026-11-16.md) remains a dated historical snapshot rather than being silently rewritten as a meeting record.
+
+## 2 December evidence update for the research gate
+
+The table above records the 27 November assessment. Subsequent merged submissions change the available evidence, without recording a final team/advisor choice:
+
+- **T2:** Ceren Tolunay's [R07 assessment](R07_Secure_Update_Freshness_Research_Report.md) supplies explicit independent faults, conditional clock-interval reasoning and strong equal-information comparators. The [2 December technical review](../reviews/2026-12-02-research-closeout-review.md) checks selected primary-source claims and the holdover arithmetic. T2 remains a supporting/fallback characterization; no inherent hybrid novelty is established.
+- **T4:** Halil Abacı's [R09 assessment](R09_T4_Cooperative_Localization_Rollout_Assessment.md) now selects observer-only DMV, specifies range/bearing and time/frame requirements, and provides a checked scalar covariance example. The earlier “estimator not selected” limitation has been narrowed at the candidate-design level. A full mean-state/noise implementation, physical service dependency, consistency evaluation and originality comparison remain open. Radio connectivity alone still cannot substitute for valid relative-measurement geometry.
+- **T6:** Halil's [R11 follow-up](R11_Candidate_Assessment.md) supplies a staged joint-fault study and independent-label plan. The proposed grouped pilot contrast is not a three-factor interaction estimate. Advisor acceptance of an empirical contribution remains unanswered.
+- **Nearest work:** the merged R01/R04 notes provide additional reconnection, update, allocation and contingency-planning overlap. The [integration review](../reviews/2026-12-02-integration-review.md) accepts their stated desk-work boundaries; it does not establish every source's full independent review.
+
+**Current recommendation:** retain T1 with T5's navigation-qualified recovery boundary; use the T6 joint-fault design to evaluate it. Keep T2 as a supporting time-security boundary and T3/T4 as alternatives, rather than mandatory features. This preserves the current companion application target; it is a proposed research decision, not a new accepted scope.
+
+Use the refined question from [the contribution gate](../../docs/12-contribution-and-decision-gate.md):
+
+> Can planning for navigation-role eligibility after authorized application recovery reduce mission-capability shortfalls during updates, and what does it add over a generic contingency-aware role planner under the same security constraints?
+
+The contribution to investigate is a bounded joint model and reproducible failure/service characterization. Claim a distinct policy contribution only if the same-information generic contingency-aware comparator does not already make the same decisions. The designed U/V asymmetry must be justified by the selected navigation model; retaining monitor history or separating processes may remove it. Grounded vehicles cannot be counted as airborne search capacity.
+
+If the policies are equivalent, retain the result and ask the advisor whether that model/characterization is sufficient; do not relabel routine integration as a new algorithm. If the interaction itself cannot be supported or the accepted contribution requires a genuinely distinct method, revisit the already researched alternatives before expanding implementation. The target for recording a working focus is 3 December 2026 at Samet's request; no team/advisor acceptance is inferred.
