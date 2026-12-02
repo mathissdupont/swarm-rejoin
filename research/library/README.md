@@ -1,6 +1,6 @@
 # Research source library
 
-50 source records; 31 full-text Markdown captures; 20 original PDFs. Counts describe stored material, not completed reviews.
+54 source records; 34 full-text Markdown captures; 22 original PDFs. Counts describe stored material, not completed reviews.
 
 Every retained source has a local record. Full text is stored only when retrieval and redistribution are supported. A record-only item is explicitly incomplete; it is not a substitute for the full paper.
 
@@ -31,7 +31,7 @@ Existing material in Ceren's literature folder is indexed in place to avoid dupl
 | [python-tuf](python-tuf/README.md) | [Full text](../../research/library/python-tuf/full-text.md) | not located | Complete upstream README capture, not the complete API manual. Selected versioned API/source passages are cited in the R02 assessment. No official standalone PDF was located. |
 | [cryptography-ed25519](cryptography-ed25519/README.md) | [Full text](../../research/library/cryptography-ed25519/full-text.md) | not located | Complete upstream RST page source captured as preformatted Markdown; autodoc expansions are not included. The rendered API was checked through browsing; direct versioned HTML retrieval returned HTTP 403. No standalone original PDF was located. |
 | [aljaafreh2026](aljaafreh2026/README.md) | Record only | access blocked | Publisher/Crossref confirm CC BY 4.0. Publisher HTML selected passages were accessible through browsing; direct publisher and official CDN PDF requests returned HTTP 403. No complete Markdown or PDF capture is claimed. |
-| [rodriguez2025](rodriguez2025/README.md) | Record only | access blocked | Publisher/Crossref confirm CC BY 4.0. Publisher HTML selected passages were accessible through browsing; direct publisher and official CDN PDF requests returned HTTP 403. No complete Markdown or PDF capture is claimed. |
+| [rodriguez2025](rodriguez2025/README.md) | [Full text](../../research/library/rodriguez2025/full-text.md) | [PDF](../../research/library/rodriguez2025/source.pdf) | The original PDF was retrieved from the publisher on 2026-12-01 and all 15 pages were transcribed. The copyright notice states CC BY 4.0. Selected sections were checked for R11 preparation. No result or external artifact was reproduced. |
 | [pant2024](pant2024/README.md) | [Full text](../../research/library/pant2024/full-text.md) | [PDF](../../research/library/pant2024/source.pdf) | Complete PDF and automatic text capture; reading status is unchanged. |
 | [flagger-canary](flagger-canary/README.md) | [Full text](../../research/library/flagger-canary/full-text.md) | not located | Original Markdown captured. No separate official PDF was located on the inspected source. |
 | [px4-local-position](px4-local-position/README.md) | [Full text](../../research/library/px4-local-position/full-text.md) | not located | Complete native message-definition source wrapped as Markdown, not the complete generated documentation. No official standalone PDF located. |
@@ -58,6 +58,10 @@ Existing material in Ceren's literature folder is indexed in place to avoid dupl
 | [catuogno2023](catuogno2023/README.md) | [Full text](../../research/literature/cerentolunay/cryptography-07-00030.md) | [PDF](../../research/literature/cerentolunay/cryptography-07-00030.pdf) | Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth. |
 | [margaria2021](margaria2021/README.md) | [Full text](../../research/literature/cerentolunay/applsci-11-08288-v2.md) | [PDF](../../research/literature/cerentolunay/applsci-11-08288-v2.pdf) | Complete original PDF and all-page automatic text capture; scientific reading remains at the recorded depth. |
 | [mercury2017](mercury2017/README.md) | Record only | redistribution unconfirmed | Official abstract and publication metadata screened; no full-method reading or repository full-text permission established. |
+| [keipour2021-alfa](keipour2021-alfa/README.md) | Record only | redistribution unconfirmed | Full author manuscript is available to read. Its arXiv-specific distribution license does not establish repository redistribution rights. The paper and raw data are not archived. |
+| [tarapore2017-swarm-faults](tarapore2017-swarm-faults/README.md) | [Full text](../../research/library/tarapore2017-swarm-faults/full-text.md) | [PDF](../../research/library/tarapore2017-swarm-faults/source.pdf) | Original publisher PDF and all-page Markdown transcription retained. The external Zenodo listings are indexed in the R11 search log. Raw archives and code were not downloaded or executed. |
+| [chipman-bingham2022-doe](chipman-bingham2022-doe/README.md) | Record only | access blocked | Crossref lists CC BY 4.0 for the published article. The publisher PDF request returned HTTP 403. The accessible arXiv author manuscript has separate CC BY-NC-ND 4.0 terms. Retain links and reading notes without a converted text or PDF capture. |
+| [nist-factorial-design](nist-factorial-design/README.md) | [Full text](../../research/library/nist-factorial-design/full-text.md) | not located | Captured the two cited official HTML sections in a Markdown wrapper. NIST permits copying unmarked public information with appropriate attribution. Linked illustrations remain at the source. No standalone original PDF was located for this two-section capture. |
 
 ## Add or update a source
 

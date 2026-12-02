@@ -1,6 +1,6 @@
 # Literature matrix
 
-Updated on 2026-11-29. The registry contains **50 references**: fifteen R07 time/freshness records added to the earlier 35: the initial 16, four sources from the R03 follow-up, two R02 library references, five retained candidate-assessment sources, four originality-follow-up sources, two recovery-planning comparators and two PX4 setup guides. Reading depth differs by source; this count is not a completed-review count or a systematic-review inclusion count. `Unknown` means unexamined, not absent.
+Updated on 2026-12-02. The registry contains **54 references**, including four additions for the R11 follow-up. Reading depth varies by source. Registry counts describe tracked references. Unknown means unexamined.
 
 Metadata, access details, and proposed leads are in [sources.json](sources.json); citation records are in [references.bib](references.bib).
 
@@ -35,7 +35,7 @@ Full-text/PDF storage and acquisition gaps are indexed separately in the [source
 | `flagger-canary` | Pinned official guide; canary-analysis section | Metric/webhook-based promotion and rollback are existing deployment practice | Kubernetes traffic gating does not establish navigation-specific validation |
 | `px4-local-position` | Pinned native message definition | Producer timestamps, validity/reset indicators and error estimates | No automatic trusted boot/session binding, authentication or calibration guarantee |
 | `aljaafreh2026` | Selected publisher mode-management/discussion passages; original PDF blocked | Navigation source quarantine and reintegration already have related work | Full method/claims not reviewed; software-update/swarm-role coverage unknown |
-| `rodriguez2025` | Abstract and selected CoFI/ConOps passages; original PDF blocked | Formation-state/fault modeling involving navigation, link and energy faults | Exact reproducibility and update-security coverage not confirmed |
+| `rodriguez2025` | Publisher PDF archived. Selected §§2–4, Fig. 4, Table 5 and Data Availability Statement checked | Formation-state/fault modeling involving navigation, link and energy faults | Dataset available on request. Reproducibility and update-security coverage remain unconfirmed |
 
 | `varadharajan2018` | Selected indexed manuscript, page 3 / Figure 1 | Swarm OTA, rollback and membership handling | Local PDF timeout, redistribution unconfirmed; complete navigation-role comparison pending |
 | `robotap2024` | HAL v1 PDF archived; selected III-IV/VI | Signed/hash-checked robot-swarm image transfer | MCU timings not transferable; planned recovery extensions differ from implemented behavior; later implementations unchecked |
@@ -80,3 +80,14 @@ Selected passages and acquisition status are audited in the [R07 evidence append
 | `catuogno2023` | Supplied PDF; abstract and scope screening only; survey, not independent R07 empirical validation | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
 | `margaria2021` | Supplied 18-page PDF; abstract and scope screening only; trusted software/time-distribution boundary | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
 | `mercury2017` | Official USENIX abstract/metadata only; no full-method review or R07 performance transfer | Time/freshness assumptions and limits | No independent review or reproduced result; see source record |
+
+## R11 joint-fault benchmark follow-up
+
+See the [comparison](../reports/R11_Candidate_Assessment.md) and [search and artifact access log](R11_Search_Log.md).
+
+| ID | Reviewed material | Relevance | Remaining limits |
+| --- | --- | --- | --- |
+| `keipour2021-alfa` | Author PDF v2, §§3–4, figures and tables on flight records, labels and evaluation metrics. Dataset landing/README checked during the sessions; raw archive was not obtained. | Example of raw and processed records and fault labels. | Fixed-wing actuator faults. Raw data not inspected and joint navigation/update behavior not evaluated. |
+| `tarapore2017-swarm-faults` | Selected publisher full text on experimental setup, modeled faulty behaviors, results and data availability. Checked paper-cited Zenodo 831593 and the session's 831471 listing. | ARGoS swarm fault comparisons and publicly listed raw archives. | Artifact identity, executable version and secure-update role coverage remain unverified. |
+| `chipman-bingham2022-doe` | Selected published text and author manuscript §3 on pilot simulation and planning factor combinations. Wiley PDF request returned HTTP 403. | Pilot checks and design of simulation experiments. | R11 stages and its fault factors are project-specific adaptations. |
+| `nist-factorial-design` | Official HTML §§5.3.3 and 5.3.3.3.1, including the three-factor design matrix. | Choose a design aligned with the question and enumerate the eight two-level, three-factor combinations. | Does not prescribe a sample size, effect model or expansion rule for R11. |

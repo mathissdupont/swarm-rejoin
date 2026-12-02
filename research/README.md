@@ -37,3 +37,7 @@ The [nearest-work comparison](reports/R01_Closest_Work_Comparison.md) links the 
 ## R07 update freshness under GNSS time faults
 
 The [R07 research report](reports/R07_Secure_Update_Freshness_Research_Report.md), [claim/evidence and literature matrix](reports/R07_Claim_Evidence_and_Literature_Matrix.md), and [review handoff](reports/R07_Review_Handoff.md) provide an authored candidate assessment dated 2026-11-29. The [contributor working PDF](reports/supporting/r07/README.md) is preserved with notebook images. Strong baselines, explicit defer/censor semantics and refutation conditions are specified; no experiment, independent acceptance, merge or Issue #5 closure is implied.
+
+## R11 joint-fault benchmark follow-up
+
+The [R11 candidate assessment](reports/R11_Candidate_Assessment.md) extends the original T6 assessment with a staged design, an independent outcome-labeling plan and a minimal reproducibility package. The [search and access log](literature/R11_Search_Log.md) records overlap, reading depth and artifact availability. The study and advisor decision remain pending.

@@ -707,20 +707,39 @@
     {
       "source_id": "rodriguez2025",
       "canonical_url": "https://doi.org/10.3390/drones9020133",
-      "retrieved_on": "2026-11-27",
-      "version": "",
-      "status": "record_only",
-      "pdf_status": "access_blocked",
+      "retrieved_on": "2026-12-01",
+      "version": "Publisher version, Drones 2025, 9(2), 133, 12 February 2025",
+      "status": "full_text",
+      "pdf_status": "archived",
       "rights": {
         "license_id": "CC-BY-4.0",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
-        "evidence_url": "https://api.crossref.org/works/10.3390/drones9020133",
+        "evidence_url": "https://www.mdpi.com/2504-446X/9/2/133",
         "redistribution": "permitted"
       },
-      "reason": "Publisher/Crossref confirm CC BY 4.0. Publisher HTML selected passages were accessible through browsing; direct publisher and official CDN PDF requests returned HTTP 403. No complete Markdown or PDF capture is claimed.",
-      "artifacts": [],
+      "reason": "The original PDF was retrieved from the publisher on 2026-12-01 and all 15 pages were transcribed. The copyright notice states CC BY 4.0. Selected sections were checked for R11 preparation. No result or external artifact was reproduced.",
+      "artifacts": [
+        {
+          "kind": "pdf",
+          "path": "research/library/rodriguez2025/source.pdf",
+          "sha256": "7069cd8b0c4e57a25eb13bb8c2a993c3e75b3f715ee5e40ce5df49900df44e56",
+          "origin_url": "https://www.mdpi.com/2504-446X/9/2/133/pdf",
+          "pages": 15,
+          "transformation": "Unchanged publisher PDF"
+        },
+        {
+          "kind": "markdown",
+          "path": "research/library/rodriguez2025/full-text.md",
+          "sha256": "294a7bf4a398149378923b5036c78e6dce94983f26ce2a4d9e724d7208047713",
+          "origin_url": "https://www.mdpi.com/2504-446X/9/2/133/pdf",
+          "pages": 15,
+          "converter": "pypdf",
+          "converter_version": "6.21.4",
+          "transformation": "All-page text extraction with page headings. Consult the original PDF for figures, tables and formatting."
+        }
+      ],
       "record_path": "research/library/rodriguez2025/README.md",
-      "record_sha256": "fdafd82a8b4c0a5512546b1650d5a716116430c07e60c757bf0d7c1c0229d37e"
+      "record_sha256": "37231e2355d571a3bbe510def2e1e0cf6acbd2fccbb806c3f6e1aa46bf8e190f"
     },
     {
       "source_id": "pant2024",
@@ -1440,6 +1459,105 @@
       "artifacts": [],
       "record_path": "research/library/mercury2017/README.md",
       "record_sha256": "3a4ed13747f77c22203e9131cec0a09603665a99c77cd7602639c1a2db10e656"
+    },
+    {
+      "source_id": "keipour2021-alfa",
+      "canonical_url": "https://journals.sagepub.com/doi/10.1177/0278364920966642",
+      "retrieved_on": "2026-12-02",
+      "version": "arXiv:1907.06268v2 matched to journal issue 40(2–3), 515–520",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "arXiv nonexclusive distribution license",
+        "license_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "evidence_url": "https://arxiv.org/html/1907.06268v2",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Full author manuscript is available to read. Its arXiv-specific distribution license does not establish repository redistribution rights. The paper and raw data are not archived.",
+      "artifacts": [],
+      "record_path": "research/library/keipour2021-alfa/README.md",
+      "record_sha256": "af0d4a6efdbcc5fe21ab2022a0b875b78235bf20b259cf100a4c3bae4a2fe12d"
+    },
+    {
+      "source_id": "tarapore2017-swarm-faults",
+      "canonical_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0182058",
+      "retrieved_on": "2026-12-02",
+      "version": "Publisher version of record, PLOS ONE 12(8): e0182058, 14 August 2017",
+      "status": "full_text",
+      "pdf_status": "archived",
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_url": "https://api.crossref.org/works/10.1371/journal.pone.0182058",
+        "redistribution": "permitted"
+      },
+      "reason": "Original publisher PDF and all-page Markdown transcription retained. The external Zenodo listings are indexed in the R11 search log. Raw archives and code were not downloaded or executed.",
+      "artifacts": [
+        {
+          "kind": "pdf",
+          "path": "research/library/tarapore2017-swarm-faults/source.pdf",
+          "sha256": "b7217a43ed8df936769cfe967eca607eefe112499f8489fc032012183b4f3a31",
+          "origin_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0182058&type=printable",
+          "pages": 29,
+          "transformation": "Unchanged publisher PDF"
+        },
+        {
+          "kind": "markdown",
+          "path": "research/library/tarapore2017-swarm-faults/full-text.md",
+          "sha256": "8bb3f2fa09d66152efe82a79a4ff949444b7c8edcc6dacff362911644d3eef6b",
+          "origin_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0182058&type=printable",
+          "pages": 29,
+          "converter": "pypdf",
+          "converter_version": "6.21.4",
+          "transformation": "Automatic all-page text transcription with page headings"
+        }
+      ],
+      "record_path": "research/library/tarapore2017-swarm-faults/README.md",
+      "record_sha256": "3fe385fb766435781658eb282df3d49f8999d1561f018c2a7943587a4e374192"
+    },
+    {
+      "source_id": "chipman-bingham2022-doe",
+      "canonical_url": "https://onlinelibrary.wiley.com/doi/full/10.1002/cjs.11719",
+      "retrieved_on": "2026-12-02",
+      "version": "Version of record, Canadian Journal of Statistics 50(4), 1228–1249, with arXiv:2111.13737v1 consulted",
+      "status": "record_only",
+      "pdf_status": "access_blocked",
+      "rights": {
+        "license_id": "CC-BY-4.0 (publisher version)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_url": "https://api.crossref.org/works/10.1002/cjs.11719",
+        "redistribution": "permitted"
+      },
+      "reason": "Crossref lists CC BY 4.0 for the published article. The publisher PDF request returned HTTP 403. The accessible arXiv author manuscript has separate CC BY-NC-ND 4.0 terms. Retain links and reading notes without a converted text or PDF capture.",
+      "artifacts": [],
+      "record_path": "research/library/chipman-bingham2022-doe/README.md",
+      "record_sha256": "e4029dcbad30cb43fe07eda61e6bbdd134b83f095e3257196c44807eb313f5ad"
+    },
+    {
+      "source_id": "nist-factorial-design",
+      "canonical_url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3331.htm",
+      "retrieved_on": "2026-12-02",
+      "version": "Handbook 151 online sections 5.3.3 and 5.3.3.3.1, retrieved 2026-12-02",
+      "status": "full_text",
+      "pdf_status": "not_located",
+      "rights": {
+        "license_id": "NIST public information with attribution",
+        "license_url": "https://www.nist.gov/copyrights-disclaimers",
+        "evidence_url": "https://www.nist.gov/copyrights-disclaimers",
+        "redistribution": "permitted"
+      },
+      "reason": "Captured the two cited official HTML sections in a Markdown wrapper. NIST permits copying unmarked public information with appropriate attribution. Linked illustrations remain at the source. No standalone original PDF was located for this two-section capture.",
+      "artifacts": [
+        {
+          "kind": "markdown",
+          "path": "research/library/nist-factorial-design/full-text.md",
+          "sha256": "ea15c42055c4be2591a80dd75a05260c775768ef2ef016dfdf42500b52cb5d05",
+          "origin_url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3331.htm",
+          "transformation": "Complete visible HTML bodies of two cited sections in a Markdown wrapper. Original section URLs included."
+        }
+      ],
+      "record_path": "research/library/nist-factorial-design/README.md",
+      "record_sha256": "89643ee79321b609068711cbb45b12b20da0243f4b8f0dfda1b917f728cd2b89"
     }
   ]
 }
