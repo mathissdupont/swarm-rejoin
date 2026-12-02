@@ -160,3 +160,7 @@ The 2026-11-27 handoff identified another-author review as the remaining issue r
 - Validate failures in code and simulation before making security, timing, or mission-performance claims.
 
 The desk deliverables and cross-review together document R02's source-based findings and designed scenarios. Thesis-topic approval, implementation and empirical validation are separate milestones.
+
+## Integration follow-up - 2 December 2026
+
+The [integration review](../reviews/2026-12-02-integration-review.md) accepts the authored desk deliverables together with Halil Abacı's cross-review for issue #2 completion. The historical no-code/library-candidate statements above describe their original handoff dates. The [exploratory fixture](../../docs/16-prototype-quickstart.md) now uses actual Python-TUF verification and modeled recovery/role gates; it does not supply protected persistent state, a real installer, calibrated GNSS evidence or a scientific result.

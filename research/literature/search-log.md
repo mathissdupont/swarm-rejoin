@@ -318,3 +318,13 @@ UAV swarm GNSS communication loss simulated benchmark dataset open reproducible 
 - Reuse the existing MIXED-SENSE, RASUES, RobOTAP and NeRTA PDF captures for the reading sequence. The prepared readings provide hypotheses and comparison points. No output from a third-party benchmark was reproduced in this source preparation.
 
 The [R11 search and artifact access log](R11_Search_Log.md) records the subsequent 2 December reading-session queries and repository handoff verification.
+
+## Executable exploratory fixture - 2026-11-27
+
+Samet instructed the implementation work to proceed and then to continue. Delivered the [verification/lifecycle fixture](../../docs/16-prototype-quickstart.md) and [exploratory implementation decision](../../docs/decisions/0004-exploratory-verification-fixture.md). The shared navigation/mission gate remains open; this fixture uses authored evidence and modeled operational/health observations.
+
+Consulted the official [Python-TUF 7.0.1 Updater API](https://theupdateframework.readthedocs.io/en/v7.0.1/api/tuf.ngclient.updater.html) directly, plus installed matching Updater, FetcherInterface, Metadata/Root/Targets/Snapshot/Timestamp/TargetFile declarations and the securesystemslib signing API. The implementation uses the actual client refresh/download flow and real library-generated Ed25519 signatures. Existing `python-tuf` and signing-library records are reused; there is no new paper or archived full API manual. Storage totals are unchanged.
+
+The local editable installation and a clean non-editable installation in a temporary environment both passed the 55-test suite (44 prototype tests plus 11 source-library tests) and the CLI scenario on Windows/Python 3.14.2. A Windows/Linux, Python 3.12/3.14 CI matrix is configured; its results must be checked separately. The clean environment used `requirements-runtime.txt` constraints. No private key was written to disk or version control. These are integration-test observations, not navigation experiments, comparative policy measurements or scientific evidence of novelty.
+
+The nine-event scenario includes incomplete-download rejection, modeled candidate failure, authorized fallback, refusal of old-session navigation evidence, a current-fixture-evidence grant after modeled departure, and expiry. Repeated executions produced identical event/label traces despite fresh cryptographic keys. Authored independent labels are stored separately from policy inputs; they are not true physical position/error measurements. Runtime output records revision/dirty state, configuration/seed, dependencies/platform, source/artifact hashes and public metadata. Real process recovery, protected persistence, GNSS/IMU generation, mission allocation and PX4 remain unimplemented.
