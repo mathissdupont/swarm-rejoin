@@ -3,17 +3,17 @@
 - Source ID: `yan2020`
 - Original authors/contributors: Yan, Qi and Jiang, Li and Kia, Solmaz S.
 - Canonical source: https://escholarship.org/uc/item/0b158460
-- Retrieved/checked: 2026-11-10
-- Version: See source publication / snapshot
-- Capture status: `record_only`; PDF: `redistribution_unconfirmed`
+- Retrieved/checked: 2026-12-01
+- Version: Nine-page author version, arXiv:1912.04709
+- Capture status: `record_only`. PDF: `redistribution_unconfirmed`
 - Rights/license: unconfirmed
-- Rights evidence: Not established
+- Rights evidence: https://arxiv.org/abs/1912.04709
 - License link: Not established
 
-Institutional page/PDF requests returned HTTP 202 without article content. Crossref lists IEEE terms rather than an established public-republication license.
+Author-linked arXiv PDF at https://arxiv.org/pdf/1912.04709 was accessible for reading. Institutional access was previously incomplete. The public copy does not establish republication rights. No PDF or full text is stored in the repository.
 
 ## Stored files
 
-No full-text file is claimed. Retain this acquisition record until a permitted copy is obtained.
+No full-text file is stored. Keep the acquisition record until the matching version and redistribution rights are available.
 
-Archiving/conversion does not establish a completed reading, validate a scientific claim, or change the source's original license. Preserve original author and third-party notices.
+See the [R04 reading notes](../../reports/R04_Reading_Notes.md) for claim-level evidence and review depth.

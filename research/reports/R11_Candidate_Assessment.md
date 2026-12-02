@@ -225,7 +225,7 @@ This question is prepared, not asked or answered. Obtain teammate review of the 
 
 [7] The Update Framework, [Specification v1.0.37 as observed on 2026-12-02](https://theupdateframework.github.io/specification/latest/), §§2, 5. The URL tracks latest; preserve the exact version in any implementation manifest. [Source record](../library/tuf-spec/README.md).
 
-[8] Tarapore, Christensen & Timmis (2017). *Generic, scalable and decentralized fault detection for robot swarms*. [DOI](https://doi.org/10.1371/journal.pone.0182058), [paper-cited data DOI](https://doi.org/10.5281/zenodo.831593), [archive listing checked in the sessions](https://zenodo.org/records/831471). [Source record](../library/tarapore2017-swarm-faults/README.md).
+[8] Tarapore, Christensen & Timmis (2017). *Generic, scalable and decentralized fault detection for robot swarms*. [DOI](https://doi.org/10.1371/journal.pone.0182058), [paper-cited data DOI](https://doi.org/10.5281/zenodo.831593), [archive listing checked in the sessions](https://zenodo.org/records/831471). [Source record](../library/tarapore2017/README.md).
 
 [9] Chipman & Bingham (2022). *Let's practice what we preach: Planning and interpreting simulation studies with design and analysis of experiments*. [DOI](https://doi.org/10.1002/cjs.11719), [full text](https://onlinelibrary.wiley.com/doi/full/10.1002/cjs.11719), [author manuscript](https://arxiv.org/html/2111.13737), §3. [Source record](../library/chipman-bingham2022-doe/README.md).
 
