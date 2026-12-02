@@ -109,8 +109,8 @@ This table is the section-cited R02 mechanism/threat deliverable. Standard mecha
 | Faulty clock or freeze during isolation | Uptane Deployment sections 3.1-3.1.1 | Use sufficient independent freshness evidence or defer; counters/nonces do not prove that no newer release is withheld |
 | Interrupted transfer or failed installation | RFC 9019 section 4; Uptane sections 5.4.3.3-5.4.3.6 | Separate staging, activation and reported outcome; retain only an authorized usable fallback |
 | Recovery reintroduces prohibited bytes | Uptane section 5.4.3.4 checks release counters; the project's security floor is a separate abstraction | Recovery cannot reset security state or override current authorization; application-data compatibility must also hold |
-| Old evidence after restart | RFC 9334 sections 7.4, 10 and 12 distinguish trustworthy evidence and its freshness context | Session/boot/age binding and fresh software/navigation appraisal remain D01 design obligations |
-| Mission pressure overrides security | Project threat-model invariant I7 and ADR 0002 | Utility is optimized only among admissible actions; report a service shortfall when none is feasible |
+| Old evidence after restart | RFC 9334 sections 7.4 and 12.2 cover trust inputs and message protection. Sections 10.2 and 10.4 distinguish the signing time implied by a nonce from the age of the underlying claims | The [D01 contract](../../docs/14-recovery-and-role-contract.md) defines boot/session context, sample age and fresh software/navigation appraisal for role decisions |
+| Mission pressure overrides security | [Threat-model invariant I7](../../docs/05-threat-model.md) and [ADR 0002 U3](../../docs/decisions/0002-update-mvp-requirements.md) require mandatory checks to pass | Rank only admissible actions by mission utility. Record a service shortfall when those actions cannot meet demand |
 
 Full source records: [RFC 9019](../library/rfc9019/README.md), [RFC 9124](../library/rfc9124/README.md), [RFC 9334](../library/rfc9334/README.md), [TUF](../library/tuf-spec/README.md), [Uptane Standard](../library/uptane-standard/README.md), [Uptane Deployment](../library/uptane-deployment/README.md). Selected cited passages were checked; these are not full-conformance reviews.
 
@@ -149,14 +149,18 @@ There is no outstanding generic literature-reading task inside R02's four author
 
 ### Acceptance still outstanding
 
-On 2026-11-27, [PR #18](https://github.com/mathissdupont/swarm-rejoin/pull/18) had no submitted reviews, inline review threads or conversation comments. Another author's check of the source interpretations and designed traces has therefore not occurred in the inspected GitHub records. The acceptance criterion remains unchanged; this assistant-prepared completion record does not substitute for Ceren or Halil's review.
+The 2026-11-27 handoff identified another-author review as the remaining issue requirement after [PR #18](https://github.com/mathissdupont/swarm-rejoin/pull/18). [Halil Abacı's 2026-11-30 cross-review](../reviews/2026-11-30-r02-halil-review.md) records his positions, the source checks and the disposition of both traces. Issue #2 remains open for maintainer acceptance of the submitted review.
 
 - The mission/coordination application target and six prototype behaviors are accepted in ADR 0002. The [2026-11-16 desk assessment](R02_Verification_Library_Assessment.md) recommends Python-TUF as the first verification reference and records fit/limits. No project signature-verification code exists.
 - [ADR 0003](../../docs/decisions/0003-companion-deployment-and-ground-activation.md) accepts an onboard Linux companion target with ground-only activation/application-restart recovery. Python-TUF remains an evaluation candidate; hardware suitability and implementation timing are unmeasured.
 - R02's source-based requirements, mechanism/threat table, failure traces, fallback/downgrade distinction, time limitations and reference-library assessment are available for cross-review. Numerical budgets, an executable schema and behavioral tests are D01/D02 or later implementation work; they are not claimed complete here.
 - Specify provisioning, persistence, freshness/time bounds, role compatibility, and permitted recovery in the subsequent contract.
 - Match the navigation evidence described in [R03](R03_GNSS_IMU_Integrity_Research_Report.md) to activation and re-admission events.
-- Cross-review the source interpretations and both traces with Ceren/Halil.
+- Review the submitted cross-review record against the issue acceptance criteria.
 - Validate failures in code and simulation before making security, timing, or mission-performance claims.
 
-This artifact completes R02's authored desk deliverables and is ready for another author's acceptance review. Issue #2 remains open for that review, not for additional generic manifest expansion or implementation results. This does not establish an original contribution, approve the final thesis question, or assert that Samet's independent handwritten work was reproduced.
+The desk deliverables and cross-review together document R02's source-based findings and designed scenarios. Thesis-topic approval, implementation and empirical validation are separate milestones.
+
+## Integration follow-up - 2 December 2026
+
+The [integration review](../reviews/2026-12-02-integration-review.md) accepts the authored desk deliverables together with Halil Abac?'s cross-review for issue #2 completion. The historical no-code/library-candidate statements above describe their original handoff dates. The [exploratory fixture](../../docs/16-prototype-quickstart.md) now uses actual Python-TUF verification and modeled recovery/role gates; it does not supply protected persistent state, a real installer, calibrated GNSS evidence or a scientific result.

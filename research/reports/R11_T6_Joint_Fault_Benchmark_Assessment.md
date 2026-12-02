@@ -4,6 +4,8 @@
 - Task: [issue #9](https://github.com/mathissdupont/swarm-rejoin/issues/9)
 - Preparation: assisted research candidate, not a completed benchmark or joint team review
 
+**Follow-up, 2026-12-02:** [Halil Abacı's R11 candidate assessment](R11_Candidate_Assessment.md) adds evidence from the literature, preserves the seven validation scenarios and specifies the matched pilot and conditional factorial expansion.
+
 ## Existing coverage and why a new coverage claim is not yet justified
 
 | Existing source/artifact | Checked coverage | Unresolved comparison |

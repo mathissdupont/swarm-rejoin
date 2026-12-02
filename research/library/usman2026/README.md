@@ -14,11 +14,13 @@ Complete PDF and automatic text capture; reading status is unchanged.
 
 ## Stored files
 
-- [pdf](source.pdf) — Unchanged original PDF
+- [pdf](../../literature/cerentolunay/s10207-026-01233-1.pdf) — Unchanged original PDF
   - Source URL: https://link.springer.com/content/pdf/10.1007/s10207-026-01233-1.pdf
   - SHA-256: `5e0f4a21d0b31b864dadb8410ba52e3d4759144acc8d984c0ea774aee17abf14`
-- [markdown](full-text.md) — pypdf plain-mode text extraction including rotated text; page headings and preformatted text; no scientific review
+- [markdown](../../literature/cerentolunay/s10207-026-01233-1.md) — pypdf plain-mode text extraction including rotated text; page headings and preformatted text; no scientific review
   - Source URL: https://link.springer.com/content/pdf/10.1007/s10207-026-01233-1.pdf
   - SHA-256: `7ead5770ad1e0fed9cc01acd51d7141dd8bca636163fbea6111feee5c445fec0`
 
 Archiving/conversion does not establish a completed reading, validate a scientific claim, or change the source's original license. Preserve original author and third-party notices.
+
+Storage location updated at the contributor's request: original PDF and Markdown are retained in `research/literature/cerentolunay/`; this record and library manifest index the same unchanged bytes.
