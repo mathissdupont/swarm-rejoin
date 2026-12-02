@@ -300,3 +300,21 @@ robot fleet rolling software update cooperative localization measurement graph e
 | Zhang and Shen, [Task-Oriented Network Ranging via Joint Graph and Schedule Design](https://arxiv.org/abs/2611.24702), and [Nonlinear observability analysis of multi-robot cooperative localization](https://www.sciencedirect.com/science/article/pii/S0167691122001323) | Uncertain adjacent leads from the follow-up. The preprint abstract and publisher landing page identify ranging and observability questions. They were not used as evidence for the update interface or ordering. Inspect their full models if the measurement/rank assumptions change. |
 
 The [candidate assessment](../reports/R09_T4_Cooperative_Localization_Rollout_Assessment.md#3-nearest-work-and-transfer-limits) records exact passages, transfer limits and the smallest matched comparison. An independent screening review and broader forward citation search are pending. A targeted search cannot establish feature absence or a priority claim.
+
+## R11 / T6 source preparation — 2026-12-01
+
+Purpose was to obtain reading material and identify artifact leads for [Issue #9](https://github.com/mathissdupont/swarm-rejoin/issues/9). The preparation used general web discovery followed by publisher, author and repository landing pages. Default ordering, no date or language filters, no measured hit counts. Example queries actually issued:
+
+```text
+CoFI Rodriguez 2025 collective fault identification UAV swarm GNSS communication energy formation fault injection pdf DOI
+RASUES Usman bridging remote attestation secure software updates embedded systems 2026 open access pdf
+ALFA A Dataset for UAV Fault and Anomaly Detection Keipour primary arxiv exact ground truth logs NASA Carnegie Mellon dataset
+robotics reproducible benchmark gazebo multi robot swarm fault injection communication localization code benchmark fault scenarios UAV swarm CoFI experimental artifact
+UAV swarm GNSS communication loss simulated benchmark dataset open reproducible software update recovery SITL signed OTA RobotAP comparative simulation
+```
+
+- [CoFI publisher text](https://www.mdpi.com/2504-446X/9/2/133) and [publisher PDF](https://www.mdpi.com/2504-446X/9/2/133/pdf). Retain for selected reading. The PDF endpoint served a valid 15-page publisher PDF during this pass. Its notice verifies CC BY 4.0. See the [library record](../library/rodriguez2025/README.md) for version and checksums. The data-availability statement describes access on request. No underlying dataset or repeatable code package was verified.
+- [ALFA author manuscript v2](https://arxiv.org/html/1907.06268v2) and [author dataset record](https://doi.org/10.1184/R1/12707963). Keep as a lead for trace formats and fault labels. The author manuscript and tool repository landing page were available. No dataset files were downloaded or run. Its fixed-wing actuator fault labels do not establish coverage of the R11 navigation, update and team-service combination.
+- Reuse the existing MIXED-SENSE, RASUES, RobOTAP and NeRTA PDF captures for the reading sequence. The prepared readings provide hypotheses and comparison points. No output from a third-party benchmark was reproduced in this source preparation.
+
+The [R11 search and artifact access log](R11_Search_Log.md) records the subsequent 2 December reading-session queries and repository handoff verification.

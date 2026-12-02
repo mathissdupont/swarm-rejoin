@@ -309,8 +309,8 @@
     "kind": "journal_article",
     "url": "https://doi.org/10.3390/drones9020133",
     "doi": "10.3390/drones9020133",
-    "verified_on": "2026-11-27",
-    "accessed_material": "Publisher abstract and selected relevant HTML sections; Crossref metadata and CC BY 4.0 license checked. Direct publisher/CDN PDF requests returned HTTP 403; complete article/equation review and result replication are not claimed.",
+    "verified_on": "2026-12-01",
+    "accessed_material": "Publisher PDF obtained and archived. Selected §§2–4, Fig. 4, Table 5 and Data Availability Statement checked for CoFI state modeling, fault coverage and data access. Full methods, code availability and result replication remain open.",
     "review_status": "seed_selected_sections",
     "full_text_review_complete": false,
     "proposed_lead": "Samet Ünsal"
@@ -665,8 +665,8 @@
     "kind": "journal_article",
     "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0182058",
     "doi": "10.1371/journal.pone.0182058",
-    "verified_on": "2026-12-01",
-    "accessed_material": "Publisher Methods, Results and Discussion checked. Simulation fault conditions, false-positive latency trade-off and separately indexed dataset; no dataset reproduction.",
+    "verified_on": "2026-12-02",
+    "accessed_material": "Publisher Methods, Results and Discussion checked. Simulation fault conditions, false-positive latency trade-off and separately indexed dataset; no dataset reproduction. R11 selected-source follow-up: Selected publisher full text on experimental setup, modeled faulty behaviors, results and data availability. Checked paper-cited Zenodo 831593 and the session's 831471 listing.",
     "review_status": "seed_selected_sections",
     "full_text_review_complete": false,
     "proposed_lead": "Halil Abacı"
@@ -811,6 +811,44 @@
     "verified_on": "2026-12-01",
     "accessed_material": "Publisher abstract and metadata only. Full text unavailable to the reading sessions and not obtained during the handoff.",
     "review_status": "seed_abstract",
+    "full_text_review_complete": false,
+    "proposed_lead": "Halil Abacı"
+  },
+  {
+    "id": "keipour2021-alfa",
+    "title": "ALFA: A dataset for UAV fault and anomaly detection",
+    "year": 2021,
+    "kind": "journal_article",
+    "url": "https://journals.sagepub.com/doi/10.1177/0278364920966642",
+    "verified_on": "2026-12-02",
+    "accessed_material": "Author PDF v2, §§3–4, figures and tables on flight records, labels and evaluation metrics. Dataset landing/README checked during the sessions; raw archive was not obtained.",
+    "review_status": "seed_selected_sections",
+    "full_text_review_complete": false,
+    "proposed_lead": "Halil Abacı",
+    "doi": "10.1177/0278364920966642"
+  },
+  {
+    "id": "chipman-bingham2022-doe",
+    "title": "Let's practice what we preach: Planning and interpreting simulation studies with design and analysis of experiments",
+    "year": 2022,
+    "kind": "journal_article",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/cjs.11719",
+    "verified_on": "2026-12-02",
+    "accessed_material": "Selected published text and author manuscript §3 on pilot simulation and planning factor combinations. Wiley PDF request returned HTTP 403.",
+    "review_status": "seed_selected_sections",
+    "full_text_review_complete": false,
+    "proposed_lead": "Halil Abacı",
+    "doi": "10.1002/cjs.11719"
+  },
+  {
+    "id": "nist-factorial-design",
+    "title": "NIST/SEMATECH e-Handbook of Statistical Methods: Experimental Design Selection and Two-Level Full Factorials",
+    "year": 2002,
+    "kind": "technical_guideline",
+    "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3331.htm",
+    "verified_on": "2026-12-02",
+    "accessed_material": "Official HTML §§5.3.3 and 5.3.3.3.1, including the three-factor design matrix.",
+    "review_status": "seed_selected_sections",
     "full_text_review_complete": false,
     "proposed_lead": "Halil Abacı"
   }

@@ -1,6 +1,6 @@
 # Research source library
 
-62 source records; 35 full-text Markdown captures; 24 original PDFs. Counts describe stored material, not completed reviews.
+65 source records; 37 full-text Markdown captures; 25 original PDFs. Counts describe stored material, not completed reviews.
 
 Every retained source has a local record. Full text is stored only when retrieval and redistribution are supported. A record-only item is explicitly incomplete; it is not a substitute for the full paper.
 
@@ -31,7 +31,7 @@ Existing material in Ceren's literature folder is indexed in place to avoid dupl
 | [python-tuf](python-tuf/README.md) | [Full text](../../research/library/python-tuf/full-text.md) | not located | Complete upstream README capture, not the complete API manual. Selected versioned API/source passages are cited in the R02 assessment. No official standalone PDF was located. |
 | [cryptography-ed25519](cryptography-ed25519/README.md) | [Full text](../../research/library/cryptography-ed25519/full-text.md) | not located | Complete upstream RST page source captured as preformatted Markdown; autodoc expansions are not included. The rendered API was checked through browsing; direct versioned HTML retrieval returned HTTP 403. No standalone original PDF was located. |
 | [aljaafreh2026](aljaafreh2026/README.md) | Record only | access blocked | Publisher/Crossref confirm CC BY 4.0. Publisher HTML selected passages were accessible through browsing; direct publisher and official CDN PDF requests returned HTTP 403. No complete Markdown or PDF capture is claimed. |
-| [rodriguez2025](rodriguez2025/README.md) | Record only | access blocked | Publisher/Crossref confirm CC BY 4.0. Publisher HTML selected passages were accessible through browsing; direct publisher and official CDN PDF requests returned HTTP 403. No complete Markdown or PDF capture is claimed. |
+| [rodriguez2025](rodriguez2025/README.md) | [Full text](../../research/library/rodriguez2025/full-text.md) | [PDF](../../research/library/rodriguez2025/source.pdf) | The original PDF was retrieved from the publisher on 2026-12-01 and all 15 pages were transcribed. The copyright notice states CC BY 4.0. Selected sections were checked for R11 preparation. No result or external artifact was reproduced. |
 | [pant2024](pant2024/README.md) | [Full text](../../research/library/pant2024/full-text.md) | [PDF](../../research/library/pant2024/source.pdf) | Complete PDF and automatic text capture; reading status is unchanged. |
 | [flagger-canary](flagger-canary/README.md) | [Full text](../../research/library/flagger-canary/full-text.md) | not located | Original Markdown captured. No separate official PDF was located on the inspected source. |
 | [px4-local-position](px4-local-position/README.md) | [Full text](../../research/library/px4-local-position/full-text.md) | not located | Complete native message-definition source wrapped as Markdown, not the complete generated documentation. No official standalone PDF located. |
@@ -70,6 +70,9 @@ Existing material in Ceren's literature folder is indexed in place to avoid dupl
 | [huang2011-oc-ekf](huang2011-oc-ekf/README.md) | Record only | redistribution unconfirmed | Public author-hosted PDF was available for reading. Repository redistribution permission has not been established. |
 | [wang2025-cls](wang2025-cls/README.md) | Record only | redistribution unconfirmed | Publisher PDF was supplied and checked locally. The 2025 IEEE notice on p. 27307 restricts republication and redistribution. No full text is archived. |
 | [wang-zhan2025-ion](wang-zhan2025-ion/README.md) | Record only | access blocked | Publisher abstract available. Full text was not obtained and redistribution was not established. Different study from wang2025-cls. |
+| [keipour2021-alfa](keipour2021-alfa/README.md) | Record only | redistribution unconfirmed | Full author manuscript is available to read. Its arXiv-specific distribution license does not establish repository redistribution rights. The paper and raw data are not archived. |
+| [chipman-bingham2022-doe](chipman-bingham2022-doe/README.md) | Record only | access blocked | Crossref lists CC BY 4.0 for the published article. The publisher PDF request returned HTTP 403. The accessible arXiv author manuscript has separate CC BY-NC-ND 4.0 terms. Retain links and reading notes without a converted text or PDF capture. |
+| [nist-factorial-design](nist-factorial-design/README.md) | [Full text](../../research/library/nist-factorial-design/full-text.md) | not located | Captured the two cited official HTML sections in a Markdown wrapper. NIST permits copying unmarked public information with appropriate attribution. Linked illustrations remain at the source. No standalone original PDF was located for this two-section capture. |
 
 ## Add or update a source
 

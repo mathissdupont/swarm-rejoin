@@ -22,3 +22,7 @@ Publisher PDF and automatic text capture. The title page grants Creative Commons
   - SHA-256: `8bb3f2fa09d66152efe82a79a4ff949444b7c8edcc6dacff362911644d3eef6b`
 
 See the [R04 reading notes](../../reports/R04_Reading_Notes.md) for claim-level evidence and review depth.
+
+## R11 integration follow-up, 2026-12-02
+
+R11 also checked selected setup, fault, result and data-availability passages. Its separately named `tarapore2017-swarm-faults` PDF and transcription were byte-identical to this existing archive. The duplicate ID was consolidated into `tarapore2017`; this established storage location, original bytes and both R04/R11 reading trails are preserved. No raw dataset was downloaded or executed.

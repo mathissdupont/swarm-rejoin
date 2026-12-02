@@ -45,3 +45,7 @@ The [R07 research report](reports/R07_Secure_Update_Freshness_Research_Report.md
 ## R09 cooperative localization during rolling updates
 
 The [T4 candidate assessment](reports/R09_T4_Cooperative_Localization_Rollout_Assessment.md) specifies a pairwise DMV estimator, directional release and role compatibility, a checked four-vehicle sequence and a matched evaluation plan. The [R09 search log](literature/search-log.md#r09--cooperative-localization-and-rolling-updates--2026-12-01) records source access and screening. Physical service dependencies, measured performance and independent review remain open.
+
+## R11 joint-fault benchmark follow-up
+
+The [R11 candidate assessment](reports/R11_Candidate_Assessment.md) extends the original T6 assessment with a staged design, an independent outcome-labeling plan and a minimal reproducibility package. The [search and access log](literature/R11_Search_Log.md) records overlap, reading depth and artifact availability. The study and advisor decision remain pending.
