@@ -8,7 +8,7 @@ Existing material in Ceren's literature folder is indexed in place to avoid dupl
 
 | Source | Capture | Original PDF | Status / limitation |
 | --- | --- | --- | --- |
-| [dong2026](dong2026/README.md) | Record only | access blocked | Crossref lists CC BY 4.0 for the version of record. The publisher PDF request returned HTTP 403. The locally checked publisher pre-proof bears a distinct CC BY-NC-ND 4.0 notice and has captions with missing chart graphics. No CC BY full text or PDF archive is claimed for the pre-proof. |
+| [dong2026](dong2026/README.md) | Record only | redistribution unconfirmed | The contributor supplied a Journal Pre-proof with a CC BY-NC-ND 4.0 cover notice; Crossref reports different licensing for the version of record. The acquired edition and its checksum are documented in the source record. Rights for a converted full-text Markdown capture of this edition remain unconfirmed. |
 | [usman2026](usman2026/README.md) | [Full text](../../research/literature/cerentolunay/s10207-026-01233-1.md) | [PDF](../../research/literature/cerentolunay/s10207-026-01233-1.pdf) | Complete PDF and automatic text capture; reading status is unchanged. |
 | [yaacoub2023](yaacoub2023/README.md) | [Full text](../../research/library/yaacoub2023/full-text.md) | [PDF](../../research/library/yaacoub2023/source.pdf) | Complete PDF and automatic text capture; reading status is unchanged. |
 | [kuppusamy2018](kuppusamy2018/README.md) | Record only | redistribution unconfirmed | Publisher metadata carries IEEE terms; a license permitting republication of the complete article has not been established. A public-access link alone is not a redistribution grant. |

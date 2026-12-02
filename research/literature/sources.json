@@ -7,7 +7,7 @@
     "url": "https://doi.org/10.1016/j.bcra.2026.100439",
     "doi": "10.1016/j.bcra.2026.100439",
     "verified_on": "2026-12-01",
-    "accessed_material": "Selected §§4–8 of the 15-page local journal pre-proof checked for R04, including identity/program/behavior checks, trust assumptions and simulation limits. Fig. 9 caption lacks the graphic in the rendered PDF. Publisher PDF returned HTTP 403. Final version remains unexamined.",
+    "accessed_material": "Selected §§4–8 of the 15-page local journal pre-proof checked for R04, including identity/program/behavior checks, trust assumptions and simulation limits. Fig. 9 caption lacks the graphic in the rendered PDF. Publisher PDF returned HTTP 403. Final version remains unexamined. Additional submitted reading: Contributor-supplied 15-page Journal Pre-proof: system assumptions and reconnection (§§4, 6), selected evaluation (§8 and Table 3), and publisher-hosted Figures 6 and 8 reviewed for R01. Formal analysis, additional comparator checks, and independent review remain pending.",
     "review_status": "seed_selected_sections",
     "full_text_review_complete": false,
     "proposed_lead": "Halil Abacı"
@@ -33,7 +33,7 @@
     "url": "https://epub.uni-regensburg.de/55328/",
     "doi": "10.1145/3623676",
     "verified_on": "2026-12-01",
-    "accessed_material": "Published PDF selected §§3, 5, 7–9 for R04. Scheduler and stage assumptions, stationary controller timing, simulated robustness and modeled update costs checked. No measurements or proof reproduced.",
+    "accessed_material": "Published PDF selected §§3, 5, 7–9 for R04. Scheduler and stage assumptions, stationary controller timing, simulated robustness and modeled update costs checked. No measurements or proof reproduced. Additional submitted reading: Focused review of published 27-page ACM article §§3–8: update timing model, mixed criticality and speed-aware control, hardware and simulation evaluation, and limitations. Original idle-time plot inspected. Full proof and neighboring-work checks and independent review remain pending.",
     "review_status": "seed_selected_sections",
     "full_text_review_complete": false,
     "proposed_lead": "Halil Abacı"
