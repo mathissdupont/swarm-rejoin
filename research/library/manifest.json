@@ -1624,6 +1624,114 @@
       ],
       "record_path": "research/library/ros-kubernetes2026/README.md",
       "record_sha256": "02e1e4cf74c8f2dfeee4d0e6d58bb975cffc77355c0e2989522c55d97327533e"
+    },
+    {
+      "source_id": "zhu2019-dmv",
+      "canonical_url": "https://arxiv.org/abs/1904.13074",
+      "retrieved_on": "2026-12-01",
+      "version": "arXiv v2, 21 July 2019, author manuscript",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://arxiv.org/pdf/1904.13074",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Public author manuscript available for reading. Repository redistribution permission has not been established.",
+      "artifacts": [],
+      "record_path": "research/library/zhu2019-dmv/README.md",
+      "record_sha256": "8af0c82aebb39063ec69b2d709b57bec672f029b233e45421b984e963f1a8983"
+    },
+    {
+      "source_id": "kia2016-imdcl",
+      "canonical_url": "https://escholarship.org/uc/item/1bm5w61r",
+      "retrieved_on": "2026-12-01",
+      "version": "arXiv:1505.05908v3 author manuscript, matched to the 2016 publication",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://arxiv.org/pdf/1505.05908",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Public author manuscript available for reading. Repository redistribution permission has not been established.",
+      "artifacts": [],
+      "record_path": "research/library/kia2016-imdcl/README.md",
+      "record_sha256": "569ea9771b99ebeb14d21f30b7bf155b108b7f9c3c465938383fc2b68b8a334e"
+    },
+    {
+      "source_id": "kia2018-unreliable",
+      "canonical_url": "https://arxiv.org/abs/1608.00609",
+      "retrieved_on": "2026-12-01",
+      "version": "arXiv:1608.00609 author manuscript, matched to the 2018 publication",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://arxiv.org/pdf/1608.00609",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Public author manuscript available for reading. Repository redistribution permission has not been established.",
+      "artifacts": [],
+      "record_path": "research/library/kia2018-unreliable/README.md",
+      "record_sha256": "445944f88cfeeab1a505f62e8eade1758d6ea5cf550da2c972a99c6654fd5d66"
+    },
+    {
+      "source_id": "huang2011-oc-ekf",
+      "canonical_url": "https://doi.org/10.1007/s10514-010-9207-y",
+      "retrieved_on": "2026-12-01",
+      "version": "Author-hosted manuscript, 24 pages, matched to Autonomous Robots 30, 99–122",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://people.csail.mit.edu/ghuang/paper/Huang2011AURO.pdf",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Public author-hosted PDF was available for reading. Repository redistribution permission has not been established.",
+      "artifacts": [],
+      "record_path": "research/library/huang2011-oc-ekf/README.md",
+      "record_sha256": "113ed89a7467203119e8a4eaa902a5563a6f414fd6396c8dd6ffd8397454f375"
+    },
+    {
+      "source_id": "wang2025-cls",
+      "canonical_url": "https://ieeexplore.ieee.org/document/10970035/",
+      "retrieved_on": "2026-12-01",
+      "version": "Publisher PDF supplied by Halil Abacı, 15 pages, vol. 12(14), 27307–27321",
+      "status": "record_only",
+      "pdf_status": "redistribution_unconfirmed",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://ieeexplore.ieee.org/document/10970035/",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Publisher PDF was supplied and checked locally. The 2025 IEEE notice on p. 27307 restricts republication and redistribution. No full text is archived.",
+      "artifacts": [],
+      "record_path": "research/library/wang2025-cls/README.md",
+      "record_sha256": "b74755ab59661672c59c7926c9049097956579f1b2de76f7d1327a8dfdbfa264"
+    },
+    {
+      "source_id": "wang-zhan2025-ion",
+      "canonical_url": "https://www.ion.org/publications/abstract.cfm?articleID=20356",
+      "retrieved_on": "2026-12-01",
+      "version": "ION proceedings, pp. 427–436, publisher abstract and citation",
+      "status": "record_only",
+      "pdf_status": "access_blocked",
+      "rights": {
+        "license_id": "unconfirmed",
+        "license_url": "",
+        "evidence_url": "https://www.ion.org/publications/abstract.cfm?articleID=20356",
+        "redistribution": "unconfirmed"
+      },
+      "reason": "Publisher abstract available. Full text was not obtained and redistribution was not established. Different study from wang2025-cls.",
+      "artifacts": [],
+      "record_path": "research/library/wang-zhan2025-ion/README.md",
+      "record_sha256": "596acbf70f894add46d9c775fda2ec82d92105b14d1818ddc68a51e43c9c641e"
     }
   ]
 }

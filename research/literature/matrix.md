@@ -1,6 +1,6 @@
 # Literature matrix
 
-Updated on 2026-12-01. The registry contains **56 references**. Six R04 additions cover fault evaluation, deployment and task allocation under uncertainty. Fifteen R07 time/freshness records were added to the earlier 35: the initial 16, four sources from the R03 follow-up, two R02 library references, five retained candidate-assessment sources, four originality-follow-up sources, two recovery-planning comparators and two PX4 setup guides. Reading depth differs by source; this count is not a completed-review count or a systematic-review inclusion count. `Unknown` means unexamined, not absent.
+Updated on 2026-12-02. The registry contains **62 references**. Reading depth and access differ by source; this storage/registry count is not a completed-review count. Unknown means unexamined, not absent.
 
 Metadata, access details, and proposed leads are in [sources.json](sources.json); citation records are in [references.bib](references.bib).
 
@@ -86,3 +86,18 @@ Selected passages and acquisition status are audited in the [R07 evidence append
 | `yang2026` | Journal; selected sections | Event-triggered target reassignment after partial capability degradation | External capability state and planar motion model; security and ground-update fit unverified |
 | `stonge2020` | Journal; selected sections, publisher PDF | ROSBuzz OTA script updates and version agreement in the Varadharajan system lineage | Security or navigation-role equivalence to companion activation and recovery remains unverified |
 | `ros-kubernetes2026` | Journal; selected sections, publisher PDF | Readiness-gated rolling replacements for ROS workloads with workload-dependent interruptions | Evidence applies to ROS orchestration and test workloads. Secure re-admission and qualified flight roles remain unexamined |
+
+## R09 cooperative localization and rolling updates
+
+See the [R09 candidate assessment](../reports/R09_T4_Cooperative_Localization_Rollout_Assessment.md#3-nearest-work-and-transfer-limits) for claims and transfer limits. Its search log also records screened leads.
+
+| ID | Type / reviewed material | Directly supported relevance | Still to check |
+| --- | --- | --- | --- |
+| `zhu2019-dmv` | Selected author full text, §§II–III and eqs. (9), (12)–(17), checked for the observer-only DMV update and its covariance bound. | Pairwise estimation with uncertain cross-covariances and a covariance bound. | Validity, compute costs and outage continuity on the proposed platform. |
+| `kia2016-imdcl` | Selected author PDF, Algorithm 2 and p. 22 on broadcast and missed updates. | Centralized-equivalent decentralized EKF under the stated assumptions. | State continuity and reliable updates under companion downtime. |
+| `kia2018-unreliable` | Selected author PDF, §IV on server-assisted relative updates and limited delivery. | A server-assisted alternative that permits opportunistic corrections. | Admissibility and availability of the server under the project boundary. |
+| `huang2011-oc-ekf` | Selected author PDF, §§3–4 and 6–7 on relative-pose observability, filter consistency and evaluation. | Observability and linearization limits under a relative-pose model. | Windowed rank, conditioning and error in the R09 sensor model. |
+| `wang2025-cls` | Selected supplied publisher full text, §§II-C and IV–V, Algorithms 1–2, Fig. 9 and Table VI. | Performance-constrained link scheduling and a simulated interruption/replanning case. | An estimator-aware software rollout and mixed-release evaluation under separate availability graphs. |
+| `stonge2020` | Selected publisher full text, §2.4.2 and Fig. 4 on ROSBuzz standby, agreement and behavior update. | Swarm-specific companion coordination and staged common-version transition. | Directional mixed-release eligibility and estimator continuity. |
+| `ros-kubernetes2026` | Selected publisher full text, §§3.2.1–3.2.2, 4.4, 4.5.1 and 5 on ROS-aware readiness, persistent state and limits. | Readiness-gated ROS workload replacement and validation scope. | Estimator state continuity and representative companion resource overhead. |
+| `wang-zhan2025-ion` | Publisher abstract and metadata only. Full text unavailable to the reading sessions and not obtained during the handoff. | Screened as a measurement-scheduling lead. Excluded from R09 claim evidence. | Full methods, assumptions and results are unknown in this review. |

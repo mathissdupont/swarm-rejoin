@@ -1,6 +1,6 @@
 # Research source library
 
-56 source records; 35 full-text Markdown captures; 24 original PDFs. Counts describe stored material, not completed reviews.
+62 source records; 35 full-text Markdown captures; 24 original PDFs. Counts describe stored material, not completed reviews.
 
 Every retained source has a local record. Full text is stored only when retrieval and redistribution are supported. A record-only item is explicitly incomplete; it is not a substitute for the full paper.
 
@@ -64,6 +64,12 @@ Existing material in Ceren's literature folder is indexed in place to avoid dupl
 | [yang2026](yang2026/README.md) | [Full text](../../research/library/yang2026/full-text.md) | [PDF](../../research/library/yang2026/source.pdf) | Publisher PDF and automatic text capture. The title page grants Creative Commons Attribution. Sections 2–4 checked at selected-section depth for R04. |
 | [stonge2020](stonge2020/README.md) | [Full text](../../research/library/stonge2020/full-text.md) | [PDF](../../research/library/stonge2020/source.pdf) | Publisher PDF grants Creative Commons Attribution. Selected passages checked for R04. The unchanged PDF is authoritative for figures, layout and any transcription ambiguities. |
 | [ros-kubernetes2026](ros-kubernetes2026/README.md) | [Full text](../../research/library/ros-kubernetes2026/full-text.md) | [PDF](../../research/library/ros-kubernetes2026/source.pdf) | Publisher PDF grants Creative Commons Attribution. Selected passages checked for R04. The unchanged PDF is authoritative for figures, layout and any transcription ambiguities. |
+| [zhu2019-dmv](zhu2019-dmv/README.md) | Record only | redistribution unconfirmed | Public author manuscript available for reading. Repository redistribution permission has not been established. |
+| [kia2016-imdcl](kia2016-imdcl/README.md) | Record only | redistribution unconfirmed | Public author manuscript available for reading. Repository redistribution permission has not been established. |
+| [kia2018-unreliable](kia2018-unreliable/README.md) | Record only | redistribution unconfirmed | Public author manuscript available for reading. Repository redistribution permission has not been established. |
+| [huang2011-oc-ekf](huang2011-oc-ekf/README.md) | Record only | redistribution unconfirmed | Public author-hosted PDF was available for reading. Repository redistribution permission has not been established. |
+| [wang2025-cls](wang2025-cls/README.md) | Record only | redistribution unconfirmed | Publisher PDF was supplied and checked locally. The 2025 IEEE notice on p. 27307 restricts republication and redistribution. No full text is archived. |
+| [wang-zhan2025-ion](wang-zhan2025-ion/README.md) | Record only | access blocked | Publisher abstract available. Full text was not obtained and redistribution was not established. Different study from wang2025-cls. |
 
 ## Add or update a source
 
