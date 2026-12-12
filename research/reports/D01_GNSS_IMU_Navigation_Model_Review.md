@@ -1,6 +1,6 @@
 # D01 GNSS/IMU navigation model review
 
-**Working draft 0.1 · 12 December 2026 · [Issue #12](https://github.com/mathissdupont/swarm-rejoin/issues/12)**
+**Working draft 0.2 · 12 December 2026 · [Issue #12](https://github.com/mathissdupont/swarm-rejoin/issues/12)**
 
 **Recommendation — retain the six-state model for synthetic development, subject to the frame and timing conditions below.** The proposed matrices are consistent with one discrete model. They do not establish calibrated uncertainty, safe flight, or a difference in U/V readiness. Ceren Tolunay's decision and another author's review remain pending.
 
@@ -83,18 +83,72 @@ Keep the trajectory, observation schedule and paired random seeds fixed across c
 
 Log configuration, seed, revision, environment and independent truth. Choose parameters on development traces, document their origin and freeze them before held-out evaluation.
 
-## 5. Remaining D01 work
+## 5. Navigation monitor and NIS review
+
+**Proposed rule.** Check each usable GNSS observation against the prediction at its original epoch before applying that observation. PASS describes measurement consistency only. The role decision separately checks uncertainty, evidence age, continuity and the remaining D01 conditions.
+
+### Why the order matters
+
+For a prior estimate x⁻ and covariance P⁻, compute
+
+```text
+r = z − H x⁻
+S = H P⁻ Hᵀ + R
+solve S y = r
+NIS = rᵀ y
+```
+
+H selects the two positions and two velocities. S combines their predicted uncertainty with independent current measurement noise. Use a positive-definite solve and validate the inputs and result. Keep the prior untouched until the verdict. After a correction with gain K, the residual for the same observation becomes (I − HK)r. Testing that residual against the original S would reuse the measurement and change the reference distribution.
+
+**Hand check, not a run.** In one dimension a 5 m difference gives NIS 25 for S = 1 m² and NIS 1 for S = 25 m². Thus a small score can coexist with uncertainty too large for a role. For the four-component example, r = [3 m, −2 m, 0.2 m/s, −0.1 m/s] and diagonal S with entries [4, 4, 0.04, 0.04] in the corresponding squared units give NIS = 2.25 + 1 + 1 + 0.25 = 4.5.
+
+### Threshold and false alarms
+
+Under the clean, correctly specified linear Gaussian model, whitening the zero-mean innovation with nonsingular S gives m independent standard normal components. Their squared norm follows χ² with m degrees of freedom [5]. Use the upper quantile γ = χ²ₘ(1 − α), where α targets false alarms per eligible test. The full observation has m = 4, even though the state has six components. A supported position-only mode needs reduced z, H and R and m = 2. Otherwise treat incomplete observations as UNKNOWN.
+
+| Candidate α | Upper threshold for m = 4 [6] | Expected exceedances per 600 clean tests |
+|---|---:|---:|
+| 0.05 | 9.488 | 30 |
+| 0.01 | 13.277 | 6 |
+| 0.001 | 18.467 | 0.6 |
+
+These are theoretical counts (600α), not measured interruptions. At an illustrative 10 Hz, 600 tests span one minute. **13.277 is a development example only.** Set a false-alarm objective before selecting a threshold. Check empirical clean coverage, including post-reset intervals, because gating changes subsequent predictions. Report unavailable intervals separately. Freeze the threshold and recovery rule before held-out evaluation.
+
+### Proposed verdicts and actions
+
+| Verdict | Condition | Action |
+|---|---|---|
+| PASS | Valid, timely evidence and finite NIS ≤ γ | Apply one correction with a numerically stable covariance update. Recheck role conditions. |
+| ALERT | Valid test and NIS > γ | Reject this correction. Log the inconsistency without attributing its cause. |
+| UNKNOWN | Expected observation overdue, untrusted time or incompatible context, uninitialized prediction, unsupported missing fields or invalid solve | Skip correction. Record the reason and reacquire missing evidence. |
+
+Between scheduled observations, do not issue a new verdict merely because an IMU sample arrived. Continue aging the original evidence. After ALERT or UNKNOWN propagate only a valid prior, account for accumulated uncertainty and withhold any role whose required evidence is unavailable. Without a valid prior, reinitialize. A new PASS does not automatically reinstate an expired grant.
+
+### What a single test can miss
+
+| Case | Interpretation and evaluation |
+|---|---|
+| Abrupt offset | May raise NIS. Detection depends on magnitude relative to S. Measure misses and delay. |
+| Gradual drift | Successive accepted corrections can move the estimate with the observations. Compare against independent truth. |
+| Shared error | A 145 m prediction and 147 m observation differ by only 2 m even when truth is 100 m. Log false PASS intervals. |
+| Large predicted uncertainty | A large S can suppress the score. Enforce a separate role uncertainty limit. |
+| Stale or repeated sample | Numerical agreement cannot establish age. Check original timestamps and continuity before the test. |
+
+Track clean ALERTs per valid clean test, UNKNOWN duration, fault detection and misses, detection delay, true role eligibility, time to readiness and service lost. Separate measurement alarms from role interruptions. Define the observation deadline, recovery after ALERT, any consecutive-PASS requirement and false-PASS truth criterion before experiments. No physical safety conclusion follows from a PASS.
+
+## 6. Remaining D01 work
 
 These are review questions and planned evidence. None is a completed experiment.
 
-- [ ] **Monitor.** Compute innovation before correction. Define PASS, ALERT and UNKNOWN, calibration targets and handling of missing components. Compare clean coverage with independent truth. A PASS cannot certify position.
+- [x] **Monitor design review.** Document the pre-update statistic, candidate quantiles, proposed verdicts and limitations in §5.
+- [ ] **Monitor validation.** Set the alarm budget and recovery policy, calibrate on development traces and assess held-out coverage and false PASS against independent truth.
 - [ ] **Restart.** Contrast an uninterrupted compatible estimator with producer reboot or unknown continuity. Track estimate, covariance, calibration, clock mapping and monitor history separately.
 - [ ] **Buffered history.** Verify producer boot, frame, configuration, sample order and original timestamps. Avoid replaying measurements already incorporated in a checkpoint. Preserve evidence age.
 - [ ] **U/V.** Revisit the [worked example](Originality_Assessment_2026-11-27.md). Compare elapsed time from the same recovery event to first sustained role eligibility under a predeclared rule. Report navigation readiness separately from software and mission gates. Include equal histories and uninterrupted buffering. Retain zero differences and unrecovered cases.
 - [ ] **Independent traces.** Log true horizontal error, estimated uncertainty, original evidence age, monitor outcome, true role eligibility and granted role. Distinguish a false grant from a service shortfall. Review clean, joint-fault and infeasible-capacity cases with all three contributors.
 - [ ] **Decision record.** Record the actual author decision, peer feedback, outstanding assumptions and any agreed protocol edits. Keep #12 open until the joint review is complete.
 
-## 6. Source notes
+## 7. Source notes
 
 Consulted 2026-12-12. These are targeted reading notes for this draft. No new full-text archive or completed systematic inclusion review is claimed. Redistribution rights and archival intake remain to be checked before formal inclusion.
 
@@ -102,3 +156,5 @@ Consulted 2026-12-12. These are targeted reading notes for this draft. No new fu
 2. [ETH Zürich ASL, *IMU Noise Model*](https://github.com/ethz-asl/kalibr/wiki/IMU-Noise-Model). Technical documentation, selected white-noise and bias discretization sections. Used for scaling conventions only.
 3. [*Performance Analysis of Constrained Loosely Coupled GPS/INS Integration Solutions*](https://www.mdpi.com/1424-8220/12/11/15983). Selected equations 20–22. Precedent for a diagonal measurement covariance with distinct component variances.
 4. [*Time Correlation in GNSS Positioning over Short Baselines*](https://doi.org/10.1061/%28ASCE%29SU.1943-5428.0000057). Abstract excerpt only. Motivation for a temporal control. No UAV-specific error magnitude or correlation time inferred.
+5. [*Impact Assessment of GNSS Spoofing Attacks on INS/GNSS Integrated Navigation System*](https://www.mdpi.com/1424-8220/18/5/1433). Equation 20 and surrounding discussion. Supports the measurement dimension and nominal false-alarm approach.
+6. [NIST/SEMATECH, *Critical Values of the Chi-Square Distribution*](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3674.htm). Upper-tail table, row 4. Source of rounded candidate quantiles only.
