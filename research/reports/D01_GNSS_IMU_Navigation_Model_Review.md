@@ -1,6 +1,6 @@
 # D01 GNSS/IMU navigation model review
 
-**Working draft 0.6 · 12 December 2026 · [Issue #12](https://github.com/mathissdupont/swarm-rejoin/issues/12)**
+**Working draft 0.7 · 12 December 2026 · [Issue #12](https://github.com/mathissdupont/swarm-rejoin/issues/12)**
 
 **Recommendation — retain the six-state model for synthetic development, subject to the frame and timing conditions below.** The proposed matrices are consistent with one discrete model. They do not establish calibrated uncertainty, safe flight, or a difference in U/V readiness. Ceren Tolunay's decision and another author's review remain pending.
 
@@ -295,7 +295,36 @@ One U run in each step and outage condition remained unready at 24 s under both 
 
 **Counterexample.** V, lost history, ramp, seed 0 at 7 s: NIS 6.914, PASS, age 0 s, estimated directional SD 0.413 m, true error 2.375 m. The navigation rule accepted a state outside tolerance. Retaining history can remove a startup delay without solving this error. Keep role thresholds provisional. Test independent trajectories and persistent recovery before any confirmatory claim.
 
-## 10. Remaining D01 work
+## 10. Advisor discussion: when does readiness mislead?
+
+**Recommendation.** Keep the six-state model as a development baseline. Preserve compatible history where justified. The timing advantage depends on observation cadence and continuity. Do not claim that earlier readiness implies correct position or that one vehicle is intrinsically preferable.
+
+### Audit of false readiness
+
+Using the §9 trace hash, select lost-history rows with ready = True. Count a violation when independently generated horizontal error exceeds 2 m. Each row is a 0.1 s sample, so adjacent rows can describe the same episode. Section 9 counts affected runs instead. Neither statistic counts actual mission grants.
+
+| Condition | Violations / ready samples | At accepted fix (age zero) | During 0 ≤ t < 8 s |
+|---|---:|---:|---:|
+| Clean U | 61 / 6250 | 0 | 28 |
+| Clean V | 0 / 7010 | 0 | 0 |
+| Step U | 27 / 3549 | 0 | 0 |
+| Step V | 0 / 4440 | 0 | 0 |
+| Ramp U | 262 / 5850 | 6 | 203 |
+| Ramp V | 273 / 6510 | 23 | 203 |
+| Outage U | 27 / 3549 | 0 | 0 |
+| Outage V | 0 / 4440 | 0 | 0 |
+
+- **Between fixes.** All 61 clean U violations occur between observations, with 47 at age ≥ 1 s. The current directional standard deviation does not bound realized two-dimensional error. Compare equal schedules and evaluate empirical coverage before attributing the difference to cadence alone.
+- **Gradual bias.** Even zero-age observations yield 29 violating samples across U and V. Estimated x exceeds true x in 260/262 U and 273/273 V ramp violations, consistent with the imposed positive offset. Freshness alone cannot resolve this failure.
+- **Recovery.** Every step and outage violation occurs after the fault window. A first return metric may conceal later loss of eligibility. Report sustained recovery and subsequent violations alongside first return.
+
+### Decisions requested before confirmation
+
+1. Agree on the role's physical error tolerance, permitted false-ready exposure and service interruption budget. Define the uncertainty coverage target separately.
+2. Choose whether to require sustained readiness and for how long. Compare availability costs with false-ready exposure on development data before freezing the rule.
+3. Verify the ownership and survival of monitor history and justify the two schedules. Repeat with matched rates, independent trajectories and held-out seeds. Keep equal outcomes. Record another author's review before accepting the contract.
+
+## 11. Remaining D01 work
 
 These are review questions and planned evidence. Development traces do not establish mission-level results.
 
@@ -311,7 +340,7 @@ These are review questions and planned evidence. Development traces do not estab
 - [ ] **Mission integration.** Log actual grants and independent role truth. Distinguish a false grant from a service shortfall. Review clean, joint-fault and infeasible-capacity cases with all three contributors.
 - [ ] **Decision record.** Record the actual author decision, peer feedback, outstanding assumptions and any agreed protocol edits. Keep #12 open until the joint review is complete.
 
-## 11. Source notes
+## 12. Source notes
 
 Consulted 2026-12-12. These are targeted reading notes for this draft. No new full-text archive or completed systematic inclusion review is claimed. Redistribution rights and archival intake remain to be checked before formal inclusion.
 
