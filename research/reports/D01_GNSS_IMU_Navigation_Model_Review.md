@@ -1,6 +1,6 @@
 # D01 GNSS/IMU navigation model review
 
-**Working draft 0.3 · 12 December 2026 · [Issue #12](https://github.com/mathissdupont/swarm-rejoin/issues/12)**
+**Working draft 0.4 · 12 December 2026 · [Issue #12](https://github.com/mathissdupont/swarm-rejoin/issues/12)**
 
 **Recommendation — retain the six-state model for synthetic development, subject to the frame and timing conditions below.** The proposed matrices are consistent with one discrete model. They do not establish calibrated uncertainty, safe flight, or a difference in U/V readiness. Ceren Tolunay's decision and another author's review remain pending.
 
@@ -165,7 +165,36 @@ Measure latency from the same declared recovery event. A continuing producer inc
 
 **Evidence boundary.** [7] motivates accounting for observation gaps. [8–9] illustrate available metadata. The checkpoint checks and readiness rule above are project proposals. No source establishes safe restoration of this estimator or a U/V difference.
 
-## 7. Remaining D01 work
+## 7. Retained history and buffered measurements
+
+**Finding.** Saving the estimate preserves a starting point. A separate recorder that survives the outage can preserve the intervening observations. Neither guarantees earlier role eligibility. Compare the following branches at the same recovery event and keep the live-producer case as a control.
+
+| Available evidence | Action after restart | What can delay readiness |
+|---|---|---|
+| No usable record | Initialize from fresh observations and a justified prior | Initialization, uncertainty and monitor history |
+| Verified checkpoint only | Restore the paired estimate and covariance at their original epoch under §6 | Unobserved motion. Without an adequate gap model, reinitialize. |
+| Checkpoint plus IMU | Propagate each supported interval and covariance | Drift and age of the last independent position observation |
+| Checkpoint plus IMU and GNSS | Replay eligible events in original order, including each pre-update decision | Backlog, rejected observations and current role limits |
+| Compatible live producer | Read current output and bind it to the new session | Current evidence and role checks. Do not rewind a live estimator merely because the application restarted. |
+
+### Replay contract
+
+1. Validate the checkpoint under §6. Keep per-stream sequence boundaries, original sample times, clock mapping, filter configuration and required monitor state. A recorder in the failed process cannot be assumed to have captured the gap.
+2. Check for missing intervals, duplicates, time resets and buffer overflow. Split at incompatible calibration or frame changes. If the missing interval has no justified model, stop that replay path and reacquire. If only GNSS is missing, valid IMU propagation can continue while GNSS evidence ages.
+3. Start just after the last incorporated event. Merge buffered and incoming records exactly once. For simultaneous samples use the uninterrupted run's order: propagate to the epoch, test GNSS against the prior, then correct only on PASS. Preserve historical decisions for audit. Never issue retroactive role grants.
+4. Compare reconstructed state, covariance and verdicts with a continuous reference at matching epochs. At the actual decision time, recompute evidence age from the original samples. A recent IMU timestamp cannot refresh an older GNSS fix.
+
+### Reproducible arithmetic checks
+
+**Motion only.** Start at rest at position zero. Use 500 intervals of 0.01 s with acceleration 1 m/s² for intervals 1–200 and zero thereafter. Applying §3 with zero bias and noise gives 2 m and 2 m/s after two seconds, then 8 m and 2 m/s at five seconds. Splitting the exact-rational recurrence after interval 100 and resuming with intervals 101–500 gives the same endpoint. This checks indexing and motion only. It does not validate covariance, GNSS gating, storage integrity or role eligibility.
+
+**Backlog only.** For B queued propagation steps, incoming rate λ and total processing rate μ, ideal time to drain the queue is B/(μ − λ) when μ > λ. Assume constant rates, no drops and negligible startup cost. With B = 500 and λ = 100 steps/s, μ = 600 gives 1 s while μ = 150 gives 10 s. At μ ≤ λ the queue cannot drain under these assumptions. These synthetic rates are not benchmarks. A role allowing bounded lag might qualify before full catch-up.
+
+### Comparison for the U/V review
+
+Measure elapsed wall time from the common event to the first qualifying decision under §6, including startup and replay. Record backlog, oldest missing interval, last accepted GNSS age, uncertainty, monitor status and time to first valid role grant separately. Hold the trajectory, sensor stream, fault schedule and role constraints fixed. Include duplicate, missing and stale records, clock reset, overflow and equal live histories. Retain faster, equal, slower and unrecovered outcomes. Reprocessing prior observations has precedents [10–11]. Restart trust and readiness remain project-specific hypotheses.
+
+## 8. Remaining D01 work
 
 These are review questions and planned evidence. None is a completed experiment.
 
@@ -173,12 +202,13 @@ These are review questions and planned evidence. None is a completed experiment.
 - [ ] **Monitor validation.** Set the alarm budget and recovery policy, calibrate on development traces and assess held-out coverage and false PASS against independent truth.
 - [x] **Restart review.** Separate live continuity, conditional checkpoint reuse and reinitialization in §6.
 - [ ] **Restart validation.** Test clock loss, changed calibration, incomplete history and role-specific recovery thresholds.
-- [ ] **Buffered history.** Verify producer boot, frame, configuration, sample order and original timestamps. Avoid replaying measurements already incorporated in a checkpoint. Preserve evidence age.
+- [x] **Buffered history review.** Define retention branches, replay ordering and timing controls in §7.
+- [ ] **Replay validation.** Compare uninterrupted and restored filter trajectories, including covariance, monitor state, age and wall-clock readiness.
 - [ ] **U/V.** Revisit the [worked example](Originality_Assessment_2026-11-27.md). Compare elapsed time from the same recovery event to first sustained role eligibility under a predeclared rule. Report navigation readiness separately from software and mission gates. Include equal histories and uninterrupted buffering. Retain zero differences and unrecovered cases.
 - [ ] **Independent traces.** Log true horizontal error, estimated uncertainty, original evidence age, monitor outcome, true role eligibility and granted role. Distinguish a false grant from a service shortfall. Review clean, joint-fault and infeasible-capacity cases with all three contributors.
 - [ ] **Decision record.** Record the actual author decision, peer feedback, outstanding assumptions and any agreed protocol edits. Keep #12 open until the joint review is complete.
 
-## 8. Source notes
+## 9. Source notes
 
 Consulted 2026-12-12. These are targeted reading notes for this draft. No new full-text archive or completed systematic inclusion review is claimed. Redistribution rights and archival intake remain to be checked before formal inclusion.
 
@@ -191,3 +221,5 @@ Consulted 2026-12-12. These are targeted reading notes for this draft. No new fu
 7. [Sinopoli et al., *Kalman Filtering With Intermittent Observations*](https://eceweb.ucsd.edu/~massimo/Papers_files/Kalman.pdf). Abstract and selected covariance passages. Observation loss only, not process restart.
 8. [PX4, EstimatorSensorBias](https://docs.px4.io/v1.18/en/msg_docs/EstimatorSensorBias). Selected fields for accelerometer identity, body-frame bias, variance, validity and stability.
 9. [PX4, VehicleLocalPosition](https://docs.px4.io/main/en/msg_docs/VehicleLocalPosition). Selected timestamp_sample field for original data timing.
+10. [*Exploring the Exponentially Decaying Merit of an Out-of-Sequence Observation*](https://www.mdpi.com/1424-8220/18/6/1947). Selected discussion and conclusion on reprocessing newer observations as a reference for delayed observations.
+11. [ROS robot_localization, state estimation nodes](https://raw.githubusercontent.com/cra-ros-pkg/robot_localization/rolling-devel/doc/state_estimation_nodes.rst). Selected smooth_lagged_data and history_length documentation. Technical precedent for reverting to an earlier state and reprocessing measurements.
