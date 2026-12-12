@@ -1,10 +1,10 @@
 # D01 GNSS/IMU navigation model review
 
-**Working draft 0.5 · 12 December 2026 · [Issue #12](https://github.com/mathissdupont/swarm-rejoin/issues/12)**
+**Working draft 0.6 · 12 December 2026 · [Issue #12](https://github.com/mathissdupont/swarm-rejoin/issues/12)**
 
 **Recommendation — retain the six-state model for synthetic development, subject to the frame and timing conditions below.** The proposed matrices are consistent with one discrete model. They do not establish calibrated uncertainty, safe flight, or a difference in U/V readiness. Ceren Tolunay's decision and another author's review remain pending.
 
-Scope: [protocol §2](Research_Protocol_2026-12-02.md), [D01 v0.1](../../docs/14-recovery-and-role-contract.md) and [R03](R03_GNSS_IMU_Integrity_Research_Report.md), reviewed against revision `41e86bb`. This document records a mathematical review and a test plan. Section 8 reports a deterministic synthetic timing check only.
+Scope: [protocol §2](Research_Protocol_2026-12-02.md), [D01 v0.1](../../docs/14-recovery-and-role-contract.md) and [R03](R03_GNSS_IMU_Integrity_Research_Report.md), reviewed against revision `41e86bb`. This document records a mathematical review and a test plan. Sections 8–9 report synthetic development checks.
 
 ## 1. What to keep and what to clarify
 
@@ -270,9 +270,34 @@ for n in (1,2,3,4):
     print(n, [ready(p,"lost",n) for p in (2,1)])
 ```
 
-## 9. Remaining D01 work
+## 9. Paired development traces
 
-These are review questions and planned evidence. None is a completed experiment.
+Run [d01_traces.py](../../experiments/d01_traces.py) with `python experiments/d01_traces.py` from the root. Each ignored run directory contains a trace, summary and manifest with hashes. Python 3.12.16, NumPy 2.3.5, Linux x86-64, clean local run, script SHA-256 `63b2f0548ecb6f93e736ddef69a668cbed920af5fbc18564cf385d96469da0d3`. A repeated run produced byte-identical trace CSV (SHA-256 `b657191a0a89e17c04288e4640a6cbae4da85e8a61cda65c6b5d66de6d6716f7`).
+
+**Design.** Seeds 0–31 provide paired development cases, not a power calculation. Each seed uses a common smooth horizontal truth trajectory and noise stream across 4 conditions × 2 schedules × 2 histories. The filter sees only IMU and scheduled GNSS. Motion here exercises a navigation estimator in isolation, not a grounded update or flight authorization. From −6 s through 24 s use §8 cadence, gates and prior scales. Reset only the PASS streak at zero for lost history. For live history keep it. Sample at 10 Hz with discrete acceleration SD 0.1 m/s², initial bias SD 0.1 m/s² and random-walk intensity 0.01 (m/s²)/√s. GNSS SDs are 1 m and 0.2 m/s. These round scales preserve §8 and keep one-second drift small relative to position noise. No hardware calibration is implied.
+
+From 0 inclusive to 8 s exclusive, compare clean observations, an 8 m x offset (eight position SDs), a 0.5 m/s x-error ramp (one SD per U interval), and absent GNSS. This spans four U and eight V opportunities. At 8 s nominal sampling resumes. Only an accepted fix refreshes age. Missing scheduled data yields UNKNOWN. Other ticks retain the verdict.
+
+**Outcomes.** First readiness is the first online qualifying tick, not sustained readiness. Return is the first tick at or after 8 s satisfying both readiness and true horizontal error ≤ 2 m, timed from 8 s. Zero means both hold at that instant. Neither requires a prior loss. The independent 2 m tolerance deliberately tests whether a same-number standard deviation gate bounds error. It does not. False-ready counts seeds with any ready tick outside tolerance, not unsafe mission grants. RMSE pools horizontal errors at all ticks from 0 to 24 s. Times are medians among observed cases.
+
+| Case | Vehicle | First ready, lost / live (s) | Return, lost (s) | False-ready runs, lost | RMSE (m) |
+|---|---|---:|---:|---:|---:|
+| Clean | U | 4 / 0 | 0 | 7/32 | 0.943 |
+| Clean | V | 2 / 0 | 0 | 0/32 | 0.629 |
+| Step | U | 12 / 12 | 4 | 4/32 | 8.276 |
+| Step | V | 10 / 10 | 2 | 0/32 | 1.367 |
+| Ramp | U | 4 / 0 | 0 | 17/32 | 1.196 |
+| Ramp | V | 2 / 0 | 0 | 15/32 | 1.099 |
+| Outage | U | 12 / 12 | 4 | 4/32 | 8.276 |
+| Outage | V | 10 / 10 | 2 | 0/32 | 1.367 |
+
+One U run in each step and outage condition remained unready at 24 s under both histories. All other first and return times were observed. Every scheduled step observation during the fault triggered ALERT. Outage produced UNKNOWN instead. Neither corrected the state, explaining identical error traces. For lost history, clean ALERT counts were 5/416 (U) and 4/800 (V) valid tests. These correlated samples do not establish calibration.
+
+**Counterexample.** V, lost history, ramp, seed 0 at 7 s: NIS 6.914, PASS, age 0 s, estimated directional SD 0.413 m, true error 2.375 m. The navigation rule accepted a state outside tolerance. Retaining history can remove a startup delay without solving this error. Keep role thresholds provisional. Test independent trajectories and persistent recovery before any confirmatory claim.
+
+## 10. Remaining D01 work
+
+These are review questions and planned evidence. Development traces do not establish mission-level results.
 
 - [x] **Monitor design review.** Document the pre-update statistic, candidate quantiles, proposed verdicts and limitations in §5.
 - [ ] **Monitor validation.** Set the alarm budget and recovery policy, calibrate on development traces and assess held-out coverage and false PASS against independent truth.
@@ -282,10 +307,11 @@ These are review questions and planned evidence. None is a completed experiment.
 - [ ] **Replay validation.** Compare uninterrupted and restored filter trajectories, including covariance, monitor state, age and wall-clock readiness.
 - [x] **U/V conditional comparison.** Reproduce the deadline split and retained-history equality under §8 assumptions.
 - [ ] **U/V external validity.** Test noisy and faulty traces, actual replay costs and justified operating limits before generalizing.
-- [ ] **Independent traces.** Log true horizontal error, estimated uncertainty, original evidence age, monitor outcome, true role eligibility and granted role. Distinguish a false grant from a service shortfall. Review clean, joint-fault and infeasible-capacity cases with all three contributors.
+- [x] **Independent navigation traces.** See §9 for errors, age, uncertainty, monitor and eligibility.
+- [ ] **Mission integration.** Log actual grants and independent role truth. Distinguish a false grant from a service shortfall. Review clean, joint-fault and infeasible-capacity cases with all three contributors.
 - [ ] **Decision record.** Record the actual author decision, peer feedback, outstanding assumptions and any agreed protocol edits. Keep #12 open until the joint review is complete.
 
-## 10. Source notes
+## 11. Source notes
 
 Consulted 2026-12-12. These are targeted reading notes for this draft. No new full-text archive or completed systematic inclusion review is claimed. Redistribution rights and archival intake remain to be checked before formal inclusion.
 
