@@ -1,10 +1,10 @@
 # D01 GNSS/IMU navigation model review
 
-**Working draft 0.4 · 12 December 2026 · [Issue #12](https://github.com/mathissdupont/swarm-rejoin/issues/12)**
+**Working draft 0.5 · 12 December 2026 · [Issue #12](https://github.com/mathissdupont/swarm-rejoin/issues/12)**
 
 **Recommendation — retain the six-state model for synthetic development, subject to the frame and timing conditions below.** The proposed matrices are consistent with one discrete model. They do not establish calibrated uncertainty, safe flight, or a difference in U/V readiness. Ceren Tolunay's decision and another author's review remain pending.
 
-Scope: [protocol §2](Research_Protocol_2026-12-02.md), [D01 v0.1](../../docs/14-recovery-and-role-contract.md) and [R03](R03_GNSS_IMU_Integrity_Research_Report.md), reviewed against revision `41e86bb`. This document records a mathematical review and a test plan. No simulation results are reported.
+Scope: [protocol §2](Research_Protocol_2026-12-02.md), [D01 v0.1](../../docs/14-recovery-and-role-contract.md) and [R03](R03_GNSS_IMU_Integrity_Research_Report.md), reviewed against revision `41e86bb`. This document records a mathematical review and a test plan. Section 8 reports a deterministic synthetic timing check only.
 
 ## 1. What to keep and what to clarify
 
@@ -194,7 +194,83 @@ Measure latency from the same declared recovery event. A continuing producer inc
 
 Measure elapsed wall time from the common event to the first qualifying decision under §6, including startup and replay. Record backlog, oldest missing interval, last accepted GNSS age, uncertainty, monitor status and time to first valid role grant separately. Hold the trajectory, sensor stream, fault schedule and role constraints fixed. Include duplicate, missing and stale records, clock reset, overflow and equal live histories. Retain faster, equal, slower and unrecovered outcomes. Reprocessing prior observations has precedents [10–11]. Restart trust and readiness remain project-specific hypotheses.
 
-## 8. Remaining D01 work
+## 8. U/V readiness comparison
+
+**Conditional result.** In the [worked example](Originality_Assessment_2026-11-27.md), U and V are two grounded vehicles competing for one update slot. Both have to supply precision search P by dispatch D. The same fallback can leave U late and V on time **if** the application loses required monitor history and U receives observations less frequently. A restart alone gives no reason to prefer V.
+
+### Common rule and event timeline
+
+- Compare separate runs updating U or V. The unchanged peer stays qualified. Software fallback, health and session binding complete at t = 0, just before a scheduled observation. Both estimators continue. Successful activation is assumed to preserve compatible history, as does deferral. Loss on fallback is a test condition only. If successful activation loses it too, reassess the success branch.
+- Assume known schedules of one GNSS fix every 2 s for U and every 1 s for V. Both have a fix at zero. These are synthetic schedules, not measured facts about the vehicles. No future fault labels enter the decision.
+- Require three consecutive scheduled PASS results, evidence age ≤ 2 s and horizontal standard deviation ≤ 2 m. Three tests represent a proposed persistence check, not a calibrated safety threshold. Two seconds accommodates the slower cadence. The loose uncertainty limit isolates history effects. Vary the count below.
+- Record first qualifying time and check persistence through 8 s. The code reports the start of the final uninterrupted qualifying interval for retrospective verification. No future samples are used to grant a role. Reserve 1 s after readiness for dispatch, with D = 4 s inclusive. This gives a 3 s navigation budget chosen to expose the branch boundary. Other operational conditions and flight transition are assumed feasible, not simulated.
+
+| Fallback history | U ready | V ready | U / V completion including dispatch | P capacity by D if updating U / V |
+|---|---:|---:|---:|---:|
+| Lost on both respective fallback paths | 4 s | 2 s | 5 / 3 s | 1 / 2 |
+| Live compatible history | 0 s | 0 s | 1 / 1 s | 2 / 2 |
+| Verified history released after an assumed 0.5 s | 0.5 s | 0.5 s | 1.5 / 1.5 s | 2 / 2 |
+
+U collects post-restart passes at 0, 2 and 4 s. V collects them at 0, 1 and 2 s. Both producer histories already contain enough observations when retained. The release delay models availability of reconstructed monitor history only. Buffer I/O and reconstruction are not benchmarked.
+
+### What changes the decision?
+
+For n passes starting at zero with period T, the history-only delay is (n − 1)T if other gates hold. For n = 1, 2, 3, 4 the measured synthetic U/V pairs in seconds are (0,0), (2,1), (4,2), (6,3). Equal periods give equal readiness. Swapping periods swaps the lag. With three passes, only V meets a navigation budget from 2 s inclusive to 4 s exclusive. Below 2 s neither fallback qualifies. At 4 s or above both do. A delay difference need not change the decision.
+
+Under the stated mandatory gates, defer if neither fallback meets demand and deferral remains authorized. Prefer V if only its branch meets demand. If both qualify, the original higher success value favors U, all else equal. A generic planner given the same branches can reach the same decision. No superiority claim follows. Real schedules, history ownership, allowable retention, dispatch cost and the persistence rule still require evidence.
+
+### Reproducible deterministic check
+
+Run the following block with Python 3.12.16 and NumPy 2.3.5. Base model revision `41e86bb`, review v0.5. No random draws or seed. Independent stationary truth is zero on both axes, with zero input and exact observations. Nominal nonzero filter covariances exercise propagation and correction. All innovations are zero by construction. This tests timing, not detection or calibration. Each column of X is one axis [position, velocity, bias]. Time advances in 0.1 s ticks from −6 s. Values use §2 units.
+
+```python
+import numpy as np
+
+def ready(period, history, required=3):
+    # Two independent axes with identical per-axis covariance.
+    h = 0.1
+    F = np.array([[1,h,-h*h/2],[0,1,-h],[0,0,1]])
+    G = np.array([[-h*h/2,0],[-h,0],[0,1]])
+    Q = G @ np.diag([0.1**2,0.01**2*h]) @ G.T
+    H = np.eye(3)[:2]
+    R = np.diag([1.,0.2**2])
+    P = np.diag([1.,0.04,0.01])
+    X = np.zeros((3,2))
+    J = np.eye(3)
+    passes, last, start = 0, -1000, None
+    for i in range(-60,81):
+        if i == 0 and history == "lost":
+            passes = 0
+        if i > -60:
+            X = F @ X
+            P = F @ P @ F.T + Q
+        if i % (10*period) == 0:
+            r = np.zeros((2,2)) - H @ X
+            S = H @ P @ H.T + R
+            nis = np.sum(r * np.linalg.solve(S,r))
+            assert nis <= 13.277  # fixture has no injected errors
+            K = np.linalg.solve(S,H @ P).T
+            X += K @ r
+            A = J - K @ H
+            P = A @ P @ A.T + K @ R @ K.T
+            passes, last = passes+1, i
+        if i >= 0:
+            ok = passes >= required and i-last <= 20 and P[0,0] <= 4
+            if history == "replay" and i < 5:
+                ok = False  # verified history available at 0.5 s
+            if not ok:
+                start = None
+            elif start is None:
+                start = i/10
+    return start
+
+for mode in ("lost","live","replay"):
+    print(mode, [ready(p,mode) for p in (2,1)])
+for n in (1,2,3,4):
+    print(n, [ready(p,"lost",n) for p in (2,1)])
+```
+
+## 9. Remaining D01 work
 
 These are review questions and planned evidence. None is a completed experiment.
 
@@ -204,11 +280,12 @@ These are review questions and planned evidence. None is a completed experiment.
 - [ ] **Restart validation.** Test clock loss, changed calibration, incomplete history and role-specific recovery thresholds.
 - [x] **Buffered history review.** Define retention branches, replay ordering and timing controls in §7.
 - [ ] **Replay validation.** Compare uninterrupted and restored filter trajectories, including covariance, monitor state, age and wall-clock readiness.
-- [ ] **U/V.** Revisit the [worked example](Originality_Assessment_2026-11-27.md). Compare elapsed time from the same recovery event to first sustained role eligibility under a predeclared rule. Report navigation readiness separately from software and mission gates. Include equal histories and uninterrupted buffering. Retain zero differences and unrecovered cases.
+- [x] **U/V conditional comparison.** Reproduce the deadline split and retained-history equality under §8 assumptions.
+- [ ] **U/V external validity.** Test noisy and faulty traces, actual replay costs and justified operating limits before generalizing.
 - [ ] **Independent traces.** Log true horizontal error, estimated uncertainty, original evidence age, monitor outcome, true role eligibility and granted role. Distinguish a false grant from a service shortfall. Review clean, joint-fault and infeasible-capacity cases with all three contributors.
 - [ ] **Decision record.** Record the actual author decision, peer feedback, outstanding assumptions and any agreed protocol edits. Keep #12 open until the joint review is complete.
 
-## 9. Source notes
+## 10. Source notes
 
 Consulted 2026-12-12. These are targeted reading notes for this draft. No new full-text archive or completed systematic inclusion review is claimed. Redistribution rights and archival intake remain to be checked before formal inclusion.
 
