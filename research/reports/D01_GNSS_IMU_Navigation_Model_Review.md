@@ -1,6 +1,6 @@
 # D01 GNSS/IMU navigation model review
 
-**Working draft 0.2 · 12 December 2026 · [Issue #12](https://github.com/mathissdupont/swarm-rejoin/issues/12)**
+**Working draft 0.3 · 12 December 2026 · [Issue #12](https://github.com/mathissdupont/swarm-rejoin/issues/12)**
 
 **Recommendation — retain the six-state model for synthetic development, subject to the frame and timing conditions below.** The proposed matrices are consistent with one discrete model. They do not establish calibrated uncertainty, safe flight, or a difference in U/V readiness. Ceren Tolunay's decision and another author's review remain pending.
 
@@ -136,19 +136,49 @@ Between scheduled observations, do not issue a new verdict merely because an IMU
 
 Track clean ALERTs per valid clean test, UNKNOWN duration, fault detection and misses, detection delay, true role eligibility, time to readiness and service lost. Separate measurement alarms from role interruptions. Define the observation deadline, recovery after ALERT, any consecutive-PASS requirement and false-PASS truth criterion before experiments. No physical safety conclusion follows from a PASS.
 
-## 6. Remaining D01 work
+## 6. Navigation evidence after restart
+
+**Proposed decision.** Identify which component restarted before choosing an initialization path. Under D01 the previous application grant expires on application restart. A current navigation assessment and a fresh role grant are separate decisions.
+
+| Evidence | Application restarts, compatible producer continues | Producer restarts or continuity is unknown |
+|---|---|---|
+| Position, velocity and full covariance | Request the live estimate and covariance at the same epoch. Do not overwrite them with the application's cache. | Treat a verified checkpoint as a candidate prior only. Otherwise initialize from current observations with justified uncertainty. |
+| Estimated bias | Keep the live estimate and its uncertainty if the sensor and frame still match. | Reassess sensor identity, frame, elapsed time and any power-cycle offset. Reinitialize if the old bias model no longer applies. |
+| Stored calibration | Check device, axes, units, configuration and calibration revision. | Compatible coefficients may survive. Avoid applying a stored offset twice when loading a residual bias. |
+| History and monitor | Retain only proven continuous producer history. Rebuild lost application-owned history as needed. | Re-establish the clock mapping and monitor context. An old PASS cannot establish current consistency. |
+
+### Hand trace and checkpoint rule
+
+Suppose the last saved estimate used a sample at t = 10 s and the application returns at t = 15 s, in a common clock domain. With a continuing producer and a usable sample at 14.9 s, sample age is 0.1 s. With only the saved sample it is 5 s, even if the file was read at 15 s. If clock mapping is lost, age is unknown. These are illustrative ages, not measured recovery times.
+
+Bind a checkpoint to producer and boot provenance, sensor, frame, reset generation, configuration, calibration, model version, original epoch and last processed sample. Verify integrity, freshness and state/covariance consistency. For a supported gap with complete compatible inputs, propagate the state and full covariance together, step by step, using P⁻ = F P Fᵀ + Q. Apply eligible observations once in time order. Under the unchanged random-walk model the bias variance increment over a gap T without corrections is σ_b² T per axis. This does not model an abrupt bias change at power-up. Missing IMU input needs a separately justified gap model or reinitialization. Never silently assume zero acceleration.
+
+### Proposed readiness rule
+
+For a role requiring monitored GNSS, record the first epoch when all of the following hold together, or report no recovery within the observation window.
+
+1. The new session is bound to a compatible current producer, with trusted time mapping and a valid initialization or continuity path.
+2. The original evidence age and horizontal uncertainty satisfy predeclared role limits. A candidate uncertainty metric is the square root of the largest eigenvalue of the horizontal position covariance, in metres. This is a directional standard deviation, not a guaranteed error bound.
+3. The required monitor history is available and current under the frozen recovery rule. A single archived PASS is insufficient.
+
+Measure latency from the same declared recovery event. A continuing producer incurs no artificial wait. Unknown required evidence blocks the affected role. Software authorization, operational checks and a fresh grant still apply. The limits, allowed gap, persistence rule and empirical coverage remain open.
+
+**Evidence boundary.** [7] motivates accounting for observation gaps. [8–9] illustrate available metadata. The checkpoint checks and readiness rule above are project proposals. No source establishes safe restoration of this estimator or a U/V difference.
+
+## 7. Remaining D01 work
 
 These are review questions and planned evidence. None is a completed experiment.
 
 - [x] **Monitor design review.** Document the pre-update statistic, candidate quantiles, proposed verdicts and limitations in §5.
 - [ ] **Monitor validation.** Set the alarm budget and recovery policy, calibrate on development traces and assess held-out coverage and false PASS against independent truth.
-- [ ] **Restart.** Contrast an uninterrupted compatible estimator with producer reboot or unknown continuity. Track estimate, covariance, calibration, clock mapping and monitor history separately.
+- [x] **Restart review.** Separate live continuity, conditional checkpoint reuse and reinitialization in §6.
+- [ ] **Restart validation.** Test clock loss, changed calibration, incomplete history and role-specific recovery thresholds.
 - [ ] **Buffered history.** Verify producer boot, frame, configuration, sample order and original timestamps. Avoid replaying measurements already incorporated in a checkpoint. Preserve evidence age.
 - [ ] **U/V.** Revisit the [worked example](Originality_Assessment_2026-11-27.md). Compare elapsed time from the same recovery event to first sustained role eligibility under a predeclared rule. Report navigation readiness separately from software and mission gates. Include equal histories and uninterrupted buffering. Retain zero differences and unrecovered cases.
 - [ ] **Independent traces.** Log true horizontal error, estimated uncertainty, original evidence age, monitor outcome, true role eligibility and granted role. Distinguish a false grant from a service shortfall. Review clean, joint-fault and infeasible-capacity cases with all three contributors.
 - [ ] **Decision record.** Record the actual author decision, peer feedback, outstanding assumptions and any agreed protocol edits. Keep #12 open until the joint review is complete.
 
-## 7. Source notes
+## 8. Source notes
 
 Consulted 2026-12-12. These are targeted reading notes for this draft. No new full-text archive or completed systematic inclusion review is claimed. Redistribution rights and archival intake remain to be checked before formal inclusion.
 
@@ -158,3 +188,6 @@ Consulted 2026-12-12. These are targeted reading notes for this draft. No new fu
 4. [*Time Correlation in GNSS Positioning over Short Baselines*](https://doi.org/10.1061/%28ASCE%29SU.1943-5428.0000057). Abstract excerpt only. Motivation for a temporal control. No UAV-specific error magnitude or correlation time inferred.
 5. [*Impact Assessment of GNSS Spoofing Attacks on INS/GNSS Integrated Navigation System*](https://www.mdpi.com/1424-8220/18/5/1433). Equation 20 and surrounding discussion. Supports the measurement dimension and nominal false-alarm approach.
 6. [NIST/SEMATECH, *Critical Values of the Chi-Square Distribution*](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3674.htm). Upper-tail table, row 4. Source of rounded candidate quantiles only.
+7. [Sinopoli et al., *Kalman Filtering With Intermittent Observations*](https://eceweb.ucsd.edu/~massimo/Papers_files/Kalman.pdf). Abstract and selected covariance passages. Observation loss only, not process restart.
+8. [PX4, EstimatorSensorBias](https://docs.px4.io/v1.18/en/msg_docs/EstimatorSensorBias). Selected fields for accelerometer identity, body-frame bias, variance, validity and stability.
+9. [PX4, VehicleLocalPosition](https://docs.px4.io/main/en/msg_docs/VehicleLocalPosition). Selected timestamp_sample field for original data timing.
