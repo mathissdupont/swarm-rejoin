@@ -8,7 +8,8 @@ import threading
 import traceback
 import uuid
 
-from experiments.mission import FAULTS, POLICIES, SCENARIOS, run_pair
+from experiments.fleet import FleetConfig
+from experiments.mission import FAULTS, SCENARIOS, run_pair
 
 
 HERE = Path(__file__).resolve().parent
@@ -19,7 +20,13 @@ BUSY = threading.Lock()
 
 
 def run_request(args, root):
-    if not isinstance(args, dict) or set(args) != {"case", "seed", "demand", "fault", "fault_second"}:
+    if not isinstance(args, dict):
+        raise ValueError("Expected a mission configuration")
+    args = args.copy()
+    mode = args.pop("mode", "single")
+    if mode not in ("single", "fleet"):
+        raise ValueError("Unknown rollout mode")
+    if set(args) != {"case", "seed", "demand", "fault", "fault_second"}:
         raise ValueError("Expected a complete mission configuration")
     if not isinstance(args["case"], str) or args["case"] not in SCENARIOS:
         raise ValueError("Unknown scenario")
@@ -29,10 +36,10 @@ def run_request(args, root):
         if type(args[name]) is not int or not 0 <= args[name] <= maximum:
             raise ValueError(f"Invalid {name}")
     output = root / f"mission-{args['case']}-{uuid.uuid4().hex}"
-    summaries = run_pair(output, **args)
+    summaries = run_pair(output, **args, fleet_config=FleetConfig() if mode == "fleet" else None)
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf8"))
     policies = []
-    for policy, summary in zip(POLICIES, summaries, strict=True):
+    for policy, summary in zip(manifest["configuration"]["policies"], summaries, strict=True):
         record = {"summary": summary}
         for key in ("events", "decisions", "truth"):
             with (output / f"{policy}-{key}.jsonl").open(encoding="utf8") as stream:
