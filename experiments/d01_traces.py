@@ -72,18 +72,21 @@ def estimate(samples, period, mode):
         yield x, sigma, age, nis, verdict, bool(ready)
 
 
-def observations(data, case, period):
+def observations(data, case, period, *, injection=None):
     if case not in ('clean', 'step', 'ramp', 'outage'):
         raise ValueError("Unknown sensor case")
     for k, (_, imu, raw) in zip(ticks, data, strict=True):
         z = raw.copy() if k % period == 0 else None
-        if z is not None and 0 <= k < 80:
-            if case == 'outage':
+        fault, elapsed = case, k
+        if injection is not None and 0 <= k - injection[1] < 80:
+            fault, elapsed = injection[0], k - injection[1]
+        if z is not None and 0 <= elapsed < 80:
+            if fault == 'outage':
                 z = None
-            elif case == 'step':
+            elif fault == 'step':
                 z[0] += 8
-            elif case == 'ramp':
-                z[0] += k/20
+            elif fault == 'ramp':
+                z[0] += elapsed/20
         yield imu, z
 
 

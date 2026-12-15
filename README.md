@@ -19,6 +19,14 @@ Run the [paired simulation](experiments/README.md#paired-development-simulation)
 ```powershell
 python -m venv .venv
 .venv/Scripts/python.exe -m pip install -c requirements-runtime.txt -e ".[simulation]"
+.venv/Scripts/python.exe -m experiments.dashboard
+```
+
+Open [the local simulator](http://127.0.0.1:8765/) to replay both policies, inspect a vehicle or schedule a GNSS fault. See the [dashboard guide](experiments/README.md#interactive-dashboard) for controls and interpretation. Stop the server with Ctrl+C.
+
+For a standalone run without the dashboard, use the same environment.
+
+```powershell
 .venv/Scripts/python.exe -m experiments.mission --case joint --seed 0 --demand 6
 ```
 

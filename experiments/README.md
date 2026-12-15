@@ -1,5 +1,19 @@
 # Experiment specifications
 
+## Interactive dashboard
+
+Install the simulation extra using the [root setup](../README.md#start-here). Run `python -m experiments.dashboard` with that environment from the repository root, then open [the local dashboard](http://127.0.0.1:8765/). Use `--port` to change the port. Only the loopback interface is used. The browser needs no build step or external map service.
+
+Opening the page starts a paired GNSS outage run and pauses at mission second six. Each page load, **Run simulation** or **Inject and replay** creates a new ignored directory under `experiments/results/`. The browser reads completed traces. It sends no vehicle commands. Use **Export replay** to download a JSON copy with both policies. The on-disk manifest also records provenance and artifact hashes.
+
+- Set the scenario, seed and demand. **Run simulation** starts a fresh pair without any added fault. A demand of five exercises the equal-action control. Try seven for insufficient capacity.
+- Press Space to play or pause. Drag the slider or click a service chart to seek. The maps, telemetry and charts share the same mission time. The policy switch selects which trace drives the map, telemetry and event log. Both comparison cards stay visible.
+- Select a vehicle on the map or in the fleet list. Solid paths show past local motion and dotted paths show future replay positions. Display origins are offset to separate overlapping traces. Contours are decorative. The map cannot establish physical spacing, terrain height or collision risk. Positions and error labels come from evaluator truth and remain unavailable to the planners.
+- **Inject fault** schedules one U1 GNSS input fault at an even mission second from 0 through 22. This reruns both methods with the form settings, replacing the base GNSS condition during the selected eight-second window or until mission end. Each injection replaces the previous addition. Outage drops fixes, step adds 8 m to x, and ramp starts at zero and adds 0.5 m/s to x. A ramp starting at second 22 has no later scheduled fix to show its growth. Amber bands identify GNSS fault windows. Report holding, producer restarts and update outcomes remain separate.
+- The current serving count in each card is capped at demand. The other metrics summarize the full run. The dashed line marks demand. **Event log** separates maintenance time from mission time. A PASS on one observation does not imply the monitor has accumulated the required consecutive passes.
+
+For example, reproduce a dashboard run with a new outage at mission second four using `python -m experiments.mission --case clean --seed 14 --demand 5 --fault outage --fault-second 4`. The manifest stores the added fault as its name and starting tick at 10 Hz.
+
 ## Paired development simulation
 
 Use the [root setup](../README.md#start-here) to install the simulation extra. Run from the repository root. On Linux substitute `.venv/bin/python` for `.venv/Scripts/python.exe`.

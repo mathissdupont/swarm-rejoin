@@ -1,7 +1,7 @@
 """Paired six-vehicle development simulation. Run from the repository root."""
 
 import argparse
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import hashlib
 from itertools import groupby
 import json
@@ -31,6 +31,7 @@ class Scenario:
     stale: bool = False
     revoke_old: bool = False
     restart_producer: bool = False
+    injection: tuple[str, int] | None = None
 
 
 SCENARIOS = {
@@ -43,6 +44,7 @@ SCENARIOS = {
     "reset": Scenario(restart_producer=True),
 }
 POLICIES = ("B3-nominal", "B3-contingency")
+FAULTS = ("outage", "step", "ramp")
 VEHICLES = ("U1", "U2", "U3", "U4", "U5", "U6")
 HORIZON = 240
 RATE = 10
@@ -146,7 +148,8 @@ def navigation(seed, index, scenario, launch):
     period = 20 if subject else 10
     stationary = (RATE if launch else HORIZON + 1) if subject else None
     data = list(d01.generate(np.random.SeedSequence([seed, index]), stationary_until=stationary))
-    samples = d01.observations(data, scenario.sensor if subject else "clean", period)
+    samples = d01.observations(data, scenario.sensor if subject else "clean", period,
+                               injection=scenario.injection if subject else None)
     mode = "reset" if subject and scenario.restart_producer else "live"
     estimates = d01.estimate(samples, period, mode)
     for tick, (truth, _, _), result in zip(d01.ticks, data, estimates, strict=True):
@@ -255,8 +258,13 @@ def timeline(results, traces):
     return "\n".join(svg)
 
 
-def run_pair(output, case, seed, demand):
+def run_pair(output, case, seed, demand, *, fault=None, fault_second=0):
     scenario = SCENARIOS[case]
+    if (type(fault_second) is not int or fault_second not in range(0, HORIZON // RATE, 2)
+            or (fault is None and fault_second) or (fault is not None and fault not in FAULTS)):
+        raise ValueError("Choose a supported fault at a U1 observation from 0 to 22 s in 2 s steps")
+    if fault is not None:
+        scenario = replace(scenario, injection=(fault, fault_second * RATE))
     config = dict(schema=1, case=case, seed=seed, demand=demand, scenario=asdict(scenario),
                   policies=POLICIES, vehicles=VEHICLES, horizon_ticks=HORIZON, ticks_per_s=RATE,
                   role=asdict(RULE), tolerance_m=TOLERANCE_M)
@@ -298,13 +306,18 @@ def main():
     parser.add_argument("--case", choices=SCENARIOS, default="joint")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--demand", type=int, default=6)
+    parser.add_argument("--fault", choices=FAULTS)
+    parser.add_argument("--fault-second", type=int, default=0, choices=range(0, HORIZON // RATE, 2))
     parser.add_argument("--output", type=Path, help="New run directory")
     args = parser.parse_args()
     if args.seed < 0 or args.demand < 0:
         parser.error("Seed and demand must be nonnegative")
     output = args.output or Path("experiments/results") / f"mission-{args.case}-{uuid.uuid4().hex}"
     try:
-        results = run_pair(output, args.case, args.seed, args.demand)
+        results = run_pair(output, args.case, args.seed, args.demand,
+                           fault=args.fault, fault_second=args.fault_second)
+    except ValueError as exc:
+        parser.error(str(exc))
     except FileExistsError:
         parser.error("Select a new output directory")
     print(json.dumps(dict(output=str(output), results=results, scientific_result=False), indent=2))
