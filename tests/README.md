@@ -13,6 +13,7 @@ The first executable fixture has meaningful verification, lifecycle, role-eviden
 | `test_demo.py` | Deterministic fixture transitions, separate authored labels, configuration rejection, output provenance/hash files and no overwrite of existing results |
 | `test_evaluation.py` | Role shortfall, unsafe issuance, invalid grant duration and recovery denominators on hand-accounted traces |
 | `test_mission.py` | [Paired development simulation](../experiments/README.md#paired-development-simulation), sensor continuity, recovery, shared conditions, assignment truth and replay hashes. Install the simulation extra to enable these tests |
+| `test_fleet.py` | Multi-vehicle ordering, recovery duration and isolation, matched pilot calculations, failure retention and dashboard fleet output. Requires the simulation extra |
 | `test_dashboard.py` | Dashboard request validation, persisted replay consistency, U1 fault windows and unaffected controls. Requires the simulation extra |
 | `test_source_library.py` | Archive records, rights/capture status, file hashes and local source integrity; not UAV security |
 

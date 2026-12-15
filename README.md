@@ -22,15 +22,20 @@ python -m venv .venv
 .venv/Scripts/python.exe -m experiments.dashboard
 ```
 
-Open [the local simulator](http://127.0.0.1:8765/) to replay both policies, inspect a vehicle or schedule a GNSS fault. See the [dashboard guide](experiments/README.md#interactive-dashboard) for controls and interpretation. Stop the server with Ctrl+C.
+Open [the local simulator](http://127.0.0.1:8765/) to compare three fleet policies, inspect a vehicle or schedule a GNSS fault. See the [dashboard guide](experiments/README.md#interactive-dashboard) for controls and interpretation. Stop the server with Ctrl+C.
 
 For a standalone run without the dashboard, use the same environment.
 
 ```powershell
-.venv/Scripts/python.exe -m experiments.mission --case joint --seed 0 --demand 6
+.venv/Scripts/python.exe -m experiments.mission --fleet --case joint --seed 0 --demand 6
+.venv/Scripts/python.exe -m experiments.pilot
 ```
 
-Open `timeline.svg` in the printed output directory to inspect assignments and invalid intervals for both policies. Check `manifest.json` for parameters, metrics and file hashes.
+The [fleet pilot](experiments/README.md#fleet-scheduling-and-pilot-runs) produces a chart in `report.html`, matched mission rows and paired bootstrap summaries in CSV.
+
+For an individual mission, open `timeline.svg` in the printed output directory to inspect assignments and invalid intervals across policies. Check `manifest.json` for parameters, metrics and file hashes.
+
+The [first fleet pilot note](research/reviews/2026-12-15-fleet-pilot.md) documents the matched grid, an unsafe grant replay and the update cost of deferral.
 
 See the [15 December development review](research/reviews/2026-12-15-development-review.md) for the D01 navigation replay, software recovery boundaries and proposed D03 accounting changes.
 
@@ -67,7 +72,7 @@ To run the first executable fixture, follow the [prototype quickstart](docs/16-p
 - An [offline evaluator](src/swarm_rejoin/evaluation.py) for [role shortfall, grant violations and recovery fractions](docs/06-evaluation-plan.md#executable-accounting-checks) with hand-accounted tests. It requires independent truth and complete intervals.
 - A [Python-TUF verification and modeled lifecycle fixture](docs/16-prototype-quickstart.md), with real signed metadata/payload checks, authorized fallback, navigation-context role gates and behavioral tests. This is exploratory infrastructure under [ADR 0004](docs/decisions/0004-exploratory-verification-fixture.md), not the final research simulator or evidence of novelty.
 
-The [mission runner](experiments/mission.py) implements one bounded decision for two B3 variants using synthetic planar observations. The separate smoke fixture uses authored evidence. A distinct P, full assignment planning, a real process installer, PX4 integration and confirmatory results remain open. A signed release manifest cannot by itself prove what software is running on a remote UAV.
+The [mission runner](experiments/mission.py) supports a single returning vehicle or a serial queue for three returning vehicles. The queue compares fixed order, nominal and contingency planning using synthetic planar observations. The separate smoke fixture uses authored evidence. A distinct P, full assignment planning, a real process installer, PX4 integration and confirmatory results remain open. A signed release manifest cannot by itself prove what software is running on a remote UAV.
 
 ## Run the exploratory fixture
 
