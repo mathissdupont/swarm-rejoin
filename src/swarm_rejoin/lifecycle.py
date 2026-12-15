@@ -157,6 +157,14 @@ class ModeledVehicle:
         if nav.valid is not True or nav.monitor_ready is not True:
             raise Rejected("NAVIGATION_NOT_READY")
 
+    def navigation_ready(self, now: float, rule: RoleRule) -> bool:
+        """Appraise the current report without granting a role or extending a lease."""
+        try:
+            self._navigation_gate(now, rule)
+        except Rejected:
+            return False
+        return True
+
     def stage(self, target: str) -> None:
         if self.phase not in (Phase.IDLE, Phase.STAGED):
             raise Rejected("TRANSITION_BUSY")

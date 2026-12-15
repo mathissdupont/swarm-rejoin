@@ -22,13 +22,13 @@ R = np.diag([1., 1., .04, .04])
 ticks = np.arange(-60, 241)
 
 
-def generate(seed, *, stationary_until=None):
+def generate(seed, *, stationary_until=None, stationary=None):
     rng = np.random.default_rng(seed)
     pos, vel = np.zeros(2), np.zeros(2)
     bias = rng.normal(0, .1, 2)
     for k in ticks:
         a = np.array([.4*np.cos(k/30), .2*np.sin(k/20)])
-        if stationary_until is not None and k < stationary_until:
+        if (stationary_until is not None and k < stationary_until) or (stationary and stationary()):
             a.fill(0)
         pos = pos + h*vel + h*h/2*a
         vel = vel + h*a
@@ -72,7 +72,7 @@ def estimate(samples, period, mode):
         yield x, sigma, age, nis, verdict, bool(ready)
 
 
-def observations(data, case, period, *, injection=None):
+def observations(data, case, period, *, injection=None, fault_scale=1.0):
     if case not in ('clean', 'step', 'ramp', 'outage'):
         raise ValueError("Unknown sensor case")
     for k, (_, imu, raw) in zip(ticks, data, strict=True):
@@ -84,9 +84,9 @@ def observations(data, case, period, *, injection=None):
             if fault == 'outage':
                 z = None
             elif fault == 'step':
-                z[0] += 8
+                z[0] += 8 * fault_scale
             elif fault == 'ramp':
-                z[0] += elapsed/20
+                z[0] += elapsed/20 * fault_scale
         yield imu, z
 
 

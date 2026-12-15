@@ -7,6 +7,14 @@ const origins = [
   [-38, -6],
   [0, -6],
 ];
+const fleetOrigins = [
+  [9, 0],
+  [-18, 12],
+  [2, 13],
+  [9, 12],
+  [-40, -7],
+  [0, -7],
+];
 const TAU = 2 * Math.PI;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
@@ -148,7 +156,7 @@ export function flightMap(select) {
       sy = Math.max(1, (((h - 140) / 40) * zoom) / unit);
     const project = (i, t) => {
       const [x, y] = tracks[i][t].position,
-        [ox, oy] = origins[i];
+        [ox, oy] = (state.fleet ? fleetOrigins : origins)[i];
       return [cx + (ox * sx + x - 9 * (sx - 1)) * unit, cy - (oy * sy + y + 1) * unit];
     };
     ctx.clearRect(0, 0, w, h);

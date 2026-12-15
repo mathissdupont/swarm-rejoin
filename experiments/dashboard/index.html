@@ -33,9 +33,10 @@
             ><i data-icon="layers"></i
             ><select name="scenario">
               <option value="clean">Clean update</option>
+              <option value="navigation">Position ramp</option>
               <option value="fallback">Update failure</option>
-              <option value="joint">Joint fault</option>
-              <option selected value="outage">GNSS outage</option>
+              <option selected value="joint">Joint fault</option>
+              <option value="outage">GNSS outage</option>
               <option value="stale">Stale report</option>
               <option value="prohibited">Revoked fallback</option>
               <option value="reset">Producer reset</option>
@@ -52,6 +53,14 @@
             ><i data-icon="fleet"></i
             ><input name="demand" type="number" min="0" max="99" value="6" required /></span
         ></label>
+        <label
+          >Update queue<span class="field"
+            ><select name="mode">
+              <option value="fleet">Fleet · U1–U3</option>
+              <option value="single">Single · U1</option>
+            </select></span
+          ></label
+        >
         <button class="primary" id="run"><i data-icon="play"></i>Run simulation</button>
         <button class="fault" id="inject" type="button"><i data-icon="bolt"></i>Inject fault</button>
       </form>
@@ -70,6 +79,7 @@
                 <div class="switch" aria-label="Displayed policy">
                   <button aria-pressed="true">Nominal</button
                   ><button aria-pressed="false">Contingency</button>
+                  <button aria-pressed="false">Fixed</button>
                 </div>
               </div>
               <div class="tools">

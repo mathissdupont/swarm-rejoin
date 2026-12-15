@@ -2,7 +2,7 @@
 
 Prepared: **2026-11-27** for **Samet Ünsal, Ceren Tolunay and Halil Abacı**. PR #20 was merged at Samet's request. Its merge publishes the research artifacts; it does not establish originality, peer acceptance or implemented UAV behavior.
 
-**15 December update** — The [prototype quickstart](16-prototype-quickstart.md) covers the authored fixture. The [paired mission runner](../experiments/README.md#paired-development-simulation) adds synthetic planar navigation, a single update decision for two B3 variants and independent role accounting. The broader handoff below still covers pending planning, model review, real process recovery and PX4 work.
+**15 December update** — The [prototype quickstart](16-prototype-quickstart.md) covers the authored fixture. The [paired mission runner](../experiments/README.md#paired-development-simulation) adds synthetic planar navigation, a U1 control and a [serial fleet scheduler](../experiments/README.md#fleet-scheduling-and-pilot-runs) for three B3 variants and independent role accounting. The broader handoff below still covers pending planning, model review, real process recovery and PX4 work.
 
 ## When coding can start
 

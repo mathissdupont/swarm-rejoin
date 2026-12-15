@@ -46,6 +46,7 @@ let data,
   busy = false;
 const label = {
   clean: 'Clean update',
+  navigation: 'Position ramp',
   joint: 'Joint fault',
   outage: 'GNSS outage',
   fallback: 'Update failure',
@@ -110,6 +111,12 @@ function indexPolicy(p) {
 function build() {
   records = data.policies.map(indexPolicy);
   const c = data.config;
+  if (policy >= records.length) policy = 0;
+  switches.forEach((button, i) => {
+    button.hidden = i >= records.length;
+    button.setAttribute('aria-pressed', i === policy);
+  });
+  $('#cards').classList.toggle('triple', !!c.fleet);
   seek.max = c.horizon_ticks;
   const injected = c.scenario.injection;
   text(
@@ -155,8 +162,9 @@ function build() {
         'Unsafe grants': s.unsafe_issuances + ' / ' + s.grants,
         'Invalid time': (s.invalid_grant_ticks / c.ticks_per_s).toFixed(1) + ' s',
       };
-      const action =
-        s.action === 'defer'
+      const action = c.fleet
+        ? s.completions + ' / 3 updated'
+        : s.action === 'defer'
           ? 'Update deferred'
           : s.recovery.restored
             ? 'Fallback restored'
@@ -168,7 +176,15 @@ function build() {
         s.policy.replace('B3-', 'B3 · ').replace(/· (.)/, (_, a) => '· ' + a.toUpperCase()) +
         '</strong><span class="action">' +
         action +
-        '</span></div><div class="metrics">' +
+        '</span></div>' +
+        (c.fleet
+          ? '<div class="order">Activation order · ' +
+            (s.activation_order.join(' → ') || 'All deferred') +
+            ' · ' +
+            s.recovery.restored +
+            ' restored</div>'
+          : '') +
+        '<div class="metrics">' +
         Object.entries(values)
           .map(([key, v]) => '<div class="metric">' + key + '<b>' + v + '</b></div>')
           .join('') +
@@ -239,7 +255,7 @@ function render() {
   const rows = tracks.map((track) => track[t]),
     report = reports[selected][Math.floor(t / rate)],
     row = rows[selected];
-  map({ tracks, tick: t, selected, colors: rows.map(color) });
+  map({ tracks, tick: t, selected, colors: rows.map(color), fleet: data.config.fleet });
   text('#count', capacity[t] + ' / 6 serving');
   [...$('#vehicles').children].forEach((button, i) => {
     const r = rows[i];
@@ -248,7 +264,8 @@ function render() {
     button.children[1].textContent = status(r);
     button.children[2].textContent = r.error_m.toFixed(2) + ' m';
   });
-  text('#unit', row.vehicle + ' · ' + (row.airborne ? 'Airborne' : 'Grounded'));
+  const transition = { HEALTH_CHECK: 'Updating', RECOVERING: 'Recovering', FAILED: 'Isolated' };
+  text('#unit', row.vehicle + ' · ' + (transition[report.phase] || (row.airborne ? 'Airborne' : 'Grounded')));
   text('#verdict', report.held ? 'HELD' : report.report.verdict);
   $('#verdict').style.color =
     report.held || report.report.verdict !== 'PASS' ? 'var(--amber)' : 'var(--mint)';
@@ -369,6 +386,7 @@ async function run(args, initial = false) {
 function settings() {
   return {
     case: controls.scenario.value,
+    mode: controls.mode.value,
     seed: Number(controls.seed.value),
     demand: Number(controls.demand.value),
     fault: null,
@@ -393,7 +411,7 @@ $('#inject').onclick = () => {
     second = Math.min(22, Math.ceil(Math.floor(time) / 20) * 2);
   modal(
     'Inject a fault on U1',
-    '<p>Run both policies again with the selected settings. The fault replaces the scenario’s GNSS input for up to eight seconds, starting at a scheduled fix.</p>' +
+    '<p>Run all selected policies again. The fault replaces the scenario’s GNSS input for up to eight seconds, starting at a scheduled fix.</p>' +
       '<form id="faultForm"><label>Fault type<select name="fault"><option value="step">Position step (+8 m)</option><option value="outage">GNSS outage</option><option value="ramp">Position ramp (+0.5 m/s)</option></select></label>' +
       '<label>Mission time<select name="second">' +
       Array.from(
@@ -422,7 +440,8 @@ $('#inject').onclick = () => {
 $('#help').onclick = () =>
   modal(
     'Simulator guide',
-    '<p><b>Paired simulation</b> · Both methods share seeded GNSS and IMU noise. Nominal considers a successful activation. Contingency also considers isolation. Each has one update opportunity before mission time zero.</p>' +
+    '<p><b>Fleet</b> · U1, U2 and U3 share one update slot. Dispatch is scheduled at 3, 5 and 7 seconds. Allow 2 seconds for activation, 4 more for fallback and 1 for launch. Single mode keeps the original U1 decision before mission time zero.</p>' +
+      '<p><b>Policies</b> · Fixed follows vehicle order. Nominal projects success. Contingency also considers recovery and isolation. Compare service alongside completed updates.</p>' +
       '<p><b>Flight map</b> · Local trajectories are offset for clarity. Contours are illustrative. Solid trails show past positions, dots show simulated future motion. Drag after zooming. Select a vehicle or switch policies to inspect the same instant.</p>' +
       '<p><b>Playback</b> · Space plays or pauses. Drag the time slider or click a chart to seek. The amber band marks the selected GNSS fault window. Run simulation clears any added fault.</p>' +
       '<p><b>Telemetry</b> · Error uses true horizontal position. The monitor reports its own verdict and directional standard deviation. A valid reading can still produce an invalid grant. Fix age uses the last accepted observation.</p>' +
@@ -433,7 +452,9 @@ $('#log').onclick = () => {
     vehicle = data.config.vehicles[selected];
   const line = (s, str) => '<div class="logrow"><time>' + s + ' s</time><span>' + str + '</span></div>';
   const maintenance = p.events
-    .map((e) => line(e.second, words(e.event) + ' · ' + (e.action || e.phase)))
+    .map((e) =>
+      line(e.second, (e.vehicle ? e.vehicle + ' · ' : '') + words(e.event) + ' · ' + (e.action || e.phase)),
+    )
     .join('');
   const decisions = p.decisions
     .filter((r) => r.vehicle === vehicle)
@@ -443,7 +464,9 @@ $('#log').onclick = () => {
     .join('');
   modal(
     'Event log · ' + p.summary.policy,
-    '<p><b>U1 maintenance</b> · From reconnect</p>' +
+    (data.config.fleet
+      ? '<p><b>Fleet schedule</b> · From mission start</p>'
+      : '<p><b>U1 maintenance</b> · From reconnect</p>') +
       maintenance +
       '<p><b>' +
       vehicle +

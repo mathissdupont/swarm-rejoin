@@ -3,7 +3,7 @@
 import argparse
 from dataclasses import asdict, dataclass, replace
 import hashlib
-from itertools import groupby
+from itertools import groupby, tee
 import json
 import math
 from pathlib import Path
@@ -14,6 +14,7 @@ import uuid
 import numpy as np
 
 from experiments import d01_traces as d01
+from experiments import fleet
 from swarm_rejoin.demo import environment
 from swarm_rejoin.evaluation import RecoveryOutcome, RoleInterval, evaluate_recovery, evaluate_role
 from swarm_rejoin.fixture_repository import SignedFixtureRepository, release_fields
@@ -36,6 +37,7 @@ class Scenario:
 
 SCENARIOS = {
     "clean": Scenario(fail_activation=False, interrupted=False),
+    "navigation": Scenario(sensor="ramp", fail_activation=False, interrupted=False),
     "fallback": Scenario(),
     "joint": Scenario(sensor="ramp"),
     "outage": Scenario(sensor="outage"),
@@ -142,14 +144,16 @@ def maintenance(repo, node, scenario, policy, demand):
     return events, action, launch, evaluate_recovery(outcomes)
 
 
-def navigation(seed, index, scenario, launch):
+def navigation(seed, index, scenario, launch, *, stationary=None, fault_scale=1.0):
     """Keep hidden positions out of the observation and decision records."""
     subject = index == 0
     period = 20 if subject else 10
-    stationary = (RATE if launch else HORIZON + 1) if subject else None
-    data = list(d01.generate(np.random.SeedSequence([seed, index]), stationary_until=stationary))
-    samples = d01.observations(data, scenario.sensor if subject else "clean", period,
-                               injection=scenario.injection if subject else None)
+    until = (RATE if launch else HORIZON + 1) if subject and stationary is None else None
+    # Consume only the current sample. Fleet departure times depend on prior decisions.
+    data, inputs = tee(d01.generate(np.random.SeedSequence([seed, index]), stationary_until=until,
+                                    stationary=stationary))
+    samples = d01.observations(inputs, scenario.sensor if subject else "clean", period,
+                               injection=scenario.injection if subject else None, fault_scale=fault_scale)
     mode = "reset" if subject and scenario.restart_producer else "live"
     estimates = d01.estimate(samples, period, mode)
     for tick, (truth, _, _), result in zip(d01.ticks, data, estimates, strict=True):
@@ -162,26 +166,42 @@ def navigation(seed, index, scenario, launch):
         yield report, truth[:2].tolist(), float(np.linalg.norm(x[:2] - truth[:2]))
 
 
-def simulate(seed, scenario, policy, demand, cache):
+def simulate(seed, scenario, policy, demand, cache, *, fleet_config=None):
     if type(seed) is not int or seed < 0 or type(demand) is not int or demand < 0:
         raise ValueError("Seed and demand must be nonnegative integers")
     repo, nodes = provision(cache)
-    events, action, launch, recovery = maintenance(repo, nodes["U1"], scenario, policy, demand)
-    streams = {name: navigation(seed, i, scenario, launch) for i, name in enumerate(nodes)}
-    # Independent expected software state from injected outcomes and known bytes.
-    expected = "new" if action == "activate" and not scenario.fail_activation else "old"
+    scheduler = None
+    if fleet_config:
+        scheduler = fleet.Fleet(nodes, repo, scenario, policy, demand, fleet_config, HORIZON // RATE)
+        events = scheduler.events
+        grounded = {name: name in scheduler.dispatch for name in nodes}
+        streams = {name: navigation(seed, i, scenario, False, stationary=lambda n=name: grounded[n],
+                                    fault_scale=fleet_config.fault_scale)
+                   for i, name in enumerate(nodes)}
+    else:
+        events, action, launch, recovery = maintenance(repo, nodes["U1"], scenario, policy, demand)
+        streams = {name: navigation(seed, i, scenario, launch) for i, name in enumerate(nodes)}
+        expected = "new" if action == "activate" and not scenario.fail_activation else "old"
     reports, intervals, decisions, truth = {}, [], [], []
     for tick in range(HORIZON):
         now = 6 + tick / RATE
+        second = tick // RATE
+        if scheduler and tick % RATE == 0:
+            scheduler.advance(second, now)
         required = demand if tick >= RATE else 0
-        grants, eligible = {}, {}
+        grants, eligible, samples = {}, {}, {}
         for name, node in nodes.items():
             subject = name == "U1"
+            if scheduler:
+                airborne = scheduler.airborne(name, second)
+                grounded[name] = not airborne
+            else:
+                airborne = not subject or (launch and tick >= RATE)
             observation, position, error = next(streams[name])
-            airborne = not subject or (launch and tick >= RATE)
+            held = subject and scenario.stale and RATE <= tick < 6 * RATE
+            samples[name] = airborne, position, error, held
             if tick % RATE == 0:
                 # Hold the original report through a communication gap.
-                held = subject and scenario.stale and RATE <= tick < 6 * RATE
                 if not held:
                     reports[name] = observation
                 report = reports[name]
@@ -190,18 +210,25 @@ def simulate(seed, scenario, policy, demand, cache):
                     name, node.session, node.producer, report["fix_time_s"],
                     report["sigma"], valid=report["verdict"] == "PASS", monitor_ready=report["ready"],
                 ))
+        if scheduler and tick % RATE == 0:
+            scheduler.schedule(second, now, RULE)
+        for name, node in nodes.items():
+            airborne, position, error, held = samples[name]
+            if tick % RATE == 0:
                 grant = node.request_role(now, RULE) if required else None
-                decisions.append(dict(tick=tick, vehicle=name, report=report, held=held,
+                decisions.append(dict(tick=tick, vehicle=name, report=reports[name], held=held,
+                                      phase=node.phase.value,
                                       session=node.session, producer=asdict(node.producer),
                                       release=node.active.release.release_id,
                                       reason=node.last_reason if required else "NO_DEMAND",
                                       grant=asdict(grant) if grant else None))
             if node.role_at(now) is not None:
                 grants[name] = f"{name}-{round(node.grant.issued_at * RATE)}"
-            release = expected if subject else "old"
-            software = (node.active.payload == IMAGES[release]
+            release = scheduler.expected[name] if scheduler else (expected if subject else "old")
+            revoked = scenario.revoke_old and (not scheduler or second >= fleet_config.activation_s)
+            software = (release is not None and node.active.payload == IMAGES[release]
                         and node.active.release.release_id == release
-                        and not (subject and scenario.revoke_old and release == "old"))
+                        and not (name == "U1" and revoked and release == "old"))
             eligible[name] = software and airborne and error <= TOLERANCE_M
             truth.append(dict(tick=tick, demand=required, vehicle=name, position=position, error_m=error,
                               software_ok=software, airborne=airborne, eligible=eligible[name],
@@ -209,9 +236,14 @@ def simulate(seed, scenario, policy, demand, cache):
         intervals.append(RoleInterval(tick, tick + 1, required,
                                       grants, frozenset(grants), eligible))
     role = evaluate_role(intervals, horizon=HORIZON)
+    extra = {}
+    if scheduler:
+        extra = scheduler.summary()
+        recovery = extra.pop("recovery")
+        action = "fleet"
     summary = dict(policy=policy, action=action, final_release=nodes["U1"].active.release.release_id,
                    phase=nodes["U1"].phase.value, **asdict(role), unmet_ticks=role.unmet_ticks,
-                   shortfall=role.shortfall, unsafe_rate=role.unsafe_rate, recovery=asdict(recovery))
+                   shortfall=role.shortfall, unsafe_rate=role.unsafe_rate, recovery=asdict(recovery), **extra)
     return summary, {"events": events, "decisions": decisions, "truth": truth}
 
 
@@ -229,9 +261,10 @@ def timeline(results, traces):
             return "Eligible service" if row["eligible"] else "Invalid grant"
         return "Unassigned" if row["demand"] else "No demand"
 
-    svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 624" '
+    height = 132 + 246 * len(results)
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 {height}" '
            'font-family="Segoe UI, sans-serif" fill="#17283c" font-size="14">',
-           '<rect width="1100" height="624" fill="#f8fafc"/>',
+           f'<rect width="1100" height="{height}" fill="#f8fafc"/>',
            '<text x="34" y="38" font-size="22" font-weight="bold">Search role assignments</text>',
            '<text x="1060" y="38" text-anchor="end">Synthetic development run · 10 Hz</text>']
     for i, (label, color) in enumerate(colors.items()):
@@ -254,34 +287,37 @@ def timeline(results, traces):
                            f'{ticks[0]/RATE:g}–{(ticks[-1]+1)/RATE:g} s</title></rect>')
         for second in range(0, HORIZON // RATE + 1, 4):
             svg.append(f'<text x="{90+4*second*RATE}" y="{y+190}" text-anchor="middle">{second} s</text>')
-    svg.append('<text x="34" y="600">Time since the end of maintenance · One role-tick is 0.1 vehicle-seconds.</text></svg>')
+    svg.append(f'<text x="34" y="{height-24}">Mission time · One role-tick is 0.1 vehicle-seconds.</text></svg>')
     return "\n".join(svg)
 
 
-def run_pair(output, case, seed, demand, *, fault=None, fault_second=0):
+def run_pair(output, case, seed, demand, *, fault=None, fault_second=0, fleet_config=None):
     scenario = SCENARIOS[case]
     if (type(fault_second) is not int or fault_second not in range(0, HORIZON // RATE, 2)
             or (fault is None and fault_second) or (fault is not None and fault not in FAULTS)):
         raise ValueError("Choose a supported fault at a U1 observation from 0 to 22 s in 2 s steps")
     if fault is not None:
         scenario = replace(scenario, injection=(fault, fault_second * RATE))
-    config = dict(schema=1, case=case, seed=seed, demand=demand, scenario=asdict(scenario),
-                  policies=POLICIES, vehicles=VEHICLES, horizon_ticks=HORIZON, ticks_per_s=RATE,
+    policies = fleet.POLICIES if fleet_config else POLICIES
+    config = dict(schema=2, case=case, seed=seed, demand=demand, scenario=asdict(scenario),
+                  fleet=asdict(fleet_config) if fleet_config else None,
+                  policies=policies, vehicles=VEHICLES, horizon_ticks=HORIZON, ticks_per_s=RATE,
                   role=asdict(RULE), tolerance_m=TOLERANCE_M)
     manifest = environment(config)
     manifest.update(kind="paired_development_simulation", run=output.name, command=sys.orig_argv,
                     seed_usage="NumPy SeedSequence([seed, vehicle_index])",
-                    experiment_sha256={p.name: digest(p) for p in (Path(__file__), Path(d01.__file__))},
-                    limits=["Synthetic planar trajectories and sensor errors", "Single activation opportunity",
+                    experiment_sha256={p.name: digest(p) for p in (Path(__file__), Path(d01.__file__), Path(fleet.__file__))},
+                    limits=["Synthetic planar trajectories and sensor errors",
+                            "One shared slot and three candidates" if fleet_config else "Single activation opportunity",
                             "Modeled interlock, application health and isolation", "No hardware validation"])
     manifest["dependencies"]["numpy"] = np.__version__
     output.mkdir(parents=True, exist_ok=False)
     results, truth_traces = [], []
     manifest["status"] = "incomplete"
     try:
-        for policy in POLICIES:
+        for policy in policies:
             with TemporaryDirectory() as tmp:
-                summary, traces = simulate(seed, scenario, policy, demand, Path(tmp))
+                summary, traces = simulate(seed, scenario, policy, demand, Path(tmp), fleet_config=fleet_config)
             results.append(summary)
             truth_traces.append(traces["truth"])
             for name, rows in traces.items():
@@ -306,6 +342,10 @@ def main():
     parser.add_argument("--case", choices=SCENARIOS, default="joint")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--demand", type=int, default=6)
+    parser.add_argument("--fleet", action="store_true", help="Schedule three returning members")
+    parser.add_argument("--activation-s", type=int)
+    parser.add_argument("--recovery-s", type=int)
+    parser.add_argument("--fault-scale", type=float)
     parser.add_argument("--fault", choices=FAULTS)
     parser.add_argument("--fault-second", type=int, default=0, choices=range(0, HORIZON // RATE, 2))
     parser.add_argument("--output", type=Path, help="New run directory")
@@ -314,8 +354,13 @@ def main():
         parser.error("Seed and demand must be nonnegative")
     output = args.output or Path("experiments/results") / f"mission-{args.case}-{uuid.uuid4().hex}"
     try:
-        results = run_pair(output, args.case, args.seed, args.demand,
-                           fault=args.fault, fault_second=args.fault_second)
+        overrides = {k: v for k, v in vars(args).items()
+                     if k in ("activation_s", "recovery_s", "fault_scale") and v is not None}
+        if overrides and not args.fleet:
+            parser.error("Timing and scale options require --fleet")
+        results = run_pair(output, args.case, args.seed, args.demand, fault=args.fault,
+                           fault_second=args.fault_second,
+                           fleet_config=fleet.FleetConfig(**overrides) if args.fleet else None)
     except ValueError as exc:
         parser.error(str(exc))
     except FileExistsError:

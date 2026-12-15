@@ -515,6 +515,61 @@ button.vehicles[aria-pressed='true'] {
 .card + .card {
   --accent: var(--blue);
 }
+.card:nth-child(3) {
+  --accent: var(--amber);
+}
+.order {
+  color: var(--dim);
+  margin-top: 10px;
+  font-size: 12px;
+}
+.switch [hidden] {
+  display: none;
+}
+#config label:nth-child(4) {
+  width: 154px;
+}
+@media (min-width: 841px) {
+  #cards.triple {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 841px) and (max-width: 1310px) {
+  #cards.triple .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  #cards.triple .row {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  #config {
+    gap: 9px;
+  }
+  #config label:first-child {
+    width: 181px;
+  }
+  #config label:nth-child(2) {
+    width: 92px;
+  }
+  #config label:nth-child(3) {
+    width: 105px;
+  }
+  #config button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 840px) {
+  #config label:nth-child(4) {
+    width: 100%;
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 420px) {
+  .map-head h1 {
+    font-size: 0;
+    gap: 0;
+  }
+}
 .card strong {
   display: flex;
   align-items: center;
