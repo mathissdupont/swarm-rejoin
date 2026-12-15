@@ -4,7 +4,7 @@
 
 **Team:** [Samet Ünsal](https://github.com/mathissdupont) · [Ceren Tolunay](https://github.com/cerentolunay) · [Halil Abacı](https://github.com/halilabaci)
 
-**Status:** Research scoping with a first executable verification/lifecycle fixture. The final thesis topic and novelty claim are not yet established.
+**Status** — A six-vehicle development simulation now connects the D01 navigation model, signed updates and independent D03 accounting. Topic approval and the novelty assessment remain open.
 
 **Planning target:** May 2027, subject to the university's official deadline.
 
@@ -13,6 +13,26 @@ The team's research direction is to combine **GNSS reliability, secure software 
 The working title is **GNSS-Aware Secure Updates and Rejoining in UAV Swarms**. The candidate question is whether navigation integrity evidence can inform secure update/recovery and re-admission decisions while preserving mission service. The mechanism, scientific contribution, and benefit remain to be investigated. GNSS is a central research input, not an optional feature.
 
 ## Start here
+
+Run the [paired simulation](experiments/README.md#paired-development-simulation) from the repository root with Python 3.12 or later.
+
+```powershell
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -c requirements-runtime.txt -e ".[simulation]"
+.venv/Scripts/python.exe -m experiments.dashboard
+```
+
+Open [the local simulator](http://127.0.0.1:8765/) to replay both policies, inspect a vehicle or schedule a GNSS fault. See the [dashboard guide](experiments/README.md#interactive-dashboard) for controls and interpretation. Stop the server with Ctrl+C.
+
+For a standalone run without the dashboard, use the same environment.
+
+```powershell
+.venv/Scripts/python.exe -m experiments.mission --case joint --seed 0 --demand 6
+```
+
+Open `timeline.svg` in the printed output directory to inspect assignments and invalid intervals for both policies. Check `manifest.json` for parameters, metrics and file hashes.
+
+See the [15 December development review](research/reviews/2026-12-15-development-review.md) for the D01 navigation replay, software recovery boundaries and proposed D03 accounting changes.
 
 For the accepted submissions, validation and remaining research gates, read the [2 December integration review](research/reviews/2026-12-02-integration-review.md).
 For the research closeout, use the [source/acceptance review](research/reviews/2026-12-02-research-closeout-review.md), [single-question proposal](docs/decisions/0005-research-closeout-proposal.md) and [concrete model/evaluation protocol](research/reports/Research_Protocol_2026-12-02.md). Remaining source/team/advisor decisions are explicit; these documents do not claim experiments or final approval.
@@ -44,9 +64,10 @@ To run the first executable fixture, follow the [prototype quickstart](docs/16-p
 - A proposed architecture, explicit trust assumptions, baseline comparisons, and a fault scenario catalog.
 - A [replanned calendar through May 2027](docs/07-roadmap-and-team.md), with owners, exit criteria, a contribution gate and an early stop/pivot rule.
 - A dependency-free repository checker and a GitHub Actions workflow.
+- An [offline evaluator](src/swarm_rejoin/evaluation.py) for [role shortfall, grant violations and recovery fractions](docs/06-evaluation-plan.md#executable-accounting-checks) with hand-accounted tests. It requires independent truth and complete intervals.
 - A [Python-TUF verification and modeled lifecycle fixture](docs/16-prototype-quickstart.md), with real signed metadata/payload checks, authorized fallback, navigation-context role gates and behavioral tests. This is exploratory infrastructure under [ADR 0004](docs/decisions/0004-exploratory-verification-fixture.md), not the final research simulator or evidence of novelty.
 
-**There is no vehicle-motion/GNSS simulator, comparative B3/P implementation, real process installer, PX4 adapter or scientific result yet.** The executable fixture uses authored evidence and modeled transitions. Proposed scenario parameters are not validated findings. A signed release manifest cannot by itself prove what software is running on a remote UAV.
+The [mission runner](experiments/mission.py) implements one bounded decision for two B3 variants using synthetic planar observations. The separate smoke fixture uses authored evidence. A distinct P, full assignment planning, a real process installer, PX4 integration and confirmatory results remain open. A signed release manifest cannot by itself prove what software is running on a remote UAV.
 
 ## Run the exploratory fixture
 
@@ -66,7 +87,7 @@ docs/                    Research questions, architecture, evaluation, and decis
 research/literature/     Source registry, bibliography, matrix, searches, initial notes
 research/library/        Source captures, original PDFs, rights/provenance, acquisition gaps
 research/templates/      Paper reviews, experiment reports, meetings, decisions
-experiments/             Planned fault scenarios and result recording conventions
+experiments/             D01 traces, paired mission simulation and planned scenario catalog
 src/swarm_rejoin/        Exploratory verification, modeled lifecycle and authored evidence fixture
 tests/                   Behavioral verification/lifecycle/fixture tests and source-library tests
 tools/check_repo.py      Offline checks for references, links, and scenario metadata

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Swarm Rejoin · Mission simulator</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header">
+        <div class="brand">
+          <svg viewBox="0 0 36 32" aria-hidden="true">
+            <path fill="currentColor" d="M18 0 31 21 18 14 5 21Z M18 18l15 8 3 6-18-9-18 9 3-6Z" /></svg
+          >Swarm Rejoin
+        </div>
+        <nav>
+          <a href="/" aria-current="page"><i data-icon="grid"></i>Simulator</a>
+          <button id="log"><i data-icon="list"></i>Event log</button>
+        </nav>
+        <span id="engine" role="status">Connecting</span>
+        <button id="help" aria-label="Simulator guide" title="Simulator guide">
+          <i data-icon="help"></i>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <form id="config">
+        <label
+          >Scenario<span class="field"
+            ><i data-icon="layers"></i
+            ><select name="scenario">
+              <option value="clean">Clean update</option>
+              <option value="fallback">Update failure</option>
+              <option value="joint">Joint fault</option>
+              <option selected value="outage">GNSS outage</option>
+              <option value="stale">Stale report</option>
+              <option value="prohibited">Revoked fallback</option>
+              <option value="reset">Producer reset</option>
+            </select></span
+          ></label
+        >
+        <label
+          >Seed<span class="field"
+            ><i data-icon="hash"></i
+            ><input name="seed" type="number" min="0" max="4294967295" value="0" required /></span
+        ></label>
+        <label
+          >Role demand<span class="field"
+            ><i data-icon="fleet"></i
+            ><input name="demand" type="number" min="0" max="99" value="6" required /></span
+        ></label>
+        <button class="primary" id="run"><i data-icon="play"></i>Run simulation</button>
+        <button class="fault" id="inject" type="button"><i data-icon="bolt"></i>Inject fault</button>
+      </form>
+      <div id="message" role="alert" hidden></div>
+      <div id="workspace" inert>
+        <div class="deck">
+          <section class="mapbox">
+            <div class="map" id="map">
+              <canvas id="terrain" aria-hidden="true"></canvas>
+              <canvas
+                id="tracks"
+                aria-label="Schematic tracks of six vehicles. Choose a vehicle in Fleet telemetry for details."
+              ></canvas>
+              <div class="map-head">
+                <h1><i data-icon="map"></i>Flight map</h1>
+                <div class="switch" aria-label="Displayed policy">
+                  <button aria-pressed="true">Nominal</button
+                  ><button aria-pressed="false">Contingency</button>
+                </div>
+              </div>
+              <div class="tools">
+                <button id="plus" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
+                <button id="minus" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button>
+                <button id="fit" aria-label="Fit fleet" title="Fit fleet"><i data-icon="fit"></i></button>
+              </div>
+              <div class="key"><span>Assigned</span><span>Unassigned</span><span>Invalid grant</span></div>
+              <small class="note">Schematic · local tracks</small>
+            </div>
+            <div class="player">
+              <button id="play" class="primary" aria-label="Play"></button>
+              <button id="home" aria-label="Return to start" title="Return to start">
+                <i data-icon="restart"></i>
+              </button>
+              <div class="timer"><b id="time">06.0</b> / 24 s</div>
+              <div class="scrub">
+                <div id="windows"></div>
+                <input type="range" min="0" max="240" value="60" id="seek" aria-label="Mission time" />
+              </div>
+              <select id="speed" aria-label="Playback speed">
+                <option value=".25">0.25×</option>
+                <option value=".5">0.5×</option>
+                <option selected value="1">1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+              </select>
+            </div>
+          </section>
+          <section class="fleet">
+            <div class="row">
+              <h2><i data-icon="pulse"></i>Fleet telemetry</h2>
+              <span id="count"></span>
+            </div>
+            <div class="vehicles headings"><span>Vehicle</span><span>Role</span><span>Error</span></div>
+            <div id="vehicles"></div>
+            <div class="details">
+              <div class="row"><strong id="unit"></strong><span id="verdict"></span></div>
+              <div class="readouts">
+                <div>Fix age<b id="age"></b></div>
+                <div>Position σ<b id="sigma"></b></div>
+                <div>Release<b id="release"></b></div>
+              </div>
+              <div id="reason"></div>
+            </div>
+          </section>
+        </div>
+        <div class="compare row">
+          <h2><i data-icon="compare"></i>Policy comparison</h2>
+          <small id="context"></small>
+        </div>
+        <div id="cards"></div>
+        <footer>
+          <span id="runId"></span><button id="export"><i data-icon="download"></i>Export replay</button>
+        </footer>
+      </div>
+    </main>
+    <dialog id="dialog">
+      <div class="row">
+        <h2 id="modalTitle"></h2>
+        <button id="close" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>

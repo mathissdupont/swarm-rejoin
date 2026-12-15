@@ -22,12 +22,14 @@ R = np.diag([1., 1., .04, .04])
 ticks = np.arange(-60, 241)
 
 
-def generate(seed):
+def generate(seed, *, stationary_until=None):
     rng = np.random.default_rng(seed)
     pos, vel = np.zeros(2), np.zeros(2)
     bias = rng.normal(0, .1, 2)
     for k in ticks:
         a = np.array([.4*np.cos(k/30), .2*np.sin(k/20)])
+        if stationary_until is not None and k < stationary_until:
+            a.fill(0)
         pos = pos + h*vel + h*h/2*a
         vel = vel + h*a
         imu = a + bias + rng.normal(0, .1, 2)
@@ -37,10 +39,14 @@ def generate(seed):
 
 
 def estimate(samples, period, mode):
-    x = np.zeros(6)
-    P = np.diag([1., 1., .04, .04, .01, .01])
-    streak, last, verdict = 0, None, 'UNKNOWN'
+    if mode not in ('live', 'lost', 'reset'):
+        raise ValueError("Unknown continuity mode")
     for k, (imu, z) in zip(ticks, samples, strict=True):
+        if k == ticks[0] or (k == 0 and mode == 'reset'):
+            # The mission's reset case starts at rest at the local origin.
+            x = np.zeros(6)
+            P = np.diag([1., 1., .04, .04, .01, .01])
+            streak, last, verdict = 0, None, 'UNKNOWN'
         if k == 0 and mode == 'lost':
             streak = 0
         x = F @ x + B @ imu
@@ -66,18 +72,26 @@ def estimate(samples, period, mode):
         yield x, sigma, age, nis, verdict, bool(ready)
 
 
-def run(seed, data, case, vehicle, period, mode, writer):
-    samples = []
+def observations(data, case, period, *, injection=None):
+    if case not in ('clean', 'step', 'ramp', 'outage'):
+        raise ValueError("Unknown sensor case")
     for k, (_, imu, raw) in zip(ticks, data, strict=True):
         z = raw.copy() if k % period == 0 else None
-        if z is not None and 0 <= k < 80:
-            if case == 'outage':
+        fault, elapsed = case, k
+        if injection is not None and 0 <= k - injection[1] < 80:
+            fault, elapsed = injection[0], k - injection[1]
+        if z is not None and 0 <= elapsed < 80:
+            if fault == 'outage':
                 z = None
-            elif case == 'step':
+            elif fault == 'step':
                 z[0] += 8
-            elif case == 'ramp':
-                z[0] += k/20
-        samples.append((imu, z))
+            elif fault == 'ramp':
+                z[0] += elapsed/20
+        yield imu, z
+
+
+def run(seed, data, case, vehicle, period, mode, writer):
+    samples = list(observations(data, case, period))
     first = recovery = None
     wrong = alerts = tests = 0
     errors = []

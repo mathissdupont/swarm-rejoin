@@ -1,6 +1,6 @@
 # Evaluation plan
 
-Status: proposed; no experiments or outcomes exist. Finalize this plan after topic selection and pilot measurements.
+Proposed development plan, updated 15 December 2026 for [D03 review](https://github.com/mathissdupont/swarm-rejoin/pull/32). The [protocol](../research/reports/Research_Protocol_2026-12-02.md) and the hand checks below inform implementation. The team still needs to approve the comparison, thresholds and study design before confirmation.
 
 ## Fair comparisons
 
@@ -9,10 +9,12 @@ Status: proposed; no experiments or outcomes exist. Finalize this plan after top
 | B0 | Identity-only full admission | Weak contextual baseline from the initial idea |
 | B1 | Identity plus navigation threshold | Shows the effect of navigation checks without secure update controls |
 | B2 | Static secure-update admission with a fixed full-role navigation gate | Established security mechanisms; no adaptive role assignment or update timing |
-| **B3** | Static joint policy with the same appraised inputs, hard constraints, permitted fallback images, and role menu as the proposal | Main comparator: fixed priority rules for roles, updates, and recovery |
-| P | GNSS-aware joint update/rejoining policy | Candidate method: uses navigation evidence in timing and role choices under the same constraints and resource budget |
+| B3-fixed | Fixed order and concurrency cap under the common gates | Static context |
+| B3-nominal | Rank feasible actions by projected successful transitions | Reference for the cost of ignoring recovery branches |
+| **B3-contingency** | Generic planning over the shared recovery branches with no knowledge of future outcomes | Main comparator for B3-nominal and any distinct P |
+| P | Conditional candidate | Include only after specifying a rule distinct from B3-contingency |
 
-B0/B1 intentionally lack controls and are not adequate evidence for the main contribution. For the P–B3 comparison, keep cryptography, release metadata, available observations, fault traces, update costs, role eligibility rules, and recovery mechanisms identical. Specify B3's fixed rules before final evaluation. Do not weaken B3 after observing P's performance.
+B0/B1 intentionally lack controls and are inadequate evidence for the main contribution. B3 denotes the family above. Use explicit variant IDs for new traces. Match cryptography, release metadata, available observations, external fault schedules, update costs, role eligibility rules, fallback options and computational budgets across B3 and P. A policy that defers activation cannot experience that activation's failure. Freeze tie breaks before evaluation and retain equivalent outcomes.
 
 Apply the [ADR 0003 deployment boundary](decisions/0003-companion-deployment-and-ground-activation.md) equally to B3 and P: activate or restart into a fallback only while confirmed landed and disarmed, with an arming/takeoff interlock through the transition. Include waiting for a permitted activation opportunity in service-delay and mission metrics. This study does not compare airborne activation strategies. A policy may still decide roles for an airborne reconnect that requires no application replacement.
 
@@ -29,23 +31,34 @@ Do not describe B2/B3 as implementations of published protocols unless their req
 
 Separate the world model from the evidence visible to the policies. Ground truth includes actual position, true artifact/running state, authorization/revocation state, protocol compatibility, link events, and mission progress. Fault generators alter observations without overwriting truth. The evaluator labels the selected action against the actual role requirements and current authorization.
 
-An unsafe admission occurs if the granted role's true prerequisites are unmet at the decision time or during its granted interval. Include hidden faults that evade the monitor. Do not label an admission safe because the policy's score exceeded its own threshold.
+Check prerequisites at issuance and throughout each active interval. Count later loss of eligibility in invalid duration without retroactively changing the issuance label. False readiness can occur without any grant. Include hidden faults that evade the monitor.
 
 ## Metrics and denominators
 
 | Metric | Definition |
 | --- | --- |
-| Unsafe role admission rate | Unsafe role grants / all role grants; also report counts and breakdown by role and fault |
+| Role shortfall (primary) | Required role-time left unmet / required role-time, with delivered capacity capped at demand at every instant |
+| Unsafe issuance rate | Grants invalid at issuance / all grants for that role. Report invalid active vehicle-time separately, including unassigned grants |
 | False exclusion at decision | Denials of an actually eligible requested role / all requests actually eligible for that role; evaluate every policy on the same request set |
 | Eventual service failure | Reconnection episodes eligible for some permitted useful role that never reach it within a fixed horizon / all such episodes |
 | Time to useful service | Reconnect-to-first-permitted-useful-role interval; retain never-admitted cases as failures/censored observations |
 | Time to full role | Reconnect-to-full-role interval, reported separately from restricted service |
-| Recovery success | Failed-activation episodes restored to an authorized healthy state by the horizon / episodes where recovery was attempted; also report how many failures had no feasible recovery |
+| Recovery when feasible | Authorized healthy restorations by the horizon / failed activations with a usable fallback at failure. Include skipped opportunities. Also divide restorations by attempts and by all activation failures separately |
 | Useful-service fraction | Time integral of capped useful mission capability / time integral of required mission capability; report requirement shortfalls separately |
 | Mission completion | Missions meeting the fixed task/coverage goal by the deadline / all missions |
 | Cost | Transferred bytes, verification time, controller time, retries, update downtime, and peak memory where measured |
 
 Restricted roles count only toward capabilities they can actually supply. A relay role does not create search coverage. Do not confuse communication reconnection, authenticated admission, useful service, and full formation participation.
+
+### Executable accounting checks
+
+The [offline evaluator](../src/swarm_rejoin/evaluation.py) implements role shortfall, grant accounting and the three recovery fractions. Run `python -m unittest discover -s tests -p test_evaluation.py` after installing the project. The [hand cases](../tests/test_evaluation.py) include excess capacity, zero demand, delayed invalidity and skipped recovery. Empty denominators yield `None` (N/A). Other metrics remain planned.
+
+For each role, supply `evaluate_role` with a complete partition of the common horizon in integer ticks, starting at zero with no prior grants. Split at every change, including expiry. Use one unique ID per issuance across vehicles for that role. Repeat it while active. Each assigned vehicle must have an active grant. Supply independent boolean eligibility for every grant, even when demand is zero. Exclude invalid assignments from service. A trace with demand two throughout ten ticks, one valid assignment for four ticks and three for six has four unmet out of twenty required role-ticks.
+
+For `evaluate_recovery`, classify each failed activation once. Check fallback authorization, compatibility, availability and timing independently at failure. The bounded model permits attempts only when feasible. Classify the episode as unavailable, skipped, restored, failed or still pending at the horizon. Six restorations, one failed attempt, one skipped opportunity and two unavailable fallbacks give 6/8 when feasible, 6/7 per attempt and 6/10 overall. Keep every episode in mission accounting.
+
+The nine-event smoke fixture lacks continuous demand and assignment histories. The D01 navigation traces lack grant events. Neither alone supplies these metric inputs. The hand checks establish arithmetic only.
 
 ## Scenario families and controls
 
@@ -63,7 +76,7 @@ Include cases where all vehicles are compatible and healthy, where updates alway
 
 - Use a mission run, rather than every correlated sensor sample, as the main independent unit. Pair policies on exogenous fault/mission seeds; keep policy-internal randomness separately recorded.
 - Start with a provisional 30 independent seeds per selected configuration for pilot stability, then choose final counts based on precision requirements and cost. Thirty is not a guarantee of statistical power.
-- For the primary P–B3 comparison, report paired effect sizes and a paired bootstrap interval over independent missions. Handle rate denominators and censored delays explicitly; predeclare the exact analysis before final runs.
+- Compare B3-contingency with B3-nominal and, if distinct, P with B3-contingency. Report paired effect sizes and a paired bootstrap interval over independent missions. Handle rate denominators and censored delays explicitly and predeclare the exact analysis before final runs.
 - Report unsafe counts even when zero, with an appropriate upper confidence bound. Zero observed violations is not proof of zero risk.
 - Separate development scenarios from confirmatory runs, and retain raw traces, failed runs, exact revisions, dependency/environment records, and configuration hashes.
 - Freeze practical improvement margins and any tolerable risk criterion with the advisor before confirmatory testing. Do not invent those thresholds after seeing results.

@@ -38,7 +38,7 @@ class NavigationEvidence:
     vehicle: str
     application_session: str
     producer: ProducerContext
-    sample_time: float
+    sample_time: float | None
     error_bound: float
     valid: bool = True
     monitor_ready: bool = True

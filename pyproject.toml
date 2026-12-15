@@ -13,6 +13,9 @@ dependencies = [
   "cryptography==50.0.2",
 ]
 
+[project.optional-dependencies]
+simulation = ["numpy==2.3.5"]
+
 [project.scripts]
 swarm-rejoin-smoke = "swarm_rejoin.demo:main"
 

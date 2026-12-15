@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Install constrained exploratory prototype
-        run: python -m pip install -c requirements-runtime.txt -e .
+        run: python -m pip install -c requirements-runtime.txt -e ".[simulation]"
       - name: Check installed dependency consistency
         run: python -m pip check
       - name: Test verification, lifecycle, evidence and fixture output

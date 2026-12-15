@@ -2,7 +2,7 @@
 
 Prepared: **2026-11-27** for **Samet Ünsal, Ceren Tolunay and Halil Abacı**. PR #20 was merged at Samet's request. Its merge publishes the research artifacts; it does not establish originality, peer acceptance or implemented UAV behavior.
 
-**Executable follow-up:** The [prototype quickstart](16-prototype-quickstart.md) now runs a bounded verification/lifecycle/role fixture. The work below remains the broader handoff: motion/GNSS models, comparative policies, real process recovery and PX4 are pending. This fixture does not mark the 2 December model/contribution gate complete.
+**15 December update** — The [prototype quickstart](16-prototype-quickstart.md) covers the authored fixture. The [paired mission runner](../experiments/README.md#paired-development-simulation) adds synthetic planar navigation, a single update decision for two B3 variants and independent role accounting. The broader handoff below still covers pending planning, model review, real process recovery and PX4 work.
 
 ## When coding can start
 
