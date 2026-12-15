@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from swarm_rejoin.evaluation import RoleInterval, evaluate_role
 from swarm_rejoin.fixture_repository import SignedFixtureRepository, release_fields
 from swarm_rejoin.lifecycle import (
     ModeledVehicle, NavigationEvidence, OperationalEvidence, Phase, ProducerContext, RoleRule,
@@ -114,6 +115,35 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(self.node.active.release.release_id, "new")
         self.assertIsNone(self.node.grant)
         self.assertTrue(self.node.arming_permitted())
+
+    def test_fallback_preserves_sample_age_even_when_rebound_to_current_session(self):
+        original = self.evidence(1)
+        self.node.observe_navigation(original)
+        self.activate()
+        self.node.report_health(False, 2)
+        self.node.report_health(True, 3)
+        self.node.observe_operational(OperationalEvidence(False, True, 5))
+        self.node.observe_navigation(replace(original, application_session=self.node.session))
+        self.assertIsNone(self.node.request_role(5, self.rule))
+        self.assertEqual(self.node.last_reason, "NAVIGATION_STALE")
+
+    def test_accepted_observation_can_still_produce_an_unsafe_grant(self):
+        # The appraiser sees the same authored report in both worlds. Only
+        # the offline evaluator sees the independently specified position error.
+        self.airborne()
+        grant = self.node.request_role(1, self.rule)
+        self.assertIsNotNone(grant)
+        vehicle = self.node.name
+        start, end = int(grant.issued_at), int(grant.expires_at)
+        self.assertEqual((start, end), (grant.issued_at, grant.expires_at))
+        idle = RoleInterval(0, start, 0, {}, frozenset(), {})
+        for true_error, expected_unsafe in ((0.25, 0), (2.5, 1)):
+            with self.subTest(true_error=true_error):
+                row = RoleInterval(start, end, 1, {vehicle: "grant-1"},
+                                   frozenset({vehicle}), {vehicle: true_error <= 2.0})
+                result = evaluate_role([idle, row], horizon=end)
+                self.assertEqual(result.unsafe_issuances, expected_unsafe)
+                self.assertEqual(result.shortfall, expected_unsafe)
 
     def test_revoked_fallback_is_not_used(self):
         self.activate()
